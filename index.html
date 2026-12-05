@@ -200,8 +200,33 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #FF8F
 <li><span><b data-t="uni4h"></b> <span data-t="uni4"></span></span></li>
 </ul>
 </div>
-<!-- TESTIMONIOS: vacío a propósito. Agrega aquí opiniones REALES cuando las tengas (no inventarlas). -->
-<div id="testimonios" hidden></div>
+<!-- TESTIMONIOS: vacío a propósito. Pon opiniones REALES abajo (NUNCA inventarlas). -->
+<section id="testi-sec" hidden style="padding:30px 0 10px">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+<h2 id="testi-title" style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:#F4F1FA"></h2>
+<div id="testi-cards" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center"></div>
+</div>
+</section>
+<script>
+/* Para mostrar testimonios reales: escribe el titulo y agrega opiniones de verdad (con nombre o usuario). NO inventes. */
+var TESTI_TITULO = "";   /* ej: "Lo que dice la gente" */
+var TESTIMONIOS = [
+  /* { nombre: "@juanito", texto: "Mi Mac quedo viva, brutal." }, */
+];
+(function(){
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+  if(!TESTIMONIOS.length) return;
+  var sec=document.getElementById("testi-sec"), cards=document.getElementById("testi-cards");
+  document.getElementById("testi-title").textContent=TESTI_TITULO||"";
+  TESTIMONIOS.forEach(function(t){
+    var d=document.createElement("div");
+    d.style.cssText="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;max-width:340px;text-align:left";
+    d.innerHTML='<p style="margin:0 0 10px;color:#CFC8DE;font-size:15px;line-height:1.5">'+esc(t.texto)+'</p><p style="margin:0;color:#9A92AE;font-size:14px;font-weight:600">'+esc(t.nombre)+'</p>';
+    cards.appendChild(d);
+  });
+  sec.hidden=false;
+})();
+</script>
 </div>
 </section>
 <!-- Mac -->
@@ -303,6 +328,7 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #FF8F
 <span><span data-t="foot"></span></span>
 <span><span data-t="foot2"></span> · <a href="privacidad.html" style="color:#9A92AE"><span data-t="priv"></span></a> · <a href="terminos.html" style="color:#9A92AE"><span data-t="term"></span></a><span id="contacto"></span></span>
 </div>
+<div class="wrap" id="fuentes" style="margin-top:14px;font-size:13px;color:#6E6880"></div>
 </footer>
 </div>
 
@@ -412,6 +438,19 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
 // CONTACTO: cuando tengas correo, ponlo aquí (ej. 'hola@tudominio.com') y aparece en el pie
 var CONTACTO='';
 (function(){var el=document.getElementById('contacto');if(el&&CONTACTO){el.innerHTML=' · <a href="mailto:'+CONTACTO+'" style="color:#9A92AE">'+CONTACTO+'</a>';}})();
+// FUENTES: paginas que nos dieron permiso para usar sus fondos. Agrega SOLO las que te autorizaron. {nombre, url}.
+var FUENTES = [
+  { nombre: 'DesktopHut', url: 'https://www.desktophut.com' }
+];
+(function(){
+  if(!FUENTES.length) return;
+  var L = (document.documentElement.lang||'es').slice(0,2);
+  var etq = {es:'Algunos fondos se usan con permiso de:', pt:'Alguns fundos são usados com permissão de:'}[L] || 'Some wallpapers are used with permission from:';
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var links = FUENTES.map(function(f){return '<a href="'+esc(f.url)+'" target="_blank" rel="noopener" style="color:#9A92AE">'+esc(f.nombre)+'</a>';}).join(' · ');
+  var el = document.getElementById('fuentes');
+  if(el) el.innerHTML = etq + ' ' + links;
+})();
 </script>
 
 <!-- Asistente de Mirage: responde con la lista de ayuda (faq.json). Sin internet ni APIs de pago; no envía tus preguntas a nadie. -->
