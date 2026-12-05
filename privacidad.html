@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad – Mirage Wallpapers</title>
 <meta name="description" content="Privacidad de Mirage Wallpapers: sin cuentas, sin anuncios y sin rastreo. Qué datos salen de tu equipo y cuándo.">
@@ -19,7 +21,7 @@ a:focus-visible{outline:3px solid #FF8FA8;outline-offset:3px;border-radius:4px}
 <main>
 <p><a href="./">← Volver a Mirage</a></p>
 <h1>Privacidad</h1>
-<small>Última actualización: 4 de diciembre de 2026</small>
+<small>Última actualización: 5 de diciembre de 2026</small>
 
 <h2>Lo corto</h2>
 <p>Mirage no tiene cuentas, ni anuncios, ni rastreo. Tus fondos, tus videos y tus ajustes se quedan en tu equipo.</p>
@@ -27,6 +29,8 @@ a:focus-visible{outline:3px solid #FF8FA8;outline-offset:3px;border-radius:4px}
 <h2>Qué sale de tu equipo</h2>
 <ul>
 <li><strong>Si activas Mirage Pro:</strong> tu código de licencia se envía a nuestro servidor (Cloudflare), que lo comprueba con la tienda Payhip. Junto con el código va un identificador del equipo: un código anónimo que se calcula a partir del identificador del equipo (en Mac, el del hardware; en Android, el ANDROID_ID), pasado por un resumen criptográfico para que el dato real nunca salga de tu equipo. No se relaciona con tu nombre ni con tu cuenta. Sirve solo para que cada código funcione en 3 equipos como máximo. No enviamos tu nombre, tu correo ni ningún otro dato. La app vuelve a comprobarlo de vez en cuando.</li>
+<li><strong>Si empiezas la prueba gratis de 3 días:</strong> se envía a nuestro servidor solo ese mismo identificador anónimo del equipo, para que la prueba sea una vez por equipo.</li>
+<li><strong>Si activas el clima en vivo (Mac):</strong> cuando escribes tu ciudad, ese nombre se envía una vez a Open-Meteo (open-meteo.com) para encontrar sus coordenadas. Después, como máximo cada 30 minutos, la app envía a Open-Meteo esas coordenadas aproximadas de la ciudad (no tu ubicación GPS) para saber el tiempo actual. Si no lo activas, no se envía nada. Puedes apagarlo cuando quieras.</li>
 <li><strong>Si usas «Agregar fondos» o «Explorar»:</strong> la app abre páginas públicas de fondos de pantalla, igual que un navegador. Esas páginas tienen sus propias políticas.</li>
 <li><strong>Si compras el Pro:</strong> el pago lo procesa Payhip. Nosotros no vemos tu tarjeta.</li>
 </ul>
@@ -35,6 +39,16 @@ a:focus-visible{outline:3px solid #FF8FA8;outline-offset:3px;border-radius:4px}
 <ul>
 <li>No vendemos ni compartimos datos.</li>
 <li>No usamos analítica ni cookies de seguimiento en la app.</li>
+<li>La app no incluye contenido para adultos.</li>
+</ul>
+
+<h2>Esta página web</h2>
+<ul>
+<li>No usa cookies, analítica ni anuncios.</li>
+<li>Recuerda el idioma que eliges guardándolo solo en tu navegador (almacenamiento local); no se envía a ningún lado.</li>
+<li>El asistente de preguntas funciona dentro de tu navegador: lo que escribes no se envía a nadie.</li>
+<li>Está alojada en GitHub Pages (GitHub), que recibe datos técnicos de la visita como tu dirección IP. Las tipografías se cargan desde Google Fonts, que también recibe tu dirección IP al descargarlas.</li>
+<li>Al comprar el Pro vas a la tienda Payhip, que tiene su propia política de privacidad.</li>
 </ul>
 
 <h2>Contenido de terceros</h2>
