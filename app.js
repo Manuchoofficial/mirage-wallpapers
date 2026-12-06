@@ -223,7 +223,7 @@ var ORI_F = [['o-amanecer', 'o1'], ['o-dia', 'o2'], ['o-atardecer', 'o3'], ['o-n
 var ORI = ORI_F.map(function (f) { return { k: f[1], cap: [], img: [] }; });
 (function () {
   function fig(i, oculto) {
-    var o = ORI[i], im = el('img', { src: 'img/' + ORI_F[i][0] + '.webp', alt: '', width: 800, height: 450, loading: 'lazy', decoding: 'async' }), cap = el('figcaption', {}, [o.k]);
+    var o = ORI[i], n0 = 'img/' + ORI_F[i][0], im = el('img', { src: n0 + '-s.webp', srcset: n0 + '-s.webp 480w, ' + n0 + '.webp 800w', sizes: '(max-width: 820px) 62vw, 380px', alt: '', width: 800, height: 450, loading: 'lazy', decoding: 'async' }), cap = el('figcaption', {}, [o.k]);
     o.img.push(im); o.cap.push(cap);
     return el('figure', { class: 'ori', 'aria-hidden': oculto ? 'true' : null }, [im, cap]);
   }
@@ -239,7 +239,7 @@ var FI = ['M8 5v14l11-7z', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
 function svgArt(kids) { return el('svg', { viewBox: '0 0 150 120', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, kids); }
 function arte(i) {
   if (i === 0) { var s = el('div', { class: 'strip', 'aria-hidden': 'true' });
-    ['o-aurora', 'o-dia', 'o-bosque', 'o-atardecer', 'o-nubes', 'o-luciernagas'].concat(['o-aurora', 'o-dia', 'o-bosque', 'o-atardecer', 'o-nubes', 'o-luciernagas']).forEach(function (n) { s.append(el('img', { src: 'img/' + n + '.webp', alt: '', width: 800, height: 450, loading: 'lazy', decoding: 'async' })); });
+    ['o-aurora', 'o-dia', 'o-bosque', 'o-atardecer', 'o-nubes', 'o-luciernagas'].concat(['o-aurora', 'o-dia', 'o-bosque', 'o-atardecer', 'o-nubes', 'o-luciernagas']).forEach(function (n) { s.append(el('img', { src: 'img/' + n + '-s.webp', srcset: 'img/' + n + '-s.webp 480w, img/' + n + '.webp 800w', sizes: '240px', alt: '', width: 800, height: 450, loading: 'lazy', decoding: 'async' })); });
     return [s]; }
   if (i === 1) return [svgArt([el('g', { class: 'bobs' }, [
     el('rect', { x: 33, y: 16, width: 38, height: 38, rx: 10, fill: 'currentColor', 'fill-opacity': '.35' }), el('rect', { x: 79, y: 16, width: 38, height: 38, rx: 10, fill: 'currentColor', 'fill-opacity': '.12' }),
@@ -262,6 +262,14 @@ function arte(i) {
     card.addEventListener('pointermove', function (e) { var r = card.getBoundingClientRect(); card.style.setProperty('--mx', e.clientX - r.left + 'px'); card.style.setProperty('--my', e.clientY - r.top + 'px'); });
     FEATS.push({ h: h, p: p }); box.append(card);
   })(i);
+})();
+
+// ---- rendimiento: las animaciones infinitas solo corren en las secciones que se ven (las demás quedan en pausa) ----
+(function () {
+  var secs = document.querySelectorAll('main > section');
+  if (!('IntersectionObserver' in window)) { secs.forEach(function (x) { x.classList.add('vis'); }); return; }
+  var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('vis', e.isIntersecting); }); }, { rootMargin: '200px 0px' });
+  secs.forEach(function (x) { ob.observe(x); });
 })();
 
 // ---- aparecer al bajar: escalonado dentro de cada grupo [data-stagger] ----
