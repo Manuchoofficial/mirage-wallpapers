@@ -375,27 +375,50 @@ render();
   var faq = null, btn = $('ay-btn'), pan = $('ay-panel'), log = $('ay-log'), inp = $('ay-in');
   if (!btn || !window.MirageAsistente) return;
   function L() { return document.documentElement.lang || 'es'; }
-  var AT = { es: { b: '¿Preguntas?', t: 'Asistente de Mirage', h: 'Hola 👋 Pregúntame sobre Mirage: cómo poner un fondo, el Pro, tu código…', ph: 'Escribe tu pregunta', s: 'Enviar', x: 'Cerrar', r: 'También te puede servir:' },
-            en: { b: 'Questions?', t: 'Mirage assistant', h: 'Hi 👋 Ask me about Mirage: how to set a wallpaper, Pro, your code…', ph: 'Type your question', s: 'Send', x: 'Close', r: 'This may help too:' } };
+  var AT = { es: { b: '¿Preguntas?', t: 'Asistente de Mirage', h: 'Hola 👋 Pregúntame sobre Mirage: cómo poner un fondo, el Pro, tu código…', ph: 'Escribe tu pregunta', s: 'Enviar', x: 'Cerrar', r: 'También te puede servir:', s2: 'Responde al instante · sin internet', g: 'Preguntas sugeridas', n: 'Tus preguntas no salen de tu navegador.', w: 'Escribiendo…' },
+            en: { b: 'Questions?', t: 'Mirage assistant', h: 'Hi 👋 Ask me about Mirage: how to set a wallpaper, Pro, your code…', ph: 'Type your question', s: 'Send', x: 'Close', r: 'This may help too:', s2: 'Answers instantly · works offline', g: 'Suggested questions', n: 'Your questions never leave your browser.', w: 'Typing…' } };
+  var calma = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
   // Todo lo que se muestra va con textContent: lo que escribe la persona nunca se interpreta como HTML.
-  function burbuja(txt, yo) { var d = el('div', { class: 'ay-m' + (yo ? ' ay-yo' : '') }, [String(txt)]); log.append(d); log.scrollTop = log.scrollHeight; return d; }
-  function chip(item) { var b = el('button', { type: 'button', class: 'ay-chip' }, [String(item.q)]); b.onclick = function () { burbuja(item.q, true); burbuja(item.a); }; log.append(b); }
+  function bajar() { log.scrollTop = log.scrollHeight; }
+  function burbuja(txt, yo) { var d = el('div', { class: 'ay-m ' + (yo ? 'ay-yo' : 'ay-bot') }, [String(txt)]); log.append(d); bajar(); return d; }
+  function chips(items, titulo) {
+    items = items.filter(Boolean); if (!items.length) return;
+    if (titulo) log.append(el('p', { class: 'ay-sub' }, [titulo]));
+    var fila = el('div', { class: 'ay-chips', role: 'group', 'aria-label': titulo || '' });
+    items.forEach(function (it) { var b = el('button', { type: 'button', class: 'ay-chip' }, [String(it.q)]); b.onclick = function () { preguntar(it.q, it); }; fila.append(b); });
+    log.append(fila); bajar();
+  }
   function textos() { var b = AT[L() === 'es' ? 'es' : 'en'], x = (I18N[L()] && I18N[L()].t) || {};
-    return { b: x.ayB || b.b, t: x.ayT || b.t, h: x.ayH || b.h, ph: x.ayPh || b.ph, s: x.ayS || b.s, x: x.ayX || b.x, r: x.ayR || b.r }; }
+    return { b: x.ayB || b.b, t: x.ayT || b.t, h: x.ayH || b.h, ph: x.ayPh || b.ph, s: x.ayS || b.s, x: x.ayX || b.x, r: x.ayR || b.r, s2: x.ayS2 || b.s2, g: x.ayG || b.g, n: x.ayN || b.n, w: x.ayW || b.w }; }
+  function item(id) { var it = faq && faq.find(function (f) { return f.id === id; }); return it ? (it[L()] || it.es) : null; }
+  var ocupado = false;
+  function escribiendo(fn) {   // indicador «escribiendo…» corto; sin animación si se pidió menos movimiento
+    if (calma()) { fn(); return; }
+    var d = el('div', { class: 'ay-typing', role: 'status', 'aria-label': textos().w }, [el('i'), el('i'), el('i')]); log.append(d); bajar();
+    setTimeout(function () { d.remove(); fn(); }, 520);
+  }
+  function preguntar(q, fija) {
+    if (!faq || ocupado) return; ocupado = true; burbuja(q, true);
+    escribiendo(function () {
+      if (fija) burbuja(fija.a);
+      else { var r = MirageAsistente.responder(faq, q, L()); burbuja(r.respuesta); if (r.relacionadas.length) chips(r.relacionadas, textos().r); }
+      ocupado = false; inp.focus();
+    });
+  }
+  function saludar() { var t = textos(); burbuja(t.h); chips(['poner', 'marca', 'pro', 'activar'].map(item), t.g); }
   function abrir() {
-    var t = textos(); $('ay-tit').textContent = t.t; $('ay-lab').textContent = t.ph; $('ay').setAttribute('aria-label', t.t); inp.placeholder = t.ph;
-    $('ay-send').textContent = t.s; $('ay-x').setAttribute('aria-label', t.x);
+    var t = textos(); $('ay-tit').textContent = t.t; $('ay-sub2').textContent = t.s2; $('ay-lab').textContent = t.ph; $('ay').setAttribute('aria-label', t.t); inp.placeholder = t.ph;
+    $('ay-send').setAttribute('aria-label', t.s); $('ay-x').setAttribute('aria-label', t.x); $('ay-note').textContent = t.n;
     pan.hidden = false; btn.setAttribute('aria-expanded', 'true'); inp.focus();
-    if (!faq) fetch('faq.json?v=6').then(function (r) { return r.json(); }).then(function (j) { faq = j; burbuja(t.h); }).catch(function () {});
+    if (!faq) fetch('faq.json?v=7').then(function (r) { return r.json(); }).then(function (j) { faq = j; saludar(); }).catch(function () {});
   }
   function cerrar() { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   btn.onclick = function () { if (pan.hidden) abrir(); else cerrar(); };
   $('ay-x').onclick = cerrar;
   pan.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  inp.addEventListener('input', function () { $('ay-send').disabled = !inp.value.trim(); });
   $('ay-form').onsubmit = function (e) {
-    e.preventDefault(); var q = inp.value.trim(); if (!q || !faq) return; inp.value = ''; burbuja(q, true);
-    var r = MirageAsistente.responder(faq, q, L()); burbuja(r.respuesta);
-    if (r.relacionadas.length) { burbuja(textos().r); r.relacionadas.forEach(chip); }
+    e.preventDefault(); var q = inp.value.trim(); if (!q || !faq || ocupado) return; inp.value = ''; $('ay-send').disabled = true; preguntar(q);
   };
   new MutationObserver(function () { $('ay-btn-t').textContent = textos().b; }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   $('ay-btn-t').textContent = textos().b;
