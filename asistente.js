@@ -76,7 +76,9 @@
     faq = faq.filter(x => x.id !== "_palabras");
     lang = detectar(q, lang, pal);
     const fuera = id => { const it = faq.find(x => x.id === id); return { entendio: false, lang, pregunta: "", respuesta: (it[lang] || it.es).a, relacionadas: [] }; };
-    if (CODIGO.test(q)) return fuera("nocodigo");
+    // «¿puedo probar Pro gratis?» es la prueba de 3 días, no un pedido de saltarse el Pro
+    const PROBAR = /(?:^|\s)(probar|pruebo|prueba|try|trial|testar|teste|experimentar|provare|prova|essayer|essai|tester|testen|ausprobieren|probieren)(?![a-z])/;
+    if (CODIGO.test(PROBAR.test(q) ? q.replace(/pro gratis/g, " ") : q)) return fuera("nocodigo");
     const cuenta = calcular(texto); if (cuenta) return { entendio: true, lang, pregunta: "", respuesta: cuenta, relacionadas: [] };
     const hf = horaFecha(q, lang); if (hf) return { entendio: true, lang, pregunta: "", respuesta: hf, relacionadas: [] };
     const orden = faq.map(it => ({ it, p: puntaje(it, q, toks, lang) })).sort((a, b) => b.p - a.p);
