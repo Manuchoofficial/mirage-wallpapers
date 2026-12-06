@@ -1,4 +1,5 @@
 // Asistente de Mirage: responde preguntas con la lista de ayuda (ayuda/faq.json), SIN internet y SIN ninguna API de pago.
+// (Con internet, la app y la web preguntan primero a la IA del servidor de Mirage, /ia; esto queda para sin conexión y para lo exacto.)
 // Busca palabras clave y sinónimos; tolera mayúsculas, tildes y un error de una letra.
 // La misma lógica está en main.swift (Mac) y en Asistente.java (Android): si cambias una, cambia las tres.
 (function (global) {
@@ -78,6 +79,8 @@
     if (s === "han" && gana !== "ja" && gana !== "zh") { const h = def === "ja" ? "ja" : "zh"; if (ex[h]) return h; }
     return gana || def;
   }
+  // «¿puedo probar Pro gratis?» es la prueba de 3 días, no un pedido de saltarse el Pro
+  const PROBAR = /(?:^|\s)(probar|pruebo|prueba|try|trial|testar|teste|experimentar|provare|prova|essayer|essai|tester|testen|ausprobieren|probieren)(?![a-z])/;
   /** Devuelve {respuesta, relacionadas[], entendio, lang}. */
   function responder(faq, texto, lang) {
     lang = ["es", "en", "pt", "it", "fr", "de", "ru", "ja", "ko", "zh"].includes(lang) ? lang : "es";
@@ -86,8 +89,6 @@
     faq = faq.filter(x => x.id !== "_palabras");
     lang = detectar(q, lang, pal);
     const fuera = id => { const it = faq.find(x => x.id === id); return { entendio: false, lang, pregunta: "", respuesta: (it[lang] || it.es).a, relacionadas: [] }; };
-    // «¿puedo probar Pro gratis?» es la prueba de 3 días, no un pedido de saltarse el Pro
-    const PROBAR = /(?:^|\s)(probar|pruebo|prueba|try|trial|testar|teste|experimentar|provare|prova|essayer|essai|tester|testen|ausprobieren|probieren)(?![a-z])/;
     if (CODIGO.test(PROBAR.test(q) ? q.replace(/pro gratis/g, " ") : q)) return fuera("nocodigo");
     const cuenta = calcular(texto); if (cuenta) return { entendio: true, lang, pregunta: "", respuesta: cuenta, relacionadas: [] };
     const hf = horaFecha(q, lang); if (hf) return { entendio: true, lang, pregunta: "", respuesta: hf, relacionadas: [] };
@@ -107,6 +108,12 @@
     }
     return { entendio: true, lang, pregunta: tx(mejor.it).q, respuesta: tx(mejor.it).a, relacionadas: orden.slice(1, 3).filter(o => o.p >= 2).map(o => tx(o.it)) };
   }
-  global.MirageAsistente = { responder, norm };
-  if (typeof module !== "undefined") module.exports = { responder, norm };
+  /** ¿Lo responde siempre la ayuda local? "codigo" (piden código: nunca va a la IA), "exacto" (cuentas, hora, fecha) o "". */
+  function local(texto) {
+    const q = norm(texto);
+    if (CODIGO.test(PROBAR.test(q) ? q.replace(/pro gratis/g, " ") : q)) return "codigo";
+    return calcular(texto) || horaFecha(q, "es") ? "exacto" : "";
+  }
+  global.MirageAsistente = { responder, norm, local };
+  if (typeof module !== "undefined") module.exports = { responder, norm, local };
 })(typeof window !== "undefined" ? window : globalThis);

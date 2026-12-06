@@ -66,7 +66,7 @@ function render() {
   var t = en ? {
       lang: 'ES', navCta: 'Download free', badge: 'For Mac and Android', h1a: 'Your screen,', h1b: 'alive.',
       sub: 'Mirage plays live wallpapers on your Mac desktop and your Android phone. Anime, cars, landscapes or your own videos — in motion, lightweight and free.',
-      dlMac: 'Download for Mac', dlAndroid: 'Download for Android', s1: 'quality', s2: 'ads', s3: 'languages', free: 'Version 3.9.0 · Free · No account needed · macOS 13+ (Intel & Apple Silicon) and Android 8+',
+      dlMac: 'Download for Mac', dlAndroid: 'Download for Android', s1: 'quality', s2: 'ads', s3: 'languages', free: 'Version 3.9.1 · Free · No account needed · macOS 13+ (Intel & Apple Silicon) and Android 8+',
       macKick: 'ON YOUR MAC', macH: 'Wallpapers that move behind your desktop', macP: 'Filters like black & white, zoom and position, a screen saver with your wallpaper, a mini floating window and keyboard shortcuts. It pauses on its own while you game.',
       featH: 'Everything you need', andKick: 'ON YOUR PHONE', andH: 'Made for your phone', andP: 'Full-screen wallpapers, ready for your phone. Find more in “Explore” or use your own videos.',
       uniH: 'What makes Mirage different', uni1h: 'Living wallpapers.', uni1: 'The same scene changes on its own with the time of day: sunrise, day, sunset and night.', uni2h: 'Mirage Originals.', uni2: 'Wallpapers made for Mirage, lightweight and perfectly looped.', uni3h: 'Mac and Android with one code.', uni3: 'Pro works on up to 3 devices, both systems together.', uni4h: 'Gentle on your battery.', uni4: 'It pauses while you game, on battery and when you can\'t see the desktop.', cmp7: 'Mirage Originals', cmp8: 'Living wallpapers (change with the time of day)', cmp9: 'Free 3-day Pro trial', cmp9a: 'Once per device', demoH: 'See it move', cmpH: 'Free vs Pro', cmpFree: 'Free', cmp1: 'Animated wallpapers on Mac and Android', cmp2: 'Gallery, sections and favorites', cmp3: 'Pause while gaming and on battery', cmp4: 'Watermark', cmpSi: 'Yes', cmpNo: 'No', cmp5: 'Devices', cmp5a: 'No limit', cmp5b: 'Up to 3, Mac and Android with one code', cmp6: 'Price', cmp6b: '4.99 USD once', proH: 'No watermark. Forever.', proP: 'The app is free and complete. Pro removes the “Mirage · free version” mark and supports an independent developer.', pro1: 'No watermark, forever', pro2: '17 exclusive Originals made for Mirage, with living wallpapers that change on their own with the time of day', pro3: 'One code for 3 devices, Mac and Android together', pro4: 'One-time payment, no subscription · refund within 14 days', pro5: 'Try it free for 3 days in the app (once per device)', proPago: 'one time', proBtn: 'Buy Mirage Pro', proNota: 'Secure payment with Payhip · then paste the code in the app', priv: 'Privacy', term: 'Terms', faqH: 'Questions', endH: 'Bring your screen to life', endP: 'Free to try on Mac and Android.', foot: '© 2026 Mirage Wallpapers', foot2: 'Made with ♥ by an independent developer',
@@ -78,11 +78,11 @@ function render() {
       vidPause: 'Pause video', vidPlay: 'Play video', animPause: 'Pause animations', animPlay: 'Resume animations', portH: 'Mirage Originals in motion', ariaShots: 'App screenshots', ariaLang: 'Language',
       ariaPortada: 'Video: the same mountain landscape goes from sunrise to day, sunset and night; then forest, clouds, aurora and fireflies. All are Mirage Originals.', ariaDemo: 'Short video: Mirage animated wallpapers in motion', ariaVivo: 'Short video: the same wallpaper changes from sunrise to day, sunset and night',
       fuentes: 'Some wallpapers are used with permission from:',
-      stmtH: "Your wallpaper, in motion", stmt: "Your wallpaper is no longer a still photo. It moves, changes with the time of day and pauses on its own while you game.", oriKick: "MIRAGE ORIGINALS", oriH: "Scenes made for Mirage", oriP: "Drawn with code, lightweight and perfectly looped. 3 come free and 17 exclusive ones come with Pro.", oriAlt: "Mirage Original:", o1: "Sunrise", o2: "Day", o3: "Sunset", o4: "Night", o5: "Forest", o6: "Clouds", o7: "Aurora", o8: "Fireflies", pfKick: "NO FINE PRINT", uniKick: "LIVING WALLPAPERS", uniP: "The same scene follows your day: it changes on its own with the time of day, without you lifting a finger.", tlAria: "Times of day", macP2: "Mirage puts the wallpaper behind your windows and stays in the menu bar, out of the way.", macL1: "Filters, zoom and position", macL2: "Screen saver with your wallpaper", macL3: "Mini floating window", macL4: "Keyboard shortcuts", macChip: "macOS 13+ · Intel & Apple Silicon", andChip: "Android 8 or newer", demoKick: "IN MOTION", demoP: "Anime, cars, landscapes or your own videos: pick one and it comes alive behind your apps.", featKick: "FEATURES", featP: "What you expect from a wallpaper app, plus the details that make it comfortable every day.", cmpKick: "COMPARE", cmpP: "The free version is complete. Pro removes the watermark and adds the exclusive Originals.", faqKick: "HELP", faqP: "Don't see your question? The assistant answers instantly from Mirage's help, without sending what you type to anyone.", faqBtn: "Ask the assistant", footDesc: "Animated wallpapers for Mac and Android. Free, no account and no ads.", footProd: "Product", footLegal: "Legal", footDl: "Download"
+      stmtH: "Your wallpaper, in motion", stmt: "Your wallpaper is no longer a still photo. It moves, changes with the time of day and pauses on its own while you game.", oriKick: "MIRAGE ORIGINALS", oriH: "Scenes made for Mirage", oriP: "Drawn with code, lightweight and perfectly looped. 3 come free and 17 exclusive ones come with Pro.", oriAlt: "Mirage Original:", o1: "Sunrise", o2: "Day", o3: "Sunset", o4: "Night", o5: "Forest", o6: "Clouds", o7: "Aurora", o8: "Fireflies", pfKick: "NO FINE PRINT", uniKick: "LIVING WALLPAPERS", uniP: "The same scene follows your day: it changes on its own with the time of day, without you lifting a finger.", tlAria: "Times of day", macP2: "Mirage puts the wallpaper behind your windows and stays in the menu bar, out of the way.", macL1: "Filters, zoom and position", macL2: "Screen saver with your wallpaper", macL3: "Mini floating window", macL4: "Keyboard shortcuts", macChip: "macOS 13+ · Intel & Apple Silicon", andChip: "Android 8 or newer", demoKick: "IN MOTION", demoP: "Anime, cars, landscapes or your own videos: pick one and it comes alive behind your apps.", featKick: "FEATURES", featP: "What you expect from a wallpaper app, plus the details that make it comfortable every day.", cmpKick: "COMPARE", cmpP: "The free version is complete. Pro removes the watermark and adds the exclusive Originals.", faqKick: "HELP", faqP: "Don't see your question? Ask the assistant: it knows Mirage and almost any topic (except code), and doesn't store what you type.", faqBtn: "Ask the assistant", footDesc: "Animated wallpapers for Mac and Android. Free, no account and no ads.", footProd: "Product", footLegal: "Legal", footDl: "Download"
     } : {
       lang: 'EN', navCta: 'Descargar gratis', badge: 'Para Mac y Android', h1a: 'Tu pantalla,', h1b: 'viva.',
       sub: 'Mirage pone fondos animados en el escritorio de tu Mac y en tu celular Android. Anime, carros, paisajes o tus propios videos: en movimiento, livianos y gratis.',
-      dlMac: 'Descargar para Mac', dlAndroid: 'Descargar para Android', s1: 'calidad', s2: 'anuncios', s3: 'idiomas', free: 'Versión 3.9.0 · Gratis · Sin crear cuenta · macOS 13+ (Intel y Apple Silicon) y Android 8+',
+      dlMac: 'Descargar para Mac', dlAndroid: 'Descargar para Android', s1: 'calidad', s2: 'anuncios', s3: 'idiomas', free: 'Versión 3.9.1 · Gratis · Sin crear cuenta · macOS 13+ (Intel y Apple Silicon) y Android 8+',
       macKick: 'EN TU MAC', macH: 'Fondos que se mueven detrás de tu escritorio', macP: 'Filtros como blanco y negro, zoom y posición, protector de pantalla con tu fondo, ventana mini flotante y atajos de teclado. Se pausa solo cuando juegas.',
       featH: 'Todo lo que necesitas', andKick: 'EN TU CELULAR', andH: 'Hecha para tu celular', andP: 'Fondos a pantalla completa, listos para tu celular. Busca más en «Explorar» o usa tus propios videos.',
       uniH: 'Lo que hace única a Mirage', uni1h: 'Fondos vivos.', uni1: 'La misma escena cambia sola con la hora real: amanecer, día, atardecer y noche.', uni2h: 'Mirage Originales.', uni2: 'Fondos hechos para Mirage, livianos y en bucle perfecto.', uni3h: 'Mac y Android con un solo código.', uni3: 'El Pro sirve en hasta 3 equipos, los dos sistemas juntos.', uni4h: 'Cuida tu batería.', uni4: 'Se pausa al jugar, con batería y cuando no se ve el escritorio.', cmp7: 'Mirage Originales', cmp8: 'Fondos vivos (cambian con la hora)', cmp9: 'Prueba gratis de Pro por 3 días', cmp9a: 'Una vez por equipo', demoH: 'Míralo en movimiento', cmpH: 'Gratis vs Pro', cmpFree: 'Gratis', cmp1: 'Fondos animados en Mac y Android', cmp2: 'Galería, secciones y favoritos', cmp3: 'Pausa al jugar y con batería', cmp4: 'Marca de agua', cmpSi: 'Sí', cmpNo: 'No', cmp5: 'Equipos', cmp5a: 'Sin límite', cmp5b: 'Hasta 3, Mac y Android con un solo código', cmp6: 'Precio', cmp6b: '4.99 USD una vez', proH: 'Sin marca de agua. Para siempre.', proP: 'La app es gratis y completa. El Pro quita la marca «Mirage · versión gratis» y apoya a un desarrollador independiente.', pro1: 'Sin marca de agua, para siempre', pro2: '17 Originales exclusivos hechos para Mirage, con fondos vivos que cambian solos con la hora', pro3: 'Un solo código para 3 equipos, Mac y Android juntos', pro4: 'Pago único, sin suscripción · reembolso en 14 días', pro5: 'Pruébalo gratis 3 días desde la app (una vez por equipo)', proPago: 'una sola vez', proBtn: 'Comprar Mirage Pro', proNota: 'Pago seguro con Payhip · luego pegas el código en la app', priv: 'Privacidad', term: 'Términos', faqH: 'Preguntas', endH: 'Dale vida a tu pantalla', endP: 'Gratis para probar en Mac y Android.', foot: '© 2026 Mirage Wallpapers', foot2: 'Hecho con ♥ por un desarrollador independiente',
@@ -94,7 +94,7 @@ function render() {
       vidPause: 'Pausar video', vidPlay: 'Reproducir video', animPause: 'Pausar animaciones', animPlay: 'Reanudar animaciones', portH: 'Originales de Mirage en movimiento', ariaShots: 'Capturas de la app', ariaLang: 'Idioma',
       ariaPortada: 'Video: el mismo paisaje de montañas pasa de amanecer a día, atardecer y noche; luego bosque, nubes, aurora y luciérnagas. Todos son Originales de Mirage.', ariaDemo: 'Video corto: fondos animados de Mirage en movimiento', ariaVivo: 'Video corto: el mismo fondo cambia de amanecer a día, atardecer y noche',
       fuentes: 'Algunos fondos se usan con permiso de:',
-      stmtH: "Tu fondo, en movimiento", stmt: "Tu fondo de pantalla ya no es una foto quieta. Se mueve, cambia con la hora y se pausa solo cuando juegas.", oriKick: "MIRAGE ORIGINALES", oriH: "Escenas hechas para Mirage", oriP: "Dibujadas con código, livianas y en bucle perfecto. 3 vienen gratis y 17 exclusivas llegan con Pro.", oriAlt: "Original de Mirage:", o1: "Amanecer", o2: "Día", o3: "Atardecer", o4: "Noche", o5: "Bosque", o6: "Nubes", o7: "Aurora", o8: "Luciérnagas", pfKick: "SIN LETRA CHICA", uniKick: "FONDOS VIVOS", uniP: "La misma escena acompaña tu día: cambia sola con la hora real, sin que toques nada.", tlAria: "Momentos del día", macP2: "Mirage pone el fondo detrás de tus ventanas y se queda en la barra de arriba, sin estorbar.", macL1: "Filtros, zoom y posición", macL2: "Protector de pantalla con tu fondo", macL3: "Ventana mini flotante", macL4: "Atajos de teclado", macChip: "macOS 13+ · Intel y Apple Silicon", andChip: "Android 8 o más nuevo", demoKick: "EN MOVIMIENTO", demoP: "Anime, carros, paisajes o tus propios videos: elige uno y queda vivo detrás de tus apps.", featKick: "FUNCIONES", featP: "Lo que esperas de una app de fondos, más los detalles que la hacen cómoda todos los días.", cmpKick: "COMPARA", cmpP: "La versión gratis es completa. Pro quita la marca de agua y suma los Originales exclusivos.", faqKick: "AYUDA", faqP: "¿No ves tu pregunta? El asistente responde al instante con la ayuda de Mirage, sin enviar lo que escribes a nadie.", faqBtn: "Preguntar al asistente", footDesc: "Fondos de pantalla animados para Mac y Android. Gratis, sin cuenta y sin anuncios.", footProd: "Producto", footLegal: "Legal", footDl: "Descargar"
+      stmtH: "Tu fondo, en movimiento", stmt: "Tu fondo de pantalla ya no es una foto quieta. Se mueve, cambia con la hora y se pausa solo cuando juegas.", oriKick: "MIRAGE ORIGINALES", oriH: "Escenas hechas para Mirage", oriP: "Dibujadas con código, livianas y en bucle perfecto. 3 vienen gratis y 17 exclusivas llegan con Pro.", oriAlt: "Original de Mirage:", o1: "Amanecer", o2: "Día", o3: "Atardecer", o4: "Noche", o5: "Bosque", o6: "Nubes", o7: "Aurora", o8: "Luciérnagas", pfKick: "SIN LETRA CHICA", uniKick: "FONDOS VIVOS", uniP: "La misma escena acompaña tu día: cambia sola con la hora real, sin que toques nada.", tlAria: "Momentos del día", macP2: "Mirage pone el fondo detrás de tus ventanas y se queda en la barra de arriba, sin estorbar.", macL1: "Filtros, zoom y posición", macL2: "Protector de pantalla con tu fondo", macL3: "Ventana mini flotante", macL4: "Atajos de teclado", macChip: "macOS 13+ · Intel y Apple Silicon", andChip: "Android 8 o más nuevo", demoKick: "EN MOVIMIENTO", demoP: "Anime, carros, paisajes o tus propios videos: elige uno y queda vivo detrás de tus apps.", featKick: "FUNCIONES", featP: "Lo que esperas de una app de fondos, más los detalles que la hacen cómoda todos los días.", cmpKick: "COMPARA", cmpP: "La versión gratis es completa. Pro quita la marca de agua y suma los Originales exclusivos.", faqKick: "AYUDA", faqP: "¿No ves tu pregunta? Pregúntale al asistente: sabe de Mirage y de casi cualquier tema (menos código), y no guarda lo que escribes.", faqBtn: "Preguntar al asistente", footDesc: "Fondos de pantalla animados para Mac y Android. Gratis, sin cuenta y sin anuncios.", footProd: "Producto", footLegal: "Legal", footDl: "Descargar"
     };
     var F = en ? [
       ['Live everywhere', 'Gallery thumbnails move, and so does your wallpaper. It pauses on low battery or while you game.', '#7C4DFF', 'M8 5v14l11-7z'],
@@ -216,7 +216,7 @@ $('anim-btn').onclick = function () {
   pintarAnim(); onScroll();
 };
 $('lang').onchange = function (e) { LANG = e.target.value; en = LANG !== 'es'; try { localStorage.setItem('mirageLang', LANG); } catch (_) {} render(); };
-fetch('i18n.json?v=10').then(function (r) { return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
+fetch('i18n.json?v=11').then(function (r) { return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
 
 // ---- Originales: dos filas que se desplazan en sentidos opuestos (cuadros reales del video de portada) ----
 var ORI_F = [['o-amanecer', 'o1'], ['o-dia', 'o2'], ['o-atardecer', 'o3'], ['o-noche', 'o4'], ['o-bosque', 'o5'], ['o-nubes', 'o6'], ['o-aurora', 'o7'], ['o-luciernagas', 'o8']];
@@ -392,13 +392,14 @@ render();
   if (!c || !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(CONTACTO)) return;
   c.replaceChildren(' · ', el('a', { href: 'mailto:' + CONTACTO }, [CONTACTO])); })();
 
-// ---- Asistente de Mirage: responde con la lista de ayuda (faq.json). Sin internet ni APIs de pago; no envía tus preguntas a nadie. ----
+// ---- Asistente de Mirage: lo escrito va a la IA del servidor de Mirage (/ia, no guarda nada); si no responde, la lista de ayuda (faq.json). ----
+// Las preguntas sugeridas, pedir código, las cuentas y la hora se responden aquí mismo, sin enviar nada.
 (function () {
   var faq = null, btn = $('ay-btn'), pan = $('ay-panel'), log = $('ay-log'), inp = $('ay-in');
   if (!btn || !window.MirageAsistente) return;
   function L() { return document.documentElement.lang || 'es'; }
-  var AT = { es: { b: '¿Preguntas?', t: 'Asistente de Mirage', h: 'Hola 👋 Pregúntame sobre Mirage: cómo poner un fondo, el Pro, tu código…', ph: 'Escribe tu pregunta', s: 'Enviar', x: 'Cerrar', r: 'También te puede servir:', s2: 'Responde al instante · sin internet', g: 'Preguntas sugeridas', n: 'Tus preguntas no salen de tu navegador.', w: 'Escribiendo…' },
-            en: { b: 'Questions?', t: 'Mirage assistant', h: 'Hi 👋 Ask me about Mirage: how to set a wallpaper, Pro, your code…', ph: 'Type your question', s: 'Send', x: 'Close', r: 'This may help too:', s2: 'Answers instantly · works offline', g: 'Suggested questions', n: 'Your questions never leave your browser.', w: 'Typing…' } };
+  var AT = { es: { b: '¿Preguntas?', t: 'Asistente de Mirage', h: 'Hola 👋 Pregúntame sobre Mirage (cómo poner un fondo, el Pro, tu código…) o de cualquier otro tema.', ph: 'Escribe tu pregunta', s: 'Enviar', x: 'Cerrar', r: 'También te puede servir:', s2: 'Responde de todo · menos código', g: 'Preguntas sugeridas', n: 'Lo que escribes va al servidor de Mirage solo para responderte y no se guarda.', w: 'Escribiendo…' },
+            en: { b: 'Questions?', t: 'Mirage assistant', h: 'Hi 👋 Ask me about Mirage (how to set a wallpaper, Pro, your code…) or anything else.', ph: 'Type your question', s: 'Send', x: 'Close', r: 'This may help too:', s2: 'Answers anything · except code', g: 'Suggested questions', n: "What you type goes to Mirage's server only to answer you and isn't stored.", w: 'Typing…' } };
   var calma = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
   // Todo lo que se muestra va con textContent: lo que escribe la persona nunca se interpreta como HTML.
   function bajar() { log.scrollTop = log.scrollHeight; }
@@ -413,18 +414,42 @@ render();
   function textos() { var b = AT[L() === 'es' ? 'es' : 'en'], x = (I18N[L()] && I18N[L()].t) || {};
     return { b: x.ayB || b.b, t: x.ayT || b.t, h: x.ayH || b.h, ph: x.ayPh || b.ph, s: x.ayS || b.s, x: x.ayX || b.x, r: x.ayR || b.r, s2: x.ayS2 || b.s2, g: x.ayG || b.g, n: x.ayN || b.n, w: x.ayW || b.w }; }
   function item(id) { var it = faq && faq.find(function (f) { return f.id === id; }); return it ? (it[L()] || it.es) : null; }
-  var ocupado = false;
+  var ocupado = false, hist = [];   // hist: lo último que se habló (máx. 3), para que la IA entienda «¿y en Android?»
+  var IA = 'https://mirage-pro.manuchoofficial0829.workers.dev/ia';
+  function puntos() { var d = el('div', { class: 'ay-typing', role: 'status', 'aria-label': textos().w }, [el('i'), el('i'), el('i')]); log.append(d); bajar(); return d; }
   function escribiendo(fn) {   // indicador «escribiendo…» corto; sin animación si se pidió menos movimiento
     if (calma()) { fn(); return; }
-    var d = el('div', { class: 'ay-typing', role: 'status', 'aria-label': textos().w }, [el('i'), el('i'), el('i')]); log.append(d); bajar();
+    var d = puntos();
     setTimeout(function () { d.remove(); fn(); }, 520);
   }
+  function recordar(u, a) { hist.push({ u: String(u).slice(0, 400), a: String(a).slice(0, 600) }); if (hist.length > 3) hist.shift(); }
+  /** Pregunta a la IA del servidor. Resuelve con {ok, a} o {ok:false, error}; sin red, error HTTP o 20 s sin respuesta: {ok:false}. */
+  function preguntarIA(q, ctx) {
+    var ctl = window.AbortController ? new AbortController() : null, reloj;
+    var espera = new Promise(function (_, no) { reloj = setTimeout(function () { if (ctl) ctl.abort(); no(0); }, 20000); });
+    var pedido = fetch(IA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ q: q.slice(0, 600), lang: L(), ctx: ctx, hist: hist.slice(-3) }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); });
+    return Promise.race([pedido, espera]).then(function (j) { clearTimeout(reloj); return j && typeof j === 'object' ? j : { ok: false }; },
+      function () { clearTimeout(reloj); return { ok: false }; });
+  }
+  function listo() { ocupado = false; inp.focus(); }
   function preguntar(q, fija) {
     if (!faq || ocupado) return; ocupado = true; burbuja(q, true);
-    escribiendo(function () {
-      if (fija) burbuja(fija.a);
-      else { var r = MirageAsistente.responder(faq, q, L()); burbuja(r.respuesta); if (r.relacionadas.length) chips(r.relacionadas, textos().r); }
-      ocupado = false; inp.focus();
+    // pregunta sugerida: su respuesta de la ayuda, al instante (no gasta el cupo de la IA)
+    if (fija) { escribiendo(function () { burbuja(fija.a); recordar(q, fija.a); listo(); }); return; }
+    var r = MirageAsistente.responder(faq, q, L());
+    function deLaAyuda() { burbuja(r.respuesta); recordar(q, r.respuesta); if (r.relacionadas.length) chips(r.relacionadas, textos().r); listo(); }
+    // pedir código, cuentas y hora: siempre aquí (lo de código nunca sale del navegador)
+    if (!MirageAsistente.local || MirageAsistente.local(q)) { escribiendo(deLaAyuda); return; }
+    // lo demás va a la IA, con las respuestas de la ayuda que pueden servirle
+    var ctx = r.entendio ? [r.respuesta].concat(r.relacionadas.map(function (x) { return x.a; })).slice(0, 3) : [];
+    var d = puntos();
+    preguntarIA(q, ctx).then(function (j) {
+      d.remove();
+      if (j.ok && typeof j.a === 'string' && j.a.trim()) { burbuja(j.a.trim()); recordar(q, j.a.trim()); listo(); }
+      else if (j.error === 'codigo') { var it = faq.find(function (f) { return f.id === 'nocodigo'; }), a = it ? (it[r.lang] || it.es).a : r.respuesta; burbuja(a); recordar(q, a); listo(); }
+      else deLaAyuda();   // sin internet, sin cupo o cualquier fallo: la ayuda de siempre
     });
   }
   function saludar() { var t = textos(); burbuja(t.h); chips(['poner', 'marca', 'pro', 'activar'].map(item), t.g); }
@@ -435,7 +460,7 @@ render();
   function abrir() {
     pintarAy();
     pan.hidden = false; btn.setAttribute('aria-expanded', 'true'); inp.focus();
-    if (!faq) fetch('faq.json?v=11').then(function (r) { return r.json(); }).then(function (j) { faq = j; saludar(); }).catch(function () {});
+    if (!faq) fetch('faq.json?v=12').then(function (r) { return r.json(); }).then(function (j) { faq = j; saludar(); }).catch(function () {});
   }
   function cerrar() { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   btn.onclick = function () { if (pan.hidden) abrir(); else cerrar(); };
