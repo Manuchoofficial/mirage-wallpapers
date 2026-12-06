@@ -264,6 +264,14 @@ function arte(i) {
   })(i);
 })();
 
+// ---- saltos del menú (#pro, #preguntas…): antes de saltar se calcula la página entera, así el salto cae justo donde debe ----
+(function () {
+  function completa() { document.documentElement.classList.add('cv-off'); }
+  if (location.hash.length > 1) completa();
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) completa(); }, true);
+  addEventListener('hashchange', completa);
+})();
+
 // ---- rendimiento: las animaciones infinitas solo corren en las secciones que se ven (las demás quedan en pausa) ----
 (function () {
   var secs = document.querySelectorAll('main > section');
@@ -329,6 +337,8 @@ document.querySelectorAll('#tl button').forEach(function (b) { b.onclick = funct
 
 // ---- todo lo ligado al scroll en un solo requestAnimationFrame (solo transform y opacity) ----
 var pend = false, ZOOM = document.querySelectorAll('[data-zoom]'), PAR = document.querySelectorAll('[data-par]');
+// una sección lejos de la pantalla no se mide (medirla obligaría al navegador a calcularla entera)
+function lejos(x) { var sec = x.closest('section'); return sec && sec.classList.contains('cv') && !sec.classList.contains('vis'); }
 function prog(elm, a, b) { var r = elm.getBoundingClientRect(), H = innerHeight; return Math.max(0, Math.min(1, (H * a - r.top) / (H * (a - b)))); }
 function frame() {
   pend = false; var H = innerHeight;
@@ -343,8 +353,8 @@ function frame() {
   if (sq && !CALMA) { var rs = sq.getBoundingClientRect(), ps = Math.max(0, Math.min(1, -rs.top / Math.max(1, sq.offsetHeight - H)));
     if (rs.bottom > 0 && rs.top < H) { pintarSeq(false, ps); $('seq-imgs').style.transform = still() ? '' : 'scale(' + (1.12 - .12 * ps).toFixed(4) + ')'; } }
   // capturas que crecen y paralaje
-  ZOOM.forEach(function (z) { if (still()) { z.style.transform = ''; return; } var k = prog(z.parentNode, 1, .25); z.style.transform = 'scale(' + (.86 + .14 * k).toFixed(4) + ')'; });
-  PAR.forEach(function (x) { if (still()) { x.style.transform = ''; return; } var r = x.getBoundingClientRect(), c = r.top + r.height / 2 - H / 2;
+  ZOOM.forEach(function (z) { if (lejos(z)) return; if (still()) { z.style.transform = ''; return; } var k = prog(z.parentNode, 1, .25); z.style.transform = 'scale(' + (.86 + .14 * k).toFixed(4) + ')'; });
+  PAR.forEach(function (x) { if (lejos(x)) return; if (still()) { x.style.transform = ''; return; } var r = x.getBoundingClientRect(), c = r.top + r.height / 2 - H / 2;
     x.style.transform = 'translate3d(0,' + (-c * parseFloat(x.dataset.par)).toFixed(1) + 'px,0)'; });
 }
 function onScroll() { if (!pend) { pend = true; requestAnimationFrame(frame); } }

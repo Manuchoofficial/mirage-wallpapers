@@ -420,6 +420,10 @@ td:nth-child(3) .ok{background:rgba(240,69,122,.18);color:#FF8FA8}
 @media (max-width:520px){.ay-panel{right:8px;left:8px;bottom:8px;width:auto;height:calc(100vh - 16px);border-radius:22px}.ay-btn{right:14px;bottom:14px}}
 
 /* ---- frase que se ilumina al bajar ---- */
+/* rendimiento: las secciones de abajo no se calculan hasta acercarse (alturas reales medidas para que el scroll no salte) */
+.cv{content-visibility:auto;contain-intrinsic-size:auto var(--cvd)}
+@media (max-width:820px){.cv{contain-intrinsic-size:auto var(--cvm)}}
+html.cv-off .cv{content-visibility:visible}
 html.js main>section:not(.vis) *,html.js main>section:not(.vis) *::before,html.js main>section:not(.vis) *::after,html.js main>section:not(.vis)::before,html.js main>section:not(.vis)::after{animation-play-state:paused!important}
 .stmt{position:relative;height:170vh}
 .stmt+.sec{padding-top:clamp(24px,4vw,56px)}
@@ -609,7 +613,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Mirage Originales: cuadros del video de portada (solo fondos hechos para Mirage) -->
-<section id="originales" class="sec" aria-labelledby="ori-t">
+<section style="--cvm:663px;--cvd:861px" id="originales" class="cv sec" aria-labelledby="ori-t">
 <div class="wrap">
 <div class="hd hd-c">
 <span class="ey rv"><span data-t="oriKick">MIRAGE ORIGINALES</span></span>
@@ -647,7 +651,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </div>
 </section>
-<section class="sec sec-s" aria-labelledby="pts-t">
+<section style="--cvm:695px;--cvd:261px" class="cv sec sec-s" aria-labelledby="pts-t">
 <div class="wrap">
 <h2 id="pts-t" class="sr"><span data-t="uniH">Lo que hace única a Mirage</span></h2>
 <ul class="pts" data-stagger>
@@ -665,7 +669,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Mac: titular grande y la captura real que crece al bajar -->
-<section id="mac" class="sec" aria-labelledby="mac-t">
+<section style="--cvm:987px;--cvd:1504px" id="mac" class="cv sec" aria-labelledby="mac-t">
 <div class="wrap">
 <div class="hd hd-c">
 <span class="ey rv"><span data-t="macKick">EN TU MAC</span></span>
@@ -684,7 +688,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Celular: imagen a la izquierda, texto a la derecha -->
-<section id="celular" class="sec" aria-labelledby="c-t">
+<section style="--cvm:1071px;--cvd:796px" id="celular" class="cv sec" aria-labelledby="c-t">
 <div class="wrap split split-r">
 <div class="cel-v rv">
 <div class="wcard w1" aria-hidden="true"><div class="par" data-par="-.08"><img src="img/o-aurora.webp" alt="" width="800" height="450" loading="lazy" decoding="async"></div></div>
@@ -704,7 +708,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- La app por dentro: capturas reales de la app de Android 3.6.1 -->
-<section id="app" class="sec" aria-labelledby="app-t">
+<section style="--cvm:824px;--cvd:1000px" id="app" class="cv sec" aria-labelledby="app-t">
 <div class="wrap">
 <div class="hd hd-c">
 <span class="ey rv"><span data-t="appKick">LA APP POR DENTRO</span></span>
@@ -720,7 +724,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Demo: video liviano que solo se carga al verlo; crece al bajar -->
-<section class="sec" aria-labelledby="demo-t">
+<section style="--cvm:493px;--cvd:1189px" class="cv sec" aria-labelledby="demo-t">
 <div class="wrap">
 <div class="hd hd-c">
 <span class="ey rv"><span data-t="demoKick">EN MOVIMIENTO</span></span>
@@ -732,7 +736,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Datos verificables (en vez de testimonios: nada inventado) -->
-<section class="sec" aria-labelledby="pf-t">
+<section style="--cvm:758px;--cvd:639px" class="cv sec" aria-labelledby="pf-t">
 <div class="band">
 <div class="wrap band-in">
 <div class="hd">
@@ -753,7 +757,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Funciones (bento) -->
-<section id="funciones" class="sec" aria-labelledby="f-t">
+<section style="--cvm:2894px;--cvd:1626px" id="funciones" class="cv sec" aria-labelledby="f-t">
 <div class="wrap">
 <div class="hd hd-c">
 <span class="ey rv"><span data-t="featKick">FUNCIONES</span></span>
@@ -765,7 +769,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Pro: presentación tipo keynote -->
-<section id="pro" class="sec" aria-labelledby="pro-t">
+<section style="--cvm:1444px;--cvd:1327px" id="pro" class="cv sec" aria-labelledby="pro-t">
 <div class="wrap">
 <div class="pro rv">
 <div class="pro-bg" aria-hidden="true"></div>
@@ -784,7 +788,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Gratis vs Pro -->
-<section id="comparar" class="sec" aria-labelledby="cmp-t">
+<section style="--cvm:968px;--cvd:1044px" id="comparar" class="cv sec" aria-labelledby="cmp-t">
 <div class="wrap">
 <div class="hd hd-c">
 <span class="ey rv"><span data-t="cmpKick">COMPARA</span></span>
@@ -824,7 +828,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Cierre -->
-<section class="sec" aria-labelledby="end-t">
+<section style="--cvm:627px;--cvd:781px" class="cv sec" aria-labelledby="end-t">
 <div class="wrap">
 <div class="end rv">
 <div class="end-bg" aria-hidden="true"><i></i><i></i><i></i></div>
