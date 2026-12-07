@@ -66,7 +66,7 @@ function render() {
   var t = en ? {
       lang: 'ES', navCta: 'Download free', badge: 'For Mac, Windows and Android', h1a: 'Your screen,', h1b: 'alive.',
       sub: 'Mirage plays live wallpapers on your Mac or Windows PC desktop and your Android phone. Anime, cars, landscapes or your own videos — in motion, lightweight and free.',
-      dlMac: 'Download for Mac', dlAndroid: 'Download for Android', s1: 'quality', s2: 'ads', s3: 'languages', free: 'Version 3.9.2 · Free · No account needed · macOS 13+, Windows 10/11 and Android 8+',
+      dlMac: 'Download for Mac', dlAndroid: 'Download for Android', s1: 'quality', s2: 'ads', s3: 'languages', free: 'Version 3.9.3 · Free · No account needed · macOS 13+, Windows 10/11 and Android 8+',
       macKick: 'ON YOUR MAC', macH: 'Wallpapers that move behind your desktop', macP: 'Filters like black & white, zoom and position, a screen saver with your wallpaper, a mini floating window and keyboard shortcuts. It pauses on its own while you game.',
       featH: 'Everything you need', andKick: 'ON YOUR PHONE', andH: 'Made for your phone', andP: 'Full-screen wallpapers, ready for your phone. Find more in “Explore” or use your own videos.',
       uniH: 'What makes Mirage different', uni1h: 'Living wallpapers.', uni1: 'The same scene changes on its own with the time of day: sunrise, day, sunset and night.', uni2h: 'Mirage Originals.', uni2: 'Wallpapers made for Mirage, lightweight and perfectly looped.', uni3h: 'Mac, Windows and Android with one code.', uni3: 'Pro works on up to 3 devices, all three systems together.', uni4h: 'Gentle on your battery.', uni4: 'It pauses while you game, on battery and when you can\'t see the desktop.', cmp7: 'Mirage Originals', cmp8: 'Living wallpapers (change with the time of day)', cmp9: 'Free 3-day Pro trial', cmp9a: 'Once per device', demoH: 'See it move', cmpH: 'Free vs Pro', cmpFree: 'Free', cmp1: 'Animated wallpapers on Mac, Windows and Android', cmp2: 'Gallery, sections and favorites', cmp3: 'Pause while gaming and on battery', cmp4: 'Watermark', cmpSi: 'Yes', cmpNo: 'No', cmp5: 'Devices', cmp5a: 'No limit', cmp5b: 'Up to 3, Mac, Windows and Android with one code', cmp6: 'Price', cmp6b: '4.99 USD once', proH: 'No watermark. Forever.', proP: 'The app is free and complete. Pro removes the “Mirage · free version” mark and supports an independent developer.', pro1: 'No watermark, forever', pro2: '17 exclusive Originals made for Mirage, with living wallpapers that change on their own with the time of day', pro3: 'One code for 3 devices, Mac, Windows and Android together', pro4: 'One-time payment, no subscription · refund within 14 days', pro5: 'Try it free for 3 days in the app (once per device)', proPago: 'one time', proBtn: 'Buy Mirage Pro', proNota: 'Secure payment with Payhip · then paste the code in the app', priv: 'Privacy', term: 'Terms', faqH: 'Questions', endH: 'Bring your screen to life', endP: 'Free to try on Mac, Windows and Android.', foot: '© 2026 Mirage Wallpapers', foot2: 'Made with ♥ by an independent developer',
@@ -82,7 +82,7 @@ function render() {
     } : {
       lang: 'EN', navCta: 'Descargar gratis', badge: 'Para Mac, Windows y Android', h1a: 'Tu pantalla,', h1b: 'viva.',
       sub: 'Mirage pone fondos animados en el escritorio de tu Mac o tu PC con Windows y en tu celular Android. Anime, carros, paisajes o tus propios videos: en movimiento, livianos y gratis.',
-      dlMac: 'Descargar para Mac', dlAndroid: 'Descargar para Android', s1: 'calidad', s2: 'anuncios', s3: 'idiomas', free: 'Versión 3.9.2 · Gratis · Sin crear cuenta · macOS 13+, Windows 10/11 y Android 8+',
+      dlMac: 'Descargar para Mac', dlAndroid: 'Descargar para Android', s1: 'calidad', s2: 'anuncios', s3: 'idiomas', free: 'Versión 3.9.3 · Gratis · Sin crear cuenta · macOS 13+, Windows 10/11 y Android 8+',
       macKick: 'EN TU MAC', macH: 'Fondos que se mueven detrás de tu escritorio', macP: 'Filtros como blanco y negro, zoom y posición, protector de pantalla con tu fondo, ventana mini flotante y atajos de teclado. Se pausa solo cuando juegas.',
       featH: 'Todo lo que necesitas', andKick: 'EN TU CELULAR', andH: 'Hecha para tu celular', andP: 'Fondos a pantalla completa, listos para tu celular. Busca más en «Explorar» o usa tus propios videos.',
       uniH: 'Lo que hace única a Mirage', uni1h: 'Fondos vivos.', uni1: 'La misma escena cambia sola con la hora real: amanecer, día, atardecer y noche.', uni2h: 'Mirage Originales.', uni2: 'Fondos hechos para Mirage, livianos y en bucle perfecto.', uni3h: 'Mac, Windows y Android con un solo código.', uni3: 'El Pro sirve en hasta 3 equipos, los tres sistemas juntos.', uni4h: 'Cuida tu batería.', uni4: 'Se pausa al jugar, con batería y cuando no se ve el escritorio.', cmp7: 'Mirage Originales', cmp8: 'Fondos vivos (cambian con la hora)', cmp9: 'Prueba gratis de Pro por 3 días', cmp9a: 'Una vez por equipo', demoH: 'Míralo en movimiento', cmpH: 'Gratis vs Pro', cmpFree: 'Gratis', cmp1: 'Fondos animados en Mac, Windows y Android', cmp2: 'Galería, secciones y favoritos', cmp3: 'Pausa al jugar y con batería', cmp4: 'Marca de agua', cmpSi: 'Sí', cmpNo: 'No', cmp5: 'Equipos', cmp5a: 'Sin límite', cmp5b: 'Hasta 3, Mac, Windows y Android con un solo código', cmp6: 'Precio', cmp6b: '4.99 USD una vez', proH: 'Sin marca de agua. Para siempre.', proP: 'La app es gratis y completa. El Pro quita la marca «Mirage · versión gratis» y apoya a un desarrollador independiente.', pro1: 'Sin marca de agua, para siempre', pro2: '17 Originales exclusivos hechos para Mirage, con fondos vivos que cambian solos con la hora', pro3: 'Un solo código para 3 equipos, Mac, Windows y Android juntos', pro4: 'Pago único, sin suscripción · reembolso en 14 días', pro5: 'Pruébalo gratis 3 días desde la app (una vez por equipo)', proPago: 'una sola vez', proBtn: 'Comprar Mirage Pro', proNota: 'Pago seguro con Payhip · luego pegas el código en la app', priv: 'Privacidad', term: 'Términos', faqH: 'Preguntas', endH: 'Dale vida a tu pantalla', endP: 'Gratis para probar en Mac, Windows y Android.', foot: '© 2026 Mirage Wallpapers', foot2: 'Hecho con ♥ por un desarrollador independiente',
@@ -216,7 +216,7 @@ $('anim-btn').onclick = function () {
   pintarAnim(); onScroll();
 };
 $('lang').onchange = function (e) { LANG = e.target.value; en = LANG !== 'es'; try { localStorage.setItem('mirageLang', LANG); } catch (_) {} render(); };
-fetch('i18n.json?v=13').then(function (r) { return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
+fetch('i18n.json?v=14').then(function (r) { return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
 
 // ---- Originales: dos filas que se desplazan en sentidos opuestos (cuadros reales del video de portada) ----
 var ORI_F = [['o-amanecer', 'o1'], ['o-dia', 'o2'], ['o-atardecer', 'o3'], ['o-noche', 'o4'], ['o-bosque', 'o5'], ['o-nubes', 'o6'], ['o-aurora', 'o7'], ['o-luciernagas', 'o8']];
@@ -367,11 +367,9 @@ addEventListener('scroll', onScroll, { passive: true }); addEventListener('resiz
 // Celular en vertical: la versión vertical. Quieto (reducir movimiento o «Pausar animaciones»): solo la foto, sin video.
 (function () {
   var hero = $('inicio'), caja = $('hero-media'); if (!hero || !caja) return;
-  var img = caja.querySelector('img'), v = caja.querySelector('video'), vis = true;
+  var v = caja.querySelector('video'), vis = true;
   var vertical = window.matchMedia ? matchMedia('(max-aspect-ratio: 4/5)') : { matches: false };
   function base() { return vertical.matches ? 'img/hero-lago-v' : 'img/hero-lago-h'; }
-  function foto() { var s = base() + '.jpg'; if (img.getAttribute('src') !== s) img.src = s; }
-  foto();
   function jugar() {
     if (still() || document.hidden || !vis) { if (!v.paused) v.pause(); return; }
     var s = base() + '.mp4';
@@ -379,7 +377,7 @@ addEventListener('scroll', onScroll, { passive: true }); addEventListener('resiz
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
   v.addEventListener('playing', function () { v.classList.add('on'); });
-  if (vertical.addEventListener) vertical.addEventListener('change', function () { foto(); jugar(); });
+  if (vertical.addEventListener) vertical.addEventListener('change', jugar);   // la foto la cambia <picture> solo
   function iniciar() {
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; jugar(); }).observe(caja);
     document.addEventListener('visibilitychange', jugar);
@@ -509,32 +507,4 @@ render();
   new MutationObserver(pintarAy).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   pintarAy();
 })();
-})();
-
-/* Descarga según tu sistema: un solo botón grande (el de tu equipo), «También para …» con los otros y solo la ayuda que te sirve.
-   En iPhone, Linux o si no se reconoce, se ven los tres como siempre. */
-(function () {
-  var ua = navigator.userAgent || '', pl = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  var os = /Android/i.test(ua) ? 'android'
-    : (/Win/i.test(pl) || /Windows NT/i.test(ua)) ? 'win'
-    : /iPhone|iPad|iPod/i.test(ua) ? ''
-    : (/Mac/i.test(pl) || /Macintosh/i.test(ua)) ? (navigator.maxTouchPoints > 1 ? '' : 'mac') : '';
-  var fila = document.getElementById('descargar'), otros = document.getElementById('otros');
-  if (!os || !fila || !otros) return;
-  var nombres = { mac: 'Mac', android: 'Android', win: 'Windows' }, resto = [];
-  Array.prototype.forEach.call(fila.querySelectorAll('a[data-os]'), function (b) {
-    if (b.getAttribute('data-os') === os) { b.classList.remove('btn-2'); b.classList.add('btn-1'); fila.insertBefore(b, fila.firstChild); }
-    else { b.style.display = 'none'; resto.push(b); }
-  });
-  resto.forEach(function (b, i) {
-    var a = document.createElement('a'); a.href = b.href; a.textContent = nombres[b.getAttribute('data-os')];
-    if (i > 0) otros.appendChild(document.createTextNode('·'));
-    otros.appendChild(a);
-  });
-  otros.style.display = '';
-  var inst = document.querySelector('.inst');
-  if (inst) {
-    inst.classList.add('uno');
-    Array.prototype.forEach.call(inst.querySelectorAll('details[data-os]'), function (d) { if (d.getAttribute('data-os') !== os) d.style.display = 'none'; });
-  }
 })();

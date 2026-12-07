@@ -1,0 +1,7 @@
+/* Antes de dibujar la página: qué sistema tiene quien entra (para mostrar su botón de descarga sin que la página «brinque") */
+(function () {
+  var u = navigator.userAgent || '', p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var o = /Android/i.test(u) ? 'android' : (/Win/i.test(p) || /Windows NT/i.test(u)) ? 'win' : /iPhone|iPad|iPod/i.test(u) ? ''
+    : (/Mac/i.test(p) || /Macintosh/i.test(u)) ? (navigator.maxTouchPoints > 1 ? '' : 'mac') : '';
+  if (o) document.documentElement.setAttribute('data-os', o);
+})();
