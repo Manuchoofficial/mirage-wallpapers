@@ -363,12 +363,48 @@ addEventListener('scroll', onScroll, { passive: true }); addEventListener('resiz
 (function () { var s = document.querySelector('.shots'), mq = window.matchMedia && matchMedia('(max-width:820px)'); if (!s || !mq) return;
   function foco() { if (mq.matches) s.tabIndex = 0; else s.removeAttribute('tabindex'); }   // mismo corte que el CSS de .shots
   foco(); if (mq.addEventListener) mq.addEventListener('change', foco); })();
-var hero = $('inicio');
-hero.addEventListener('mousemove', function (e) {
-  if (still()) return;
-  var r = hero.getBoundingClientRect();
-  hero.style.setProperty('--x', (e.clientX - r.left) / r.width * 100 + '%'); hero.style.setProperty('--y', (e.clientY - r.top) / r.height * 100 + '%');
-});
+// Portada: un Original de Mirage en movimiento (el lago de noche) de fondo; con el mouse se mueve unos px (paralaje).
+// Celular en vertical: la versión vertical. Quieto (reducir movimiento o «Pausar animaciones»): solo la foto, sin video.
+(function () {
+  var hero = $('inicio'), caja = $('hero-media'); if (!hero || !caja) return;
+  var img = caja.querySelector('img'), v = caja.querySelector('video'), vis = true;
+  var vertical = window.matchMedia ? matchMedia('(max-aspect-ratio: 4/5)') : { matches: false };
+  function base() { return vertical.matches ? 'img/hero-lago-v' : 'img/hero-lago-h'; }
+  function foto() { var s = base() + '.jpg'; if (img.getAttribute('src') !== s) img.src = s; }
+  foto();
+  function jugar() {
+    if (still() || document.hidden || !vis) { if (!v.paused) v.pause(); return; }
+    var s = base() + '.mp4';
+    if (v.getAttribute('src') !== s) { v.classList.remove('on'); v.src = s; }
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  v.addEventListener('playing', function () { v.classList.add('on'); });
+  if (vertical.addEventListener) vertical.addEventListener('change', function () { foto(); jugar(); });
+  function iniciar() {
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; jugar(); }).observe(caja);
+    document.addEventListener('visibilitychange', jugar);
+    var ab = $('anim-btn'); if (ab) ab.addEventListener('click', function () { setTimeout(jugar, 0); });
+    jugar();
+  }
+  // el video arranca cuando la página ya cargó (la foto se ve desde el principio): no estorba a lo primero que se ve
+  function luego() { if (window.requestIdleCallback) requestIdleCallback(iniciar, { timeout: 1200 }); else setTimeout(iniciar, 300); }
+  if (document.readyState === 'complete') luego(); else addEventListener('load', luego);
+  // paralaje suave hacia el puntero (solo con mouse)
+  if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+  var tx = 0, ty = 0, x = 0, y = 0, rq = 0;
+  function paso() {
+    x += (tx - x) * 0.07; y += (ty - y) * 0.07;
+    caja.style.setProperty('--px', x.toFixed(2) + 'px'); caja.style.setProperty('--py', y.toFixed(2) + 'px');
+    rq = (Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05) ? requestAnimationFrame(paso) : 0;
+  }
+  hero.addEventListener('mousemove', function (e) {
+    if (still()) return;
+    var h = Math.min(hero.offsetHeight, innerHeight);
+    tx = -(e.clientX / innerWidth - 0.5) * 26; ty = -((e.clientY - hero.getBoundingClientRect().top) / h - 0.5) * 16;
+    if (!rq) rq = requestAnimationFrame(paso);
+  }, { passive: true });
+  hero.addEventListener('mouseleave', function () { tx = ty = 0; if (!rq) rq = requestAnimationFrame(paso); });
+})();
 var faqAy = $('faq-ay'); if (faqAy) faqAy.onclick = function () { var b = $('ay-btn'), p = $('ay-panel'); if (b && p && p.hidden) b.click(); else if ($('ay-in')) $('ay-in').focus(); };
 
 // videos: botón propio de pausa/reproducir; sin autoplay con "reducir movimiento"; solo se descargan al verse
