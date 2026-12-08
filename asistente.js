@@ -33,6 +33,9 @@
     return p;
   }
   // ---- extras: cuentas, hora y fecha (todo local) ----
+  // «Windows 10/11», «macOS 13» o «Android 8+» dentro de una frase no son una cuenta: solo se calcula si el mensaje es la cuenta
+  // («10/11», «2+2=») o si la piden («cuánto es 10/11», «what is 3*4»).
+  const PIDE_CUENTA = /(?:^|\s)(cuanto (es|son|da)|calcul\w*|calcol\w*|resultado|how much is|what is|what s|whats|quanto (e|da|fa|fanno)|combien (fait|font)|wie ?viel (ist|sind|macht)|was ist|berechne\w*|rechne\w*|сколько будет|посчитай|вычисли)(?=\s|$)|計算|いくつ|얼마|계산|多少|等于|计算/u;
   function calcular(texto) {
     const pc = String(texto).match(/(\d+(?:[.,]\d+)?)\s*%\s*(?:de|of|do|da)\s*(\d+(?:[.,]\d+)?)/i);
     if (pc) { const a = parseFloat(pc[1].replace(",", ".")), b = parseFloat(pc[2].replace(",", ".")); return pc[1] + "% · " + pc[2] + " = " + (Math.round(a * b / 100 * 1e6) / 1e6).toLocaleString(); }
@@ -40,6 +43,7 @@
     if (!m) return null;
     const expr = m.map(x => x.trim()).filter(x => /\d\s*[-+*\/^%]\s*[\d(]|\d\s*%/.test(x)).sort((a, b) => b.length - a.length)[0];
     if (!expr) return null;
+    if (norm(String(texto).replace(/[×x]/g, "*").replace(/÷/g, "/").replace(expr, " ")) && !PIDE_CUENTA.test(norm(texto))) return null;
     const e = expr.replace(/(\d),(\d)/g, "$1.$2").replace(/\s+/g, "");
     let i = 0;
     const num = () => { let j = i; while (i < e.length && /[\d.]/.test(e[i])) i++; const v = parseFloat(e.slice(j, i)); if (isNaN(v)) throw 0; return v; };
@@ -50,13 +54,20 @@
     try { const v = suma(); if (i !== e.length || !isFinite(v)) return null; return expr.trim() + " = " + (Math.round(v * 1e6) / 1e6).toLocaleString(); } catch (_) { return null; }
   }
   function horaFecha(q, lang) {
-    const loc = { es: "es", en: "en", pt: "pt-BR" }[lang], d = new Date();
-    if (/\b(que hora|hora es|what time|time is it|que horas|horas sao)\b/.test(q)) return ({ es: "Son las ", en: "It's ", pt: "São " })[lang] + d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" }) + " 🕒";
-    if (/\b(que dia|fecha|what day|date today|today|hoy|que dia e hoje|data de hoje)\b/.test(q)) return ({ es: "Hoy es ", en: "Today is ", pt: "Hoje é " })[lang] + d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " 📅";
+    const loc = { es: "es", en: "en", pt: "pt-BR", it: "it-IT", fr: "fr-FR", de: "de-DE", ru: "ru-RU", ja: "ja-JP", ko: "ko-KR", zh: "zh-CN" }[lang] || "es", d = new Date();
+    if (/\b(que hora|hora es|what time|time is it|que horas|horas sao)\b/.test(q)) return (({ es: "Son las ", en: "It's ", pt: "São ", it: "Sono le ", fr: "Il est ", de: "Es ist ", ru: "Сейчас ", ja: "今は ", ko: "지금은 ", zh: "现在是 " })[lang] || "") + d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" }) + " 🕒";
+    if (/\b(que dia|fecha|what day|date today|today|hoy|que dia e hoje|data de hoje)\b/.test(q)) return (({ es: "Hoy es ", en: "Today is ", pt: "Hoje é ", it: "Oggi è ", fr: "Nous sommes le ", de: "Heute ist ", ru: "Сегодня ", ja: "今日は ", ko: "오늘은 ", zh: "今天是 " })[lang] || "") + d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " 📅";
     return null;
   }
   // ---- guardias: pedir código / programar / saltarse el Pro, y preguntas que no son de Mirage ----
   const CODIGO = /(?:^|\s)(codigo fuente|source code|script|programar|programacion|programming|python|javascript|java|swift|kotlin|c\+\+|html|css|unity|unreal|godot|roblox|hacke\w*|hack\w*|crack\w*|pirat\w*|keygen|generador de codigos|codigos gratis|free code|bypass|saltar el pro|pro gratis|apk mod|mod apk|el codigo de mirage|codigo (de|del) (esta |la |tu |el |su )?(app|aplicacion|programa|proyecto|software|mirage)|codigo completo|app completa|aplicacion completa|todo el codigo|codigo entero|(dame|regalame|pasame|pasa|regala|consigueme|give me|send me|me da|me passa|me de) (un |una |el |la |a |an |um |uma |o )?(codigo|licencia|clave|key|code|license|chave)|repositorio|github|codice sorgente|codice (dell|della|di|del) ?(app|applicazione|mirage)|dammi (un |il )?codice|code source|code de l app|donne moi (un |le )?code|quellcode|gib mir (einen |den )?code|исходн\p{L}* код|код приложения|дай (мне )?код|взлом\p{L}*|ソースコード|コードをください|コードちょうだい|ハック|소스 코드|코드 줘|코드 주세요|해킹|源代码|源码|给我代码|破解|app code|code of (this|the) app|full code|whole code|codigo do app|codigo do aplicativo|como se hizo|como esta hecho|decompil|ingenieria inversa|reverse engineer|api key|token)(?![a-z])/u;
+  // las descargas están en GitHub (Releases): «github para descargar» o «el apk del repositorio» no es pedir código
+  const DESCARGA = /(?:^|\s)(descarg\w*|bajar\w*|download\w*|baix\w*|scaric\w*|telecharg\w*|herunterlad\w*|instal\w*|release\w*|apk|dmg|exe|скача\w*)(?=\s|$)|ダウンロード|다운로드|下载/u;
+  function pideCodigo(q) {
+    if (PROBAR.test(q)) q = q.replace(/pro gratis/g, " ");
+    if (DESCARGA.test(q)) q = q.replace(/(^|\s)(github|repositorio)(?=\s|$)/g, " ");
+    return CODIGO.test(q);
+  }
   const MIRAGE = /\b(mirage|fondo|fondos|wallpaper|wallpapers|fundo|fundos|pro|marca|watermark|codigo|licencia|license|equipo|equipos|celular|mac|android|app|aplicacion|pantalla|screen|tela|video|videos|bateria|battery|prueba|trial|originales|originals|descarg|download|baixar|instal|pagar|precio|price|reembolso|refund|ajuste|settings|hola|hello|oi|gracias|thanks|chao|bye|cuesta|cuanto|quanto|custa|cost|codgo|codig|marc|pag|compr|cobr|benefici|ventaj|vale la pena|worth|incluy|gratis|free|dinero|plata|precio|premium|suscrip|subscri|assinat|requisit|requirement|compatib|dispositiv|device|aparelho|windows|iphone|ipad)/;
   // idioma de la pregunta: se responde en el idioma en que te escriben (si no se nota, el de la app)
   const PAL = { es: ["hola","como","que","cuanto","cuesta","donde","quiero","puedo","mi","el","la","los","las","por","para","es","fondo","fondos","codigo","gracias","estas","tengo","sale","se","una","un","porque","quien","eres","chao","adios","tiene","hay","de","del","con","y","lo","le","mis","celular","pregunta","dime","sabes","receta","hoy","dia","hora","cual","cuando","esto","eso","pasa","funciona","en"],
@@ -89,7 +100,7 @@
     faq = faq.filter(x => x.id !== "_palabras");
     lang = detectar(q, lang, pal);
     const fuera = id => { const it = faq.find(x => x.id === id); return { entendio: false, lang, pregunta: "", respuesta: (it[lang] || it.es).a, relacionadas: [] }; };
-    if (CODIGO.test(PROBAR.test(q) ? q.replace(/pro gratis/g, " ") : q)) return fuera("nocodigo");
+    if (pideCodigo(q)) return fuera("nocodigo");
     const cuenta = calcular(texto); if (cuenta) return { entendio: true, lang, pregunta: "", respuesta: cuenta, relacionadas: [] };
     const hf = horaFecha(q, lang); if (hf) return { entendio: true, lang, pregunta: "", respuesta: hf, relacionadas: [] };
     const orden = faq.map(it => ({ it, p: puntaje(it, q, toks, lang) })).sort((a, b) => b.p - a.p);
@@ -111,7 +122,7 @@
   /** ¿Lo responde siempre la ayuda local? "codigo" (piden código: nunca va a la IA), "exacto" (cuentas, hora, fecha) o "". */
   function local(texto) {
     const q = norm(texto);
-    if (CODIGO.test(PROBAR.test(q) ? q.replace(/pro gratis/g, " ") : q)) return "codigo";
+    if (pideCodigo(q)) return "codigo";
     return calcular(texto) || horaFecha(q, "es") ? "exacto" : "";
   }
   global.MirageAsistente = { responder, norm, local };

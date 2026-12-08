@@ -61,6 +61,8 @@ var I18N = {};   // textos de los idiomas nuevos (i18n.json); el asistente tambi
   if (IDI.indexOf(LANG) < 0) LANG = 'en';
   var en = LANG !== 'es';
   var TX = {};
+  // título y descripción de la pestaña (y de Google): en español quedan los del HTML; en los demás idiomas, el lema del pie
+  var META = document.querySelector('meta[name="description"]'), META0 = { t: document.title, d: META ? META.content : '' };
 
 function render() {
   var t = en ? {
@@ -126,7 +128,7 @@ function render() {
       ["On how many devices can I use Pro?", "On 3 of your devices, Mac, Windows and Android together. To turn it on in another one without typing your purchase code: on the device with Pro open Pro → “Use Pro on another device” and, on the new one, Pro → “I have a code from another device”; type the 6-character code there (it's valid for 10 minutes). The new device counts toward the 3, and the free trial can't be moved. If you already use all 3 and changed devices, write to us and we'll free one."],
       ["I lost my code. How do I get it back?", "The code arrives by email from Payhip right after you pay: search your inbox for “Payhip” or “Mirage” (check spam too). If you can't find it, write to us through Payhip from your purchase email and we'll help you."],
       ["Refunds?", "Yes, within 14 days of purchase: write to us through Payhip and we'll refund you."],
-      ["Is there a Windows version?", "There's no Windows download yet: it's being tested and we'll publish it on this page when it's ready. For now Mirage is for Mac (macOS 13+) and Android (8+)."]
+      ["Is there a Windows or iPhone version?", "Yes, Mirage is now available for Windows 10 and 11: download it free with the “Download for Windows” button on this page. The first time, if Windows shows a warning, click “More info” → “Run anyway”. There is no iPhone version yet."]
     ] : [
       ["¿Es gratis?", "Sí. Mirage se descarga y se usa gratis en Mac, Windows y Android, sin cuenta y sin anuncios. La versión gratis muestra una marca de agua pequeña; Mirage Pro la quita."],
       ["¿Cómo la abro en la Mac la primera vez?", "Arrastra Mirage a Aplicaciones, haz clic derecho sobre la app → Abrir y confirma. En macOS 15 o más nuevo, si no aparece «Abrir»: Ajustes del Sistema → Privacidad y seguridad → «Abrir igualmente». Solo pasa la primera vez, porque la app no está notarizada por Apple."],
@@ -138,7 +140,7 @@ function render() {
       ["¿En cuántos equipos puedo usar el Pro?", "En 3 equipos tuyos, Mac, Windows y Android juntos. Para activarlo en otro sin escribir tu código de compra: en el equipo con Pro abre Pro → «Pasar Pro a otro equipo» y, en el nuevo, Pro → «Tengo un código de otro equipo»; escribe ahí el código de 6 letras y números (vale 10 minutos). El nuevo cuenta dentro de los 3, y la prueba gratis no se puede pasar. Si ya usas los 3 y cambiaste de equipo, escríbenos y liberamos uno."],
       ["Perdí mi código, ¿cómo lo recupero?", "El código te llega por correo de Payhip apenas pagas: busca «Payhip» o «Mirage» en tu correo (revisa también spam). Si no lo encuentras, escríbenos por Payhip con el correo con el que compraste y te ayudamos."],
       ["¿Hay reembolso?", "Sí, dentro de los 14 días siguientes a la compra: escríbenos por Payhip y te devolvemos el dinero."],
-      ["¿Hay versión para Windows?", "Todavía no hay descarga para Windows: está en pruebas y la publicaremos en esta página cuando esté lista. Por ahora Mirage es para Mac (macOS 13+) y Android (8+)."]
+      ["¿Hay versión para Windows o iPhone?", "Sí, Mirage ya está para Windows 10 y 11: descárgalo gratis con el botón «Descargar para Windows» de esta página. La primera vez, si Windows muestra un aviso, haz clic en «Más información» → «Ejecutar de todas formas». Para iPhone todavía no hay versión."]
     ];
     
   // idiomas nuevos: se reemplazan los textos en ingles por los de i18n.json
@@ -151,6 +153,9 @@ function render() {
     if (X.Q) Q = X.Q;
   }
   document.documentElement.lang = LANG;
+  var lema = LANG !== 'es' && t.footDesc ? String(t.footDesc) : '';
+  document.title = lema ? 'Mirage Wallpapers – ' + lema.split(/[.。]/)[0].trim() : META0.t;
+  if (META) META.content = lema || META0.d;
   $('lang').value = LANG;
   document.querySelectorAll('[data-t]').forEach(function (e) { if (t[e.dataset.t] != null) e.textContent = t[e.dataset.t]; });
   document.querySelectorAll('[data-alt]').forEach(function (e) { if (t[e.dataset.alt]) e.alt = t[e.dataset.alt]; });
@@ -216,7 +221,7 @@ $('anim-btn').onclick = function () {
   pintarAnim(); onScroll();
 };
 $('lang').onchange = function (e) { LANG = e.target.value; en = LANG !== 'es'; try { localStorage.setItem('mirageLang', LANG); } catch (_) {} render(); };
-fetch('i18n.json?v=14').then(function (r) { return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
+fetch('i18n.json?v=15').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
 
 // ---- Originales: dos filas que se desplazan en sentidos opuestos (cuadros reales del video de portada) ----
 var ORI_F = [['o-amanecer', 'o1'], ['o-dia', 'o2'], ['o-atardecer', 'o3'], ['o-noche', 'o4'], ['o-bosque', 'o5'], ['o-nubes', 'o6'], ['o-aurora', 'o7'], ['o-luciernagas', 'o8']];
@@ -429,11 +434,11 @@ render();
 // ---- Asistente de Mirage: lo escrito va a la IA del servidor de Mirage (/ia, no guarda nada); si no responde, la lista de ayuda (faq.json). ----
 // Las preguntas sugeridas, pedir código, las cuentas y la hora se responden aquí mismo, sin enviar nada.
 (function () {
-  var faq = null, btn = $('ay-btn'), pan = $('ay-panel'), log = $('ay-log'), inp = $('ay-in');
+  var faq = null, cargando = false, btn = $('ay-btn'), pan = $('ay-panel'), log = $('ay-log'), inp = $('ay-in');
   if (!btn || !window.MirageAsistente) return;
   function L() { return document.documentElement.lang || 'es'; }
-  var AT = { es: { b: '¿Preguntas?', t: 'Asistente de Mirage', h: 'Hola 👋 Pregúntame sobre Mirage (cómo poner un fondo, el Pro, tu código…) o de cualquier otro tema.', ph: 'Escribe tu pregunta', s: 'Enviar', x: 'Cerrar', r: 'También te puede servir:', s2: 'Responde de todo · menos código', g: 'Preguntas sugeridas', n: 'Lo que escribes va al servidor de Mirage solo para responderte y no se guarda.', w: 'Escribiendo…' },
-            en: { b: 'Questions?', t: 'Mirage assistant', h: 'Hi 👋 Ask me about Mirage (how to set a wallpaper, Pro, your code…) or anything else.', ph: 'Type your question', s: 'Send', x: 'Close', r: 'This may help too:', s2: 'Answers anything · except code', g: 'Suggested questions', n: "What you type goes to Mirage's server only to answer you and isn't stored.", w: 'Typing…' } };
+  var AT = { es: { b: '¿Preguntas?', t: 'Asistente de Mirage', h: 'Hola 👋 Pregúntame sobre Mirage (cómo poner un fondo, el Pro, tu código…) o de cualquier otro tema.', ph: 'Escribe tu pregunta', s: 'Enviar', x: 'Cerrar', r: 'También te puede servir:', s2: 'Responde de todo · menos código', e: 'No pude cargar la ayuda. Revisa tu conexión y vuelve a abrir el chat.', g: 'Preguntas sugeridas', n: 'Lo que escribes va al servidor de Mirage solo para responderte y no se guarda.', w: 'Escribiendo…' },
+            en: { b: 'Questions?', t: 'Mirage assistant', h: 'Hi 👋 Ask me about Mirage (how to set a wallpaper, Pro, your code…) or anything else.', ph: 'Type your question', s: 'Send', x: 'Close', r: 'This may help too:', s2: 'Answers anything · except code', e: "I couldn't load the help. Check your connection and open the chat again.", g: 'Suggested questions', n: "What you type goes to Mirage's server only to answer you and isn't stored.", w: 'Typing…' } };
   var calma = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
   // Todo lo que se muestra va con textContent: lo que escribe la persona nunca se interpreta como HTML.
   function bajar() { log.scrollTop = log.scrollHeight; }
@@ -446,7 +451,7 @@ render();
     log.append(fila); bajar();
   }
   function textos() { var b = AT[L() === 'es' ? 'es' : 'en'], x = (I18N[L()] && I18N[L()].t) || {};
-    return { b: x.ayB || b.b, t: x.ayT || b.t, h: x.ayH || b.h, ph: x.ayPh || b.ph, s: x.ayS || b.s, x: x.ayX || b.x, r: x.ayR || b.r, s2: x.ayS2 || b.s2, g: x.ayG || b.g, n: x.ayN || b.n, w: x.ayW || b.w }; }
+    return { b: x.ayB || b.b, t: x.ayT || b.t, h: x.ayH || b.h, ph: x.ayPh || b.ph, s: x.ayS || b.s, x: x.ayX || b.x, r: x.ayR || b.r, s2: x.ayS2 || b.s2, g: x.ayG || b.g, n: x.ayN || b.n, w: x.ayW || b.w, e: x.ayE || b.e }; }
   function item(id) { var it = faq && faq.find(function (f) { return f.id === id; }); return it ? (it[L()] || it.es) : null; }
   var ocupado = false, hist = [];   // hist: lo último que se habló (máx. 3), para que la IA entienda «¿y en Android?»
   var IA = 'https://mirage-pro.manuchoofficial0829.workers.dev/ia';
@@ -494,7 +499,11 @@ render();
   function abrir() {
     pintarAy();
     pan.hidden = false; btn.setAttribute('aria-expanded', 'true'); inp.focus();
-    if (!faq) fetch('faq.json?v=13').then(function (r) { return r.json(); }).then(function (j) { faq = j; saludar(); }).catch(function () {});
+    // sin la lista de ayuda el chat no puede responder: se avisa (antes quedaba en blanco) y se reintenta al volver a abrir
+    if (!faq && !cargando) { cargando = true;
+      fetch('faq.json?v=13').then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (j) { faq = j; saludar(); }, function () { burbuja(textos().e); })
+        .then(function () { cargando = false; }); }
   }
   function cerrar() { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
   btn.onclick = function () { if (pan.hidden) abrir(); else cerrar(); };
