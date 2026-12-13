@@ -221,7 +221,7 @@ $('anim-btn').onclick = function () {
   pintarAnim(); onScroll();
 };
 $('lang').onchange = function (e) { LANG = e.target.value; en = LANG !== 'es'; try { localStorage.setItem('mirageLang', LANG); } catch (_) {} render(); };
-fetch('i18n.json?v=15').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
+fetch('i18n.json?v=16').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
 
 // ---- Originales: dos filas que se desplazan en sentidos opuestos (cuadros reales del video de portada) ----
 var ORI_F = [['o-amanecer', 'o1'], ['o-dia', 'o2'], ['o-atardecer', 'o3'], ['o-noche', 'o4'], ['o-bosque', 'o5'], ['o-nubes', 'o6'], ['o-aurora', 'o7'], ['o-luciernagas', 'o8']];
