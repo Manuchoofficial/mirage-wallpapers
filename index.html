@@ -322,6 +322,7 @@ html[data-os=mac] .inst details[data-os]:not([data-os=mac]),html[data-os=android
 .dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2s var(--ease) infinite}
 .lanz{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:6px 12px;border-radius:999px;font:600 13px/1.2 var(--body,inherit);color:#CFE0FF;background:rgba(77,141,255,.12);border:1px solid rgba(77,141,255,.35)}.lanz .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#4D8DFF,#22D3EE)}.precio .antes{align-self:center;font:600 clamp(28px,4vw,48px)/1 var(--head);color:rgba(255,255,255,.38);text-decoration:line-through;text-decoration-thickness:3px;margin-right:4px}
+.setups{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}.setups figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0d12}.setups img{display:block;width:100%;height:auto}.setups figcaption{padding:12px 16px;font-size:14px;color:#9AA3B2}.nota-set{text-align:center;margin-top:14px;font-size:13px;color:#6B7383}@media (max-width:760px){.setups{grid-template-columns:1fr}}
 .precio{display:flex;align-items:flex-start;gap:8px;margin-top:18px}.precio b{font:700 clamp(96px,14vw,184px)/.9 var(--head);letter-spacing:-.055em;background:linear-gradient(180deg,#FFFFFF 18%,#9EC1FF 58%,#22D3EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}.precio span{margin-top:.6em;color:var(--mut);font-weight:700;font-size:clamp(16px,1.6vw,22px)}
 .pago{color:#CACAD0;font-size:16px;margin-top:-6px}
 .comprar{min-width:min(320px,100%);min-height:58px;font-size:17px;margin-top:10px}
@@ -880,6 +881,21 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </section>
 
 <!-- Pro: presentación tipo keynote -->
+<section class="sec" aria-labelledby="setup-t">
+<div class="wrap">
+<div class="hd hd-c">
+<span class="ey rv"><span data-t="setKick">EN TU ESCRITORIO</span></span>
+<h2 id="setup-t" class="h2 h2-xl rv rv-h"><span data-t="setH">Así se ve en tu escritorio</span></h2>
+<p class="lead rv"><span data-t="setP">El lago de noche con el reloj grande, en un setup cálido o en uno oscuro.</span></p>
+</div>
+<div class="setups rv">
+<figure><img src="img/setup/setup-comfy.jpg" width="1600" height="887" loading="lazy" decoding="async" alt="Escritorio cálido con el fondo del lago de noche y el reloj de Mirage" data-aria="setA1"><figcaption data-t="setC1">Cálido</figcaption></figure>
+<figure><img src="img/setup/setup-oscuro.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Escritorio oscuro con el fondo del lago de noche y el reloj de Mirage" data-aria="setA2"><figcaption data-t="setC2">Oscuro</figcaption></figure>
+</div>
+<p class="nota-set" data-t="setNota">Imágenes de ejemplo: el fondo y el reloj son los de la app.</p>
+</div>
+</section>
+
 <section style="--cvm:1444px;--cvd:1327px" id="pro" class="cv sec" aria-labelledby="pro-t">
 <div class="wrap">
 <div class="pro rv">
@@ -1015,6 +1031,6 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </aside>
 <script src="asistente.js?v=10" defer></script>
-<script src="app.js?v=25" defer></script>
+<script src="app.js?v=26" defer></script>
 </body>
 </html>
