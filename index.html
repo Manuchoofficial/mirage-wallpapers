@@ -36,7 +36,7 @@
   "description": "Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta y sin anuncios. Mirage Pro quita la marca de agua.",
   "operatingSystem": "macOS 13+, Windows 10/11, Android 8+",
   "applicationCategory": "MultimediaApplication",
-  "softwareVersion": "4.3.0",
+  "softwareVersion": "4.3.1",
   "inLanguage": ["es", "en", "pt", "it", "fr", "de", "ru", "ja", "ko", "zh"],
   "offers": [
     { "@type": "Offer", "name": "Mirage Wallpapers (gratis)", "price": "0", "priceCurrency": "USD" },
@@ -583,11 +583,14 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
   .pf b{font-size:32px}.pf span{font-size:13.5px}
   .precio b{font-size:64px}
   .pro{border-radius:28px;padding:28px 20px}.price-in{padding:30px 20px 24px}
-  .cmp{font-size:14px}.cmp th,.cmp td{padding:13px 10px}.cmp th[scope=row]{width:44%}
+  .cmp{font-size:14px}.cmp th,.cmp td{padding:13px 10px}.cmp th[scope=row]{width:auto}
+  /* Gratis vs Pro: en ruso o francés la tabla no cabía y se cortaba la columna Pro */
+  .cmp thead th{letter-spacing:.06em}.cmp tfoot td{padding:16px 8px 20px}.cmp .btn-s{padding:8px 10px}
   .qa button{padding:18px 16px;font-size:16px}.qb p{padding:0 16px 18px}
   .end{border-radius:28px}
   .foot-in{grid-template-columns:1fr 1fr;gap:28px}
 }
+@media (max-width:380px){.cmp{font-size:13px}.cmp th,.cmp td{padding:12px 6px}.cmp thead th{letter-spacing:0}.cmp tfoot td{padding:14px 4px 18px}.cmp .btn-s{padding:8px 6px;font-size:13px}.cmp td{overflow-wrap:anywhere}}
 @media (min-width:561px){.nav-cta-i{display:none}}
 @media (max-width:350px){.nav-cta{display:none}.pf{grid-template-columns:1fr}.pf li:nth-child(even){border-left:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none}.par,.zoom,.seq-imgs{transform:none!important}a:hover,button:hover,.card:hover,.qa:hover,.chk:hover,.btn:hover,.ori:hover,.mini li:hover{transform:none}}
@@ -641,7 +644,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <span data-t="dlWin">Descargar para Windows</span></a>
 </div>
 <p class="otros" id="otros"><span data-t="alsoFor">También para</span> <a data-os="mac" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg">Mac</a><a data-os="android" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk">Android</a><a data-os="win" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe">Windows</a></p>
-<p class="meta"><span data-t="free">Versión 4.3.0 · Gratis · Sin crear cuenta · macOS 13+, Windows 10/11 y Android 8+</span></p>
+<p class="meta"><span data-t="free">Versión 4.3.1 · Gratis · Sin crear cuenta · macOS 13+, Windows 10/11 y Android 8+</span></p>
 <div class="inst">
 <details data-os="mac">
 <summary><span data-t="macS">Primera vez en Mac: clic derecho → Abrir (ver pasos)</span></summary>
@@ -702,7 +705,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </section>
 
-<!-- 4.0: todo lo nuevo, por sistema (solo lo que trae de verdad la 4.3.0) -->
+<!-- 4.0: todo lo nuevo, por sistema (solo lo que trae de verdad la 4.3.1) -->
 <section id="novedades" class="sec" aria-labelledby="nov-t">
 <div class="wrap">
 <div class="hd hd-c">
@@ -891,8 +894,8 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <p class="lead rv"><span data-t="setP">El lago de noche con el reloj grande, en un setup cálido o en uno oscuro.</span></p>
 </div>
 <div class="setups rv">
-<figure><img src="img/setup/setup-comfy.jpg" width="1600" height="887" loading="lazy" decoding="async" alt="Escritorio cálido con el fondo del lago de noche y el reloj de Mirage" data-aria="setA1"><figcaption data-t="setC1">Cálido</figcaption></figure>
-<figure><img src="img/setup/setup-oscuro.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Escritorio oscuro con el fondo del lago de noche y el reloj de Mirage" data-aria="setA2"><figcaption data-t="setC2">Oscuro</figcaption></figure>
+<figure><img src="img/setup/setup-comfy.jpg" width="1600" height="887" loading="lazy" decoding="async" alt="Escritorio cálido con el fondo del lago de noche y el reloj de Mirage" data-alt="setA1"><figcaption data-t="setC1">Cálido</figcaption></figure>
+<figure><img src="img/setup/setup-oscuro.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Escritorio oscuro con el fondo del lago de noche y el reloj de Mirage" data-alt="setA2"><figcaption data-t="setC2">Oscuro</figcaption></figure>
 </div>
 <p class="nota-set" data-t="setNota">Imágenes de ejemplo: el fondo y el reloj son los de la app.</p>
 </div>
@@ -1033,6 +1036,6 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </aside>
 <script src="asistente.js?v=10" defer></script>
-<script src="app.js?v=29" defer></script>
+<script src="app.js?v=30" defer></script>
 </body>
 </html>
