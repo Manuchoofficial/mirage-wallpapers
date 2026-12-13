@@ -80,7 +80,7 @@ function render() {
       vidPause: 'Pause video', vidPlay: 'Play video', animPause: 'Pause animations', animPlay: 'Resume animations', portH: 'Mirage Originals in motion', ariaShots: 'App screenshots', ariaLang: 'Language',
       ariaPortada: 'Video: the same mountain landscape goes from sunrise to day, sunset and night; then forest, clouds, aurora and fireflies. All are Mirage Originals.', ariaDemo: 'Short video: Mirage animated wallpapers in motion', ariaVivo: 'Short video: the same wallpaper changes from sunrise to day, sunset and night',
       fuentes: 'Some wallpapers are used with permission from:',
-      stmtH: "Your wallpaper, in motion", stmt: "Your wallpaper is no longer a still photo. It moves, changes with the time of day and pauses on its own while you game.", oriKick: "MIRAGE ORIGINALS", oriH: "Scenes made for Mirage", oriP: "Drawn with code, lightweight and perfectly looped. 3 come free and 17 exclusive ones come with Pro.", oriAlt: "Mirage Original:", o1: "Sunrise", o2: "Day", o3: "Sunset", o4: "Night", o5: "Forest", o6: "Clouds", o7: "Aurora", o8: "Fireflies", pfKick: "NO FINE PRINT", uniKick: "LIVING WALLPAPERS", uniP: "The same scene follows your day: it changes on its own with the time of day, without you lifting a finger.", tlAria: "Times of day", macP2: "Mirage puts the wallpaper behind your windows and stays in the menu bar, out of the way.", macL1: "Filters, zoom and position", macL2: "Screen saver with your wallpaper", macL3: "Mini floating window", macL4: "Keyboard shortcuts", macChip: "macOS 13+ · Intel & Apple Silicon", andChip: "Android 8 or newer", demoKick: "IN MOTION", demoP: "Anime, cars, landscapes or your own videos: pick one and it comes alive behind your apps.", featKick: "FEATURES", featP: "What you expect from a wallpaper app, plus the details that make it comfortable every day.", cmpKick: "COMPARE", cmpP: "The free version is complete. Pro removes the watermark and adds the exclusive Originals.", faqKick: "HELP", faqP: "Don't see your question? Ask the assistant: it knows Mirage and almost any topic (except code), and doesn't store what you type.", faqBtn: "Ask the assistant", footDesc: "Animated wallpapers for Mac, Windows and Android. Free, no account and no ads.", footProd: "Product", footLegal: "Legal", footDl: "Download"
+      stmtH: "Your wallpaper, in motion", stmt: "Your wallpaper is no longer a still photo. It moves, changes with the time of day and pauses on its own while you game.", oriKick: "MIRAGE ORIGINALS", oriH: "Scenes made for Mirage", oriP: "Drawn with code, lightweight and perfectly looped. 3 come free and 17 exclusive ones come with Pro.", oriAlt: "Mirage Original:", o1: "Sunrise", o2: "Day", o3: "Sunset", o4: "Night", o5: "Forest", o6: "Clouds", o7: "Aurora", o8: "Fireflies", pfKick: "NO FINE PRINT", uniKick: "LIVING WALLPAPERS", uniP: "The same scene follows your day: it changes on its own with the time of day, without you lifting a finger.", tlAria: "Times of day", macP2: "Mirage puts the wallpaper behind your windows and stays in the menu bar, out of the way.", macL1: "Filters, zoom and position", macL2: "Screen saver with your wallpaper", macL3: "Mini floating window", macL4: "Keyboard shortcuts", macChip: "macOS 13+ · Intel & Apple Silicon", andChip: "Android 8 or newer", demoKick: "IN MOTION", demoP: "Anime, cars, landscapes or your own videos: pick one and it comes alive behind your apps.", featKick: "FEATURES", featP: "What you expect from a wallpaper app, plus the details that make it comfortable every day.", cmpKick: "COMPARE", cmpP: "The free version is complete. Pro removes the watermark and adds the exclusive Originals.", faqKick: "HELP", faqP: "Don't see your question? Ask the assistant: it knows Mirage and almost any topic (except code), answers up to 6 questions a day and doesn't store what you type.", faqBtn: "Ask the assistant", footDesc: "Animated wallpapers for Mac, Windows and Android. Free, no account and no ads.", footProd: "Product", footLegal: "Legal", footDl: "Download", wemLink: "Looking for Wallpaper Engine for Mac? Read this", wemFoot: "Wallpaper Engine for Mac", navN: "What's new", badgeNew: "New", badge4: "Mirage 4.0: a clock on your wallpaper & more", relKick: "NEW IN 4.0", relH: "Your day, on top of your wallpaper", relP: "A big clock in futuristic letters over your animated wallpaper: the day, the date and the time. It updates on its own and fades when the day changes. On Mac and Windows.", relChip: "Mac and Windows only · turn it on in Settings", relNote: "Live example with your device's time", relAria: "Example of the big clock over an animated wallpaper: a lake at night with the moon", novKick: "WHAT'S NEW", novH: "What's new in Mirage 4.0", novP: "Easier to get started, cleaner to look at and steadier on every system.", novG1: "In every app", novG2: "Mac and Windows", novG3: "Android", n1h: "Welcome screen and guided tour", n1: "The first time, it shows you what Mirage is with a moving wallpaper behind, then walks you through button by button. Replay it anytime from Settings.", n2h: "A cleaner design", n2: "Pure black, neutral greys and white buttons, with a single blue accent.", n3h: "AI assistant", n3: "Answers up to 6 questions per person per day. After that, it keeps helping you with the app's guide.", n4h: "Big clock on your wallpaper", n4: "The day in futuristic letters, the date and the time over your wallpaper. Turn it on in Settings.", n5h: "Delete many wallpapers at once", n5: "“Select” (or ⌘/Ctrl + click) and “Delete”, with a single confirmation.", n6h: "MoeWalls downloads", n6: "Wallpapers from MoeWalls now download and set properly.", n7h: "Mac: wallpapers ready on their own", n7: "Online wallpapers download themselves when you set them, and very heavy videos are optimized for your screen automatically.", n8h: "Mac: nothing interrupts your game", n8: "While you play, Mirage doesn't pop up notices over the game: it shows them when you're back.", n9h: "Your wallpaper, always showing", n9: "No more black or half-screen wallpaper: if the video takes a while, you see the wallpaper's photo and Mirage retries on its own.", n10h: "If your phone removes your wallpaper, it tells you", n10: "Put it back with a single tap.", n11h: "Glass bottom bar", n11: "Slide your finger along the bottom bar and the bubble follows you.", cmpBuy: "Buy Pro"
     } : {
       lang: 'EN', navCta: 'Descargar gratis', badge: 'Para Mac, Windows y Android', h1a: 'Tu pantalla,', h1b: 'viva.',
       sub: 'Mirage pone fondos animados en el escritorio de tu Mac o tu PC con Windows y en tu celular Android. Anime, carros, paisajes o tus propios videos: en movimiento, livianos y gratis.',
@@ -96,23 +96,23 @@ function render() {
       vidPause: 'Pausar video', vidPlay: 'Reproducir video', animPause: 'Pausar animaciones', animPlay: 'Reanudar animaciones', portH: 'Originales de Mirage en movimiento', ariaShots: 'Capturas de la app', ariaLang: 'Idioma',
       ariaPortada: 'Video: el mismo paisaje de montañas pasa de amanecer a día, atardecer y noche; luego bosque, nubes, aurora y luciérnagas. Todos son Originales de Mirage.', ariaDemo: 'Video corto: fondos animados de Mirage en movimiento', ariaVivo: 'Video corto: el mismo fondo cambia de amanecer a día, atardecer y noche',
       fuentes: 'Algunos fondos se usan con permiso de:',
-      stmtH: "Tu fondo, en movimiento", stmt: "Tu fondo de pantalla ya no es una foto quieta. Se mueve, cambia con la hora y se pausa solo cuando juegas.", oriKick: "MIRAGE ORIGINALES", oriH: "Escenas hechas para Mirage", oriP: "Dibujadas con código, livianas y en bucle perfecto. 3 vienen gratis y 17 exclusivas llegan con Pro.", oriAlt: "Original de Mirage:", o1: "Amanecer", o2: "Día", o3: "Atardecer", o4: "Noche", o5: "Bosque", o6: "Nubes", o7: "Aurora", o8: "Luciérnagas", pfKick: "SIN LETRA CHICA", uniKick: "FONDOS VIVOS", uniP: "La misma escena acompaña tu día: cambia sola con la hora real, sin que toques nada.", tlAria: "Momentos del día", macP2: "Mirage pone el fondo detrás de tus ventanas y se queda en la barra de arriba, sin estorbar.", macL1: "Filtros, zoom y posición", macL2: "Protector de pantalla con tu fondo", macL3: "Ventana mini flotante", macL4: "Atajos de teclado", macChip: "macOS 13+ · Intel y Apple Silicon", andChip: "Android 8 o más nuevo", demoKick: "EN MOVIMIENTO", demoP: "Anime, carros, paisajes o tus propios videos: elige uno y queda vivo detrás de tus apps.", featKick: "FUNCIONES", featP: "Lo que esperas de una app de fondos, más los detalles que la hacen cómoda todos los días.", cmpKick: "COMPARA", cmpP: "La versión gratis es completa. Pro quita la marca de agua y suma los Originales exclusivos.", faqKick: "AYUDA", faqP: "¿No ves tu pregunta? Pregúntale al asistente: sabe de Mirage y de casi cualquier tema (menos código), y no guarda lo que escribes.", faqBtn: "Preguntar al asistente", footDesc: "Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta y sin anuncios.", footProd: "Producto", footLegal: "Legal", footDl: "Descargar"
+      stmtH: "Tu fondo, en movimiento", stmt: "Tu fondo de pantalla ya no es una foto quieta. Se mueve, cambia con la hora y se pausa solo cuando juegas.", oriKick: "MIRAGE ORIGINALES", oriH: "Escenas hechas para Mirage", oriP: "Dibujadas con código, livianas y en bucle perfecto. 3 vienen gratis y 17 exclusivas llegan con Pro.", oriAlt: "Original de Mirage:", o1: "Amanecer", o2: "Día", o3: "Atardecer", o4: "Noche", o5: "Bosque", o6: "Nubes", o7: "Aurora", o8: "Luciérnagas", pfKick: "SIN LETRA CHICA", uniKick: "FONDOS VIVOS", uniP: "La misma escena acompaña tu día: cambia sola con la hora real, sin que toques nada.", tlAria: "Momentos del día", macP2: "Mirage pone el fondo detrás de tus ventanas y se queda en la barra de arriba, sin estorbar.", macL1: "Filtros, zoom y posición", macL2: "Protector de pantalla con tu fondo", macL3: "Ventana mini flotante", macL4: "Atajos de teclado", macChip: "macOS 13+ · Intel y Apple Silicon", andChip: "Android 8 o más nuevo", demoKick: "EN MOVIMIENTO", demoP: "Anime, carros, paisajes o tus propios videos: elige uno y queda vivo detrás de tus apps.", featKick: "FUNCIONES", featP: "Lo que esperas de una app de fondos, más los detalles que la hacen cómoda todos los días.", cmpKick: "COMPARA", cmpP: "La versión gratis es completa. Pro quita la marca de agua y suma los Originales exclusivos.", faqKick: "AYUDA", faqP: "¿No ves tu pregunta? Pregúntale al asistente: sabe de Mirage y de casi cualquier tema (menos código), responde hasta 6 preguntas al día y no guarda lo que escribes.", faqBtn: "Preguntar al asistente", footDesc: "Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta y sin anuncios.", footProd: "Producto", footLegal: "Legal", footDl: "Descargar", wemLink: "¿Buscas Wallpaper Engine para Mac? Lee esto", wemFoot: "Wallpaper Engine para Mac", navN: "Novedades", badgeNew: "Nuevo", badge4: "Mirage 4.0: reloj en tu fondo y más", relKick: "NUEVO EN 4.0", relH: "Tu día, encima de tu fondo", relP: "Un reloj grande con letras futuristas sobre tu fondo animado: el día, la fecha y la hora. Cambia solo y se funde al cambiar el día. En Mac y Windows.", relChip: "Solo en Mac y Windows · se activa en Ajustes", relNote: "Ejemplo en vivo con la hora de tu equipo", relAria: "Ejemplo del reloj grande sobre un fondo animado: un lago de noche con luna", novKick: "NOVEDADES", novH: "Lo nuevo de Mirage 4.0", novP: "Más fácil de empezar, más limpia a la vista y más firme en cada sistema.", novG1: "En todas las apps", novG2: "Mac y Windows", novG3: "Android", n1h: "Bienvenida y recorrido guiado", n1: "La primera vez te muestra qué es Mirage con un fondo en movimiento y luego te lleva botón por botón. Lo repites cuando quieras desde Ajustes.", n2h: "Un diseño más limpio", n2: "Negro puro, grises neutros y botones blancos, con un solo acento azul.", n3h: "Asistente con IA", n3: "Responde hasta 6 preguntas por persona al día. Después te sigue ayudando con la guía de la app.", n4h: "Reloj grande en el fondo", n4: "El día en letras futuristas, la fecha y la hora sobre tu fondo. Se activa en Ajustes.", n5h: "Borra muchos fondos de una vez", n5: "«Seleccionar» (o ⌘/Ctrl + clic) y «Eliminar», con una sola confirmación.", n6h: "Descargas de MoeWalls", n6: "Los fondos de MoeWalls ya se descargan y se ponen bien.", n7h: "Mac: fondos listos solos", n7: "Los fondos en línea se descargan solos al ponerlos, y los videos muy pesados se optimizan solos para tu pantalla.", n8h: "Mac: nada te interrumpe al jugar", n8: "Mientras juegas, Mirage no abre avisos encima del juego: te los muestra al volver.", n9h: "Tu fondo, siempre a la vista", n9: "Ya no queda negro ni a media pantalla: si el video tarda, ves la foto del fondo y Mirage lo reintenta solo.", n10h: "Si el celular quita tu fondo, te avisa", n10: "Lo vuelves a poner con un solo toque.", n11h: "Barra de vidrio", n11: "Desliza el dedo por la barra de abajo y la burbuja te sigue.", cmpBuy: "Comprar Pro"
     };
     var F = en ? [
-      ['Live everywhere', 'Gallery thumbnails move, and so does your wallpaper. It pauses on low battery or while you game.', '#7C4DFF', 'M8 5v14l11-7z'],
-      ['One section each', 'Anime, cars, games, nature… every wallpaper lands in exactly one section.', '#2D5AAA', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
-      ['Day and night', 'One wallpaper for the day and another for the night. It switches by itself.', '#C86E28', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'],
-      ['Your own videos', 'Use your videos, photos and GIFs. They stay on your device and use no extra space.', '#1E8278', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
-      ['Widgets and clock', 'Three clock styles and a “next wallpaper” button for your home screen.', '#AA325A', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'],
-      ['10 languages', 'Spanish, English, Portuguese, Italian, French, German, Russian, Japanese, Korean and Chinese. Light or dark theme. Backup in one file.', '#5A5A70', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
+      ['Live everywhere', 'Gallery thumbnails move, and so does your wallpaper. It pauses on low battery or while you game.', '#4D8DFF', 'M8 5v14l11-7z'],
+      ['One section each', 'Anime, cars, games, nature… every wallpaper lands in exactly one section.', '#4D8DFF', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+      ['Day and night', 'One wallpaper for the day and another for the night. It switches by itself.', '#22D3EE', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'],
+      ['Your own videos', 'Use your videos, photos and GIFs. They stay on your device and use no extra space.', '#22D3EE', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      ['Widgets and clock', 'Three clock styles and a “next wallpaper” button for your home screen.', '#2563EB', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'],
+      ['10 languages', 'Spanish, English, Portuguese, Italian, French, German, Russian, Japanese, Korean and Chinese. Light or dark theme. Backup in one file.', '#8A8A92', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
       ['No ads, no account', 'No ads and no tracking. Your wallpapers stay on your device.', '#3A7BD5', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z']
     ] : [
-      ['En movimiento', 'Las miniaturas de la galería se mueven, y tu fondo también. Se pausa con poca batería o cuando juegas.', '#7C4DFF', 'M8 5v14l11-7z'],
-      ['Cada uno en su sección', 'Anime, carros, juegos, naturaleza… cada fondo va a una sola sección.', '#2D5AAA', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
-      ['Día y noche', 'Un fondo para el día y otro para la noche. Cambia solo.', '#C86E28', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'],
-      ['Tus propios videos', 'Usa tus videos, fotos y GIF. Se quedan en tu equipo y no ocupan espacio extra.', '#1E8278', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
-      ['Widgets y reloj', 'Tres estilos de reloj y un botón «otro fondo» para tu pantalla de inicio.', '#AA325A', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'],
-      ['10 idiomas', 'Español, inglés, portugués, italiano, francés, alemán, ruso, japonés, coreano y chino. Tema claro u oscuro. Respaldo en un archivo.', '#5A5A70', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
+      ['En movimiento', 'Las miniaturas de la galería se mueven, y tu fondo también. Se pausa con poca batería o cuando juegas.', '#4D8DFF', 'M8 5v14l11-7z'],
+      ['Cada uno en su sección', 'Anime, carros, juegos, naturaleza… cada fondo va a una sola sección.', '#4D8DFF', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
+      ['Día y noche', 'Un fondo para el día y otro para la noche. Cambia solo.', '#22D3EE', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'],
+      ['Tus propios videos', 'Usa tus videos, fotos y GIF. Se quedan en tu equipo y no ocupan espacio extra.', '#22D3EE', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+      ['Widgets y reloj', 'Tres estilos de reloj y un botón «otro fondo» para tu pantalla de inicio.', '#2563EB', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2'],
+      ['10 idiomas', 'Español, inglés, portugués, italiano, francés, alemán, ruso, japonés, coreano y chino. Tema claro u oscuro. Respaldo en un archivo.', '#8A8A92', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
       ['Sin anuncios, sin cuenta', 'Nada de publicidad ni rastreo. Tus fondos se quedan en tu equipo.', '#3A7BD5', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z']
     ];
     var andList = en ? ['Moving thumbnails in the gallery', 'Search by name or by color', 'Your own lists and favorites', 'Shares the video straight to WhatsApp']
@@ -160,6 +160,8 @@ function render() {
   document.querySelectorAll('[data-t]').forEach(function (e) { if (t[e.dataset.t] != null) e.textContent = t[e.dataset.t]; });
   document.querySelectorAll('[data-alt]').forEach(function (e) { if (t[e.dataset.alt]) e.alt = t[e.dataset.alt]; });
   document.querySelectorAll('[data-aria]').forEach(function (e) { if (t[e.dataset.aria]) e.setAttribute('aria-label', t[e.dataset.aria]); });
+  // página «Wallpaper Engine para Mac»: en inglés va a su versión en inglés; los demás idiomas, a la española (se traduce allí)
+  document.querySelectorAll('a[data-wem]').forEach(function (a) { a.href = LANG === 'en' ? 'wallpaper-engine-mac-en.html' : 'wallpaper-engine-mac.html'; });
   $('lang').setAttribute('aria-label', LANG === 'en' ? 'Language' : (t.ariaLang || 'Idioma') + ' / Language');
 
   // Funciones (tarjetas): se construyen una vez (buildFeats) y aquí solo se cambian los textos
@@ -221,7 +223,7 @@ $('anim-btn').onclick = function () {
   pintarAnim(); onScroll();
 };
 $('lang').onchange = function (e) { LANG = e.target.value; en = LANG !== 'es'; try { localStorage.setItem('mirageLang', LANG); } catch (_) {} render(); };
-fetch('i18n.json?v=16').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
+fetch('i18n.json?v=17').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { I18N = window.I18N = j; render(); }).catch(function () {});
 
 // ---- Originales: dos filas que se desplazan en sentidos opuestos (cuadros reales del video de portada) ----
 var ORI_F = [['o-amanecer', 'o1'], ['o-dia', 'o2'], ['o-atardecer', 'o3'], ['o-noche', 'o4'], ['o-bosque', 'o5'], ['o-nubes', 'o6'], ['o-aurora', 'o7'], ['o-luciernagas', 'o8']];
@@ -239,17 +241,17 @@ var ORI = ORI_F.map(function (f) { return { k: f[1], cap: [], img: [] }; });
 
 // ---- Funciones (bento): tarjetas con su propia mini animación ----
 var FEATS = [];
-var FC = ['#B69CFF', '#8FB4FF', '#FFB070', '#6FE0D0', '#8AB4FF', '#CACAD0', '#8FC5FF'];
+var FC = ['#8AB4FF', '#8AB4FF', '#67E8F9', '#8AB4FF', '#67E8F9', '#D0D0D6', '#8AB4FF'];   // un solo acento: azul y cian (sin rosa ni violeta)
 var FI = ['M8 5v14l11-7z', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'];
 function svgArt(kids) { return el('svg', { viewBox: '0 0 150 120', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, kids); }
 function arte(i) {
   if (i === 0) { var s = el('div', { class: 'strip', 'aria-hidden': 'true' });
-    ['o-aurora', 'o-dia', 'o-bosque', 'o-atardecer', 'o-nubes', 'o-luciernagas'].concat(['o-aurora', 'o-dia', 'o-bosque', 'o-atardecer', 'o-nubes', 'o-luciernagas']).forEach(function (n) { s.append(el('img', { src: 'img/' + n + '-s.webp', srcset: 'img/' + n + '-s.webp 480w, img/' + n + '.webp 800w', sizes: '240px', alt: '', width: 800, height: 450, loading: 'lazy', decoding: 'async' })); });
+    ['o-aurora', 'o-dia', 'o-noche', 'o-luciernagas', 'o-aurora', 'o-dia', 'o-noche', 'o-luciernagas'].forEach(function (n) { s.append(el('img', { src: 'img/' + n + '-s.webp', srcset: 'img/' + n + '-s.webp 480w, img/' + n + '.webp 800w', sizes: '240px', alt: '', width: 800, height: 450, loading: 'lazy', decoding: 'async' })); });
     return [s]; }
   if (i === 1) return [svgArt([el('g', { class: 'bobs' }, [
     el('rect', { x: 33, y: 16, width: 38, height: 38, rx: 10, fill: 'currentColor', 'fill-opacity': '.35' }), el('rect', { x: 79, y: 16, width: 38, height: 38, rx: 10, fill: 'currentColor', 'fill-opacity': '.12' }),
     el('rect', { x: 33, y: 62, width: 38, height: 38, rx: 10, fill: 'currentColor', 'fill-opacity': '.12' }), el('rect', { x: 79, y: 62, width: 38, height: 38, rx: 10, fill: 'currentColor', 'fill-opacity': '.22' })])])];
-  if (i === 2) { var v = el('video', { class: 'f-vid', src: 'img/vivo.mp4', poster: 'img/vivo.jpg', muted: '', loop: '', playsinline: '', preload: 'none', width: 960, height: 540, 'data-lazyplay': '', 'data-aria': 'ariaVivo', 'aria-label': 'Video corto: el mismo fondo cambia de amanecer a día, atardecer y noche' }); v.muted = true; return [v]; }
+  if (i === 2) { var v = el('video', { class: 'f-vid', src: 'img/vivo.mp4', poster: 'img/vivo-dia.jpg', 'data-t0': '3.2', muted: '', loop: '', playsinline: '', preload: 'none', width: 960, height: 540, 'data-lazyplay': '', 'data-aria': 'ariaVivo', 'aria-label': 'Video corto: el mismo fondo cambia de amanecer a día, atardecer y noche' }); v.muted = true; return [v]; }
   if (i === 3) return [svgArt([el('rect', { x: 50, y: 14, width: 74, height: 50, rx: 9, 'stroke-opacity': '.45' }), el('g', { class: 'bobs' }, [el('rect', { x: 26, y: 38, width: 88, height: 60, rx: 10, fill: 'currentColor', 'fill-opacity': '.14' }), el('path', { d: 'M62 56l18 12-18 12z', fill: 'currentColor', stroke: 'none' })])])];
   if (i === 4) return [svgArt([el('circle', { cx: 75, cy: 60, r: 44, fill: 'currentColor', 'fill-opacity': '.1' }), el('path', { d: 'M75 22v6M75 92v6M37 60h6M107 60h6', 'stroke-opacity': '.6' }),
     el('g', { class: 'hand hand-h' }, [el('path', { d: 'M75 60V40', 'stroke-width': 4 })]), el('g', { class: 'hand hand-m' }, [el('path', { d: 'M75 60V27', 'stroke-width': 3 })]), el('circle', { cx: 75, cy: 60, r: 4, fill: 'currentColor' })])];
@@ -410,18 +412,60 @@ addEventListener('scroll', onScroll, { passive: true }); addEventListener('resiz
 })();
 var faqAy = $('faq-ay'); if (faqAy) faqAy.onclick = function () { var b = $('ay-btn'), p = $('ay-panel'); if (b && p && p.hidden) b.click(); else if ($('ay-in')) $('ay-in').focus(); };
 
+// ---- Reloj grande del 4.0 (Mac y Windows): ejemplo en vivo con la hora de quien visita ----
+// Como en la app: el día en inglés y en mayúsculas (letra Anurati); la fecha («dd MMMM, yyyy») y la hora en el idioma de la página.
+(function () {
+  var box = $('clk'); if (!box) return;
+  var v = box.querySelector('video'), tx = $('clk-t'), mq = window.matchMedia ? matchMedia('(max-width: 640px)') : { matches: false };
+  // de fondo, el lago de noche en movimiento (vertical en el celular); solo se descarga al verse (data-lazyplay)
+  function fuente() { var s = mq.matches ? 'img/hero-lago-v.mp4' : 'img/hero-lago-h.mp4';
+    if (v.getAttribute('src') !== s) { var iba = !v.paused; v.classList.remove('on'); v.src = s; if (iba) v.play().catch(function () {}); } }
+  fuente(); if (mq.addEventListener) mq.addEventListener('change', fuente);
+  v.addEventListener('playing', function () { v.classList.add('on'); });
+  var diaAntes = '', reloj = 0;
+  function textos() {
+    var d = new Date(), L = document.documentElement.lang || 'es', fecha, hora;
+    var dia = d.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase();
+    try {
+      var p = new Intl.DateTimeFormat(L, { day: '2-digit', month: 'long', year: 'numeric' }).formatToParts(d);
+      var g = function (t) { var x = p.filter(function (q) { return q.type === t; })[0]; return x ? x.value : ''; };
+      // en japonés, coreano y chino el «月/월» va aparte de la parte del mes: ahí se usa el mes solo («12月»)
+      var mes = /^(ja|ko|zh)/.test(L) ? new Intl.DateTimeFormat(L, { month: 'long' }).format(d) : g('month');
+      fecha = (g('day') + ' ' + mes + ', ' + g('year')).toLocaleUpperCase(L);
+      hora = new Intl.DateTimeFormat(L, { hour: 'numeric', minute: '2-digit' }).format(d);
+    } catch (_) { fecha = d.toDateString().toUpperCase(); hora = d.toTimeString().slice(0, 5); }
+    return { dia: dia, fecha: fecha, hora: '- ' + hora + ' -' };
+  }
+  function poner(t) { $('clk-d').textContent = t.dia; $('clk-date').textContent = t.fecha; $('clk-h').textContent = t.hora; }
+  function pintar() {
+    var t = textos();
+    // al cambiar el día, se funde suave (como en la app); con «reducir movimiento», sin transición
+    if (diaAntes && t.dia !== diaAntes && !still()) { tx.classList.add('fuera'); setTimeout(function () { poner(t); tx.classList.remove('fuera'); }, 700); }
+    else poner(t);
+    diaAntes = t.dia;
+  }
+  function cadaMinuto() { pintar(); clearTimeout(reloj); reloj = setTimeout(cadaMinuto, 60000 - Date.now() % 60000 + 40); }
+  cadaMinuto();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) cadaMinuto(); });
+  new MutationObserver(pintar).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+
 // videos: botón propio de pausa/reproducir; sin autoplay con "reducir movimiento"; solo se descargan al verse
+function inicio(v) {   // data-t0: segundo en que arranca la primera vez (el póster es ese cuadro); después sigue el bucle normal
+  var t0 = parseFloat(v.dataset.t0); if (!t0 || v._t0) return; v._t0 = 1;
+  if (v.readyState >= 1) v.currentTime = t0; else v.addEventListener('loadedmetadata', function () { if (v.currentTime < .1) v.currentTime = t0; }, { once: true });
+}
 document.querySelectorAll('video[data-lazyplay]').forEach(function (v) {
   var ic = icono('', 16, { fill: 'currentColor' }), tx = el('span'), b = el('button', { type: 'button', class: 'vbtn' }, [ic, tx]);
   v.parentNode.append(b);
   v._pintar = function () { var p = v.paused; ic.firstChild.setAttribute('d', p ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z');
     tx.textContent = p ? (TX.vidPlay || 'Reproducir video') : (TX.vidPause || 'Pausar video'); };
   v.addEventListener('play', v._pintar); v.addEventListener('pause', v._pintar);
-  b.onclick = function () { if (v.paused) { v.dataset.user = 'play'; v.preload = 'auto'; v.play().catch(function () {}); } else { v.dataset.user = 'pause'; v.pause(); } };
+  b.onclick = function () { if (v.paused) { v.dataset.user = 'play'; v.preload = 'auto'; inicio(v); v.play().catch(function () {}); } else { v.dataset.user = 'pause'; v.pause(); } };
   v._pintar();
   if (CALMA || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) { es.forEach(function (e) {
-    if (e.isIntersecting) { if (v.dataset.user !== 'pause' && !quieto()) { v.preload = 'auto'; v.play().catch(function () {}); } }
+    if (e.isIntersecting) { if (v.dataset.user !== 'pause' && !quieto()) { v.preload = 'auto'; inicio(v); v.play().catch(function () {}); } }
     else if (!v.paused) v.pause(); }); }, { threshold: .3 }).observe(v);
 });
 render();
@@ -501,7 +545,7 @@ render();
     pan.hidden = false; btn.setAttribute('aria-expanded', 'true'); inp.focus();
     // sin la lista de ayuda el chat no puede responder: se avisa (antes quedaba en blanco) y se reintenta al volver a abrir
     if (!faq && !cargando) { cargando = true;
-      fetch('faq.json?v=13').then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      fetch('faq.json?v=14').then(function (r) { if (!r.ok) throw r.status; return r.json(); })
         .then(function (j) { faq = j; saludar(); }, function () { burbuja(textos().e); })
         .then(function () { cargando = false; }); }
   }
