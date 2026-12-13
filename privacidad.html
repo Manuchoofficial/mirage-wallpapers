@@ -24,10 +24,11 @@ a:focus-visible{outline:3px solid #8AB4FF;outline-offset:3px;border-radius:4px}
 <small>Última actualización: 13 de diciembre de 2026</small>
 
 <h2>Lo corto</h2>
-<p>Mirage no tiene cuentas, ni anuncios, ni rastreo. Tus fondos, tus videos y tus ajustes se quedan en tu equipo.</p>
+<p>Mirage no tiene cuentas, ni anuncios, ni rastreo. Tus fondos, tus videos y tus ajustes se quedan en tu equipo. Solo contamos cuántas personas usan la app, de forma anónima (ver abajo).</p>
 
 <h2>Qué sale de tu equipo</h2>
 <ul>
+<li><strong>Una vez al día, para contar usuarios:</strong> la app envía a nuestro servidor un número al azar que se crea al instalarla (no sale de tu equipo, tu cuenta ni tu código de compra), el tipo de equipo (Mac, Windows o Android) y la versión de la app. El servidor guarda ese número solo como un resumen cifrado y no guarda tu dirección IP. Sirve únicamente para saber cuántas personas usan Mirage cada día y en qué versión; no sabemos quién eres.</li>
 <li><strong>Si activas Mirage Pro:</strong> tu código de licencia se envía a nuestro servidor (Cloudflare), que lo comprueba con la tienda Payhip. Junto con el código va un identificador del equipo: un código anónimo que se calcula a partir del identificador del equipo (en Mac, el del hardware; en Windows, el del equipo; en Android, el ANDROID_ID), pasado por un resumen criptográfico para que el dato real nunca salga de tu equipo. No se relaciona con tu nombre ni con tu cuenta. Sirve solo para que cada código funcione en 3 equipos como máximo. También se envían el tipo de equipo (Mac, Windows o Android) y el nombre que tiene tu equipo en el sistema (por ejemplo «MacBook de Ana»), solo para mostrarlo en «Mis equipos» y que reconozcas cada uno. No enviamos tu correo ni ningún otro dato. La app vuelve a comprobarlo de vez en cuando.</li>
 <li><strong>Si pasas el Pro a otro equipo:</strong> el equipo que ya tiene Pro pide a nuestro servidor un código corto de 6 caracteres. Mientras ese código vale (10 minutos como máximo), el servidor guarda tu código de compra cifrado con una clave que sale del código corto, así que sin él no se puede leer; se borra en cuanto el otro equipo lo usa. El otro equipo envía el código corto y su identificador anónimo, igual que al activar el Pro.</li>
 <li><strong>Si empiezas la prueba gratis de 3 días:</strong> se envía a nuestro servidor solo ese mismo identificador anónimo del equipo, para que la prueba sea una vez por equipo.</li>
@@ -35,14 +36,14 @@ a:focus-visible{outline:3px solid #8AB4FF;outline-offset:3px;border-radius:4px}
 <li><strong>Si activas el clima en vivo (Mac):</strong> cuando escribes tu ciudad, ese nombre se envía una vez a Open-Meteo (open-meteo.com) para encontrar sus coordenadas. Después, como máximo cada 30 minutos, la app envía a Open-Meteo esas coordenadas aproximadas de la ciudad (no tu ubicación GPS) para saber el tiempo actual. Si no lo activas, no se envía nada. Puedes apagarlo cuando quieras.</li>
 <li><strong>Si usas «Agregar fondos» o «Explorar»:</strong> la app abre páginas públicas de fondos de pantalla, igual que un navegador. Esas páginas tienen sus propias políticas.</li>
 <li><strong>Si tocas «Comprar Mirage Pro» en la app:</strong> la app le avisa a nuestro servidor que alguien abrió la página de pago, igual que la web (ver «Esta página web»).</li>
-<li><strong>Si compras el Pro:</strong> el pago lo procesa Payhip. Nosotros no vemos tu tarjeta. Payhip le avisa a nuestro servidor de cada venta y de cada reembolso (tu correo, el monto y tu código de compra) y ese aviso nos llega por correo, para poder darte soporte. Si hay un reembolso total, el servidor anota un resumen de ese código y el código deja de dar Pro.</li>
+<li><strong>Si compras el Pro:</strong> el pago lo procesa Payhip. Nosotros no vemos tu tarjeta. Payhip le avisa a nuestro servidor de cada venta y de cada reembolso (tu correo, el monto y tu código de compra); ese aviso nos llega por correo y queda en un registro privado de ventas que solo ve el dueño de Mirage, para poder darte soporte. Si hay un reembolso total, el servidor anota un resumen de ese código y el código deja de dar Pro.</li>
 <li><strong>Si escribes una pregunta en el asistente:</strong> se envía a nuestro servidor (Cloudflare), junto con lo último que hablaste en ese chat, solo para responderla con una IA; no se guarda. Para el límite de preguntas por día solo se cuenta cuántas haces, con un resumen de tu conexión (no la dirección IP) que se borra al día siguiente. Las preguntas sugeridas y las respuestas sin internet se quedan en tu equipo.</li>
 </ul>
 
 <h2>Lo que no hacemos</h2>
 <ul>
 <li>No vendemos ni compartimos datos.</li>
-<li>No usamos analítica ni cookies de seguimiento en la app.</li>
+<li>No usamos analítica de terceros, publicidad ni cookies de seguimiento en la app; solo el conteo anónimo de uso de arriba.</li>
 <li>La app no incluye contenido para adultos.</li>
 </ul>
 
