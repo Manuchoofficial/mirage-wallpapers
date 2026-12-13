@@ -168,7 +168,7 @@ function render() {
   ORI.forEach(function (o) { var n = t[o.k] || o.k; o.cap.forEach(function (c) { c.textContent = n; }); o.img.forEach(function (im, j) { if (!j) im.alt = (t.oriAlt ? t.oriAlt + ' ' : '') + n; }); });
   // En tu celular (lista)
   $('and').replaceChildren.apply($('and'), andList.map(function (x, i) {
-    var li = el('li', { class: 'chk' }, [el('span', { class: 'tick', 'aria-hidden': 'true' }, [icono('M5 12l5 5 9-10', 14, { fill: 'none', stroke: '#08070C', 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })]), x]);
+    var li = el('li', { class: 'chk' }, [el('span', { class: 'tick', 'aria-hidden': 'true' }, [icono('M5 12l5 5 9-10', 14, { fill: 'none', stroke: '#000000', 'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })]), x]);
     return li;
   }));
   // Preguntas (acordeón accesible)
@@ -239,7 +239,7 @@ var ORI = ORI_F.map(function (f) { return { k: f[1], cap: [], img: [] }; });
 
 // ---- Funciones (bento): tarjetas con su propia mini animación ----
 var FEATS = [];
-var FC = ['#B69CFF', '#8FB4FF', '#FFB070', '#6FE0D0', '#FF8FA8', '#C9C2DA', '#8FC5FF'];
+var FC = ['#B69CFF', '#8FB4FF', '#FFB070', '#6FE0D0', '#8AB4FF', '#CACAD0', '#8FC5FF'];
 var FI = ['M8 5v14l11-7z', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'];
 function svgArt(kids) { return el('svg', { viewBox: '0 0 150 120', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, kids); }
 function arte(i) {
