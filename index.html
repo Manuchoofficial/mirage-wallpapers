@@ -183,6 +183,7 @@ html[data-os=mac] .inst details[data-os]:not([data-os=mac]),html[data-os=android
 .inst details[open] summary::before{transform:rotate(45deg)}
 .inst ol{margin:0;padding:0 18px 14px 36px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:#E5E5EA}
 .inst ol li::marker{color:#8AB4FF;font-weight:700}
+.inst .cmd{display:block;margin:8px 0 2px;padding:10px 12px;border-radius:10px;background:#0b0d12;border:1px solid rgba(255,255,255,.12);font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#CFE0FF;user-select:all;-webkit-user-select:all;overflow-x:auto;white-space:nowrap}
 .inst .nota{list-style:none;margin-left:-18px;color:var(--mut)}
 .hero-pro{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:10px 0;line-height:1.5;color:#B3CCFF;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 .hero-pro:hover{color:#D3E2FF}
@@ -648,6 +649,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <li><span data-t="mac1">Abre el .dmg y arrastra Mirage a Aplicaciones.</span></li>
 <li><span data-t="mac2">En Aplicaciones, haz clic derecho (o Control + clic) en Mirage → Abrir, y confirma con «Abrir».</span></li>
 <li><span data-t="mac3">¿No aparece «Abrir»? (macOS 15 o más nuevo) Ve a Ajustes del Sistema → Privacidad y seguridad, baja hasta el final y toca «Abrir igualmente».</span></li>
+<li><span data-t="mac5">¿Sigue sin abrir? Abre la app Terminal, pega este comando y presiona Enter:</span><code class="cmd">xattr -dr com.apple.quarantine "/Applications/Mirage Wallpapers.app"</code></li>
 <li class="nota"><span data-t="mac4">Solo pasa la primera vez: Apple avisa porque la app no está notarizada.</span></li>
 </ol>
 </details>
@@ -1031,6 +1033,6 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </aside>
 <script src="asistente.js?v=10" defer></script>
-<script src="app.js?v=27" defer></script>
+<script src="app.js?v=28" defer></script>
 </body>
 </html>
