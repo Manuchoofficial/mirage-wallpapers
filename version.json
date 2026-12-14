@@ -1,0 +1,20 @@
+{
+ "version": "4.3.1",
+ "fecha": "2026-12-13",
+ "mac": {
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.3.1/Mirage-Wallpapers.dmg",
+  "sha256": "ef90351a2a9652a39f8b43996d2d06583ccb281ad1cc3700abe78e524b21d557"
+ },
+ "windows": {
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.3.1/Mirage-Wallpapers.exe",
+  "sha256": "0e3470d44d7b5a6ab78907afcf8d85f4ad64e63a39bac61ebff2b718b9c46019"
+ },
+ "android": {
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.3.1/Mirage-Wallpapers.apk",
+  "sha256": "1f4d86a9bfed179056e10c4de5bac4036a327a405051ebc3ef978b81e99e7ac9"
+ },
+ "notas": {
+  "es": "Pasar el Pro a otro equipo funciona al instante, mensajes más claros y arreglos en Mac, Windows y Android.",
+  "en": "Moving Pro to another device works instantly, clearer messages and fixes on Mac, Windows and Android."
+ }
+}
