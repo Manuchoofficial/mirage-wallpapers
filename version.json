@@ -1,23 +1,23 @@
 {
- "version": "4.4.1",
- "fecha": "2026-12-13",
+ "version": "4.4.2",
+ "fecha": "2026-12-14",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.dmg",
-  "sha256": "76e2f8bb65d335acd248186149184860aeefceb6e8d264ff9ab1d9bb5dd09fde",
-  "firma": "rZA/oTLGyuqZMW6LnNKtPMOtdKPiVpZAL2Z6nf+/2+UbWr/pG8r6z6LJCc5T03Bm4b3M23f4fPH0joeW8Ksk4Q=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.2/Mirage-Wallpapers.dmg",
+  "sha256": "a047c665bd600dd7a8e339424c3d9dcd18d12220df09f3b577ca207e3c6f136e",
+  "firma": "TTEIrUNhJgGx4aQqzdkfmDRMsKgDrxg13PJFTW3e1KJ4pqlvrL2+KnUPyJnnRqu/zeoGDjeqROLZptlAMYD8yQ=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.exe",
-  "sha256": "5668ee6a81b3ae427c271939c5e3e4ef080c39654ac93046b6af6876c66cdbe9",
-  "firma": "kGmMex4w29onGC+aPl9u1aj15i1Kogy2IkgL5WyD0wvyoekTUsO96zzxXXeqwhcFF6P9Py5xeH9YcUOtxw5bxQ=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.2/Mirage-Wallpapers.exe",
+  "sha256": "675b98728f969a007c640f6c19b605af22dc5f4906cd16bd6e0f061a574954de",
+  "firma": "rvvCEdFcJRoAKKl9wsHMtMj/vODd54RNCEh9XIxyvEAuWH94XyJmVGZx5c4ZcI/UaTb6O+JILrvVWo09Aka05w=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.apk",
-  "sha256": "7b6f55a4f45815d404f5d9ca81a6e28a65d3b5fab3dfb0de7a5500e5fd526ecd",
-  "firma": "0g48etZkCAtOxq5cX6cNj0pBaOs9cCE0QYRtUUh7R9lBORfYgrX58xhFM5SZy/szOCW6RugpdrnS5f2eUv3Dmg=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.2/Mirage-Wallpapers.apk",
+  "sha256": "741d2de162b4438439f3f48c8b036a49f300ef022f24cdab113f917864b87458",
+  "firma": "3pNUNxPSJ9Z7L7aNjGwLIy17tPZE5FSCurRRMAIXei144XtWdONYBvyJB2VHxdos8iXnxxdJqAhMBAhyOu/iBg=="
  },
  "notas": {
-  "es": "Ahora el botón «Actualizar» queda siempre a la vista cuando hay una versión nueva.",
-  "en": "The Update button now stays visible whenever a new version is available."
+  "es": "Actualizaciones firmadas: Mirage solo instala versiones oficiales. Y si algo falla, vuelve sola a la anterior.",
+  "en": "Signed updates: Mirage only installs official versions. And if something fails, it goes back to the previous one."
  }
 }
