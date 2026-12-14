@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>puente</title>
+<script>
+// Pasa un video de esta carpeta a la página que la incrusta (solo para subirlo a TikTok desde el navegador).
+const v = new URLSearchParams(location.search).get('v') || '';
+if (/^[a-z0-9-]+\.mp4$/.test(v)) fetch(v).then(r => r.blob()).then(b => parent.postMessage({ mv: b, nombre: v }, 'https://www.tiktok.com'));
+</script>
