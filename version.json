@@ -1,20 +1,20 @@
 {
- "version": "4.3.1",
+ "version": "4.4.0",
  "fecha": "2026-12-13",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.3.1/Mirage-Wallpapers.dmg",
-  "sha256": "ef90351a2a9652a39f8b43996d2d06583ccb281ad1cc3700abe78e524b21d557"
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.0/Mirage-Wallpapers.dmg",
+  "sha256": "2b0988f21579fccec28775e700c28a1269bbbf44c417e28bdcbce42a543b0ca1"
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.3.1/Mirage-Wallpapers.exe",
-  "sha256": "0e3470d44d7b5a6ab78907afcf8d85f4ad64e63a39bac61ebff2b718b9c46019"
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.0/Mirage-Wallpapers.exe",
+  "sha256": "1e85b6f5728eb8514206d7ec96615d273f4de215edc3275b6fb1ae6033920814"
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.3.1/Mirage-Wallpapers.apk",
-  "sha256": "1f4d86a9bfed179056e10c4de5bac4036a327a405051ebc3ef978b81e99e7ac9"
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.0/Mirage-Wallpapers.apk",
+  "sha256": "f9e61375663e95fb91a1af2f502ae2e338380b0457858cfb9cd47b64cd2ddcde"
  },
  "notas": {
-  "es": "Pasar el Pro a otro equipo funciona al instante, mensajes más claros y arreglos en Mac, Windows y Android.",
-  "en": "Moving Pro to another device works instantly, clearer messages and fixes on Mac, Windows and Android."
+  "es": "Ahora Mirage se actualiza solo con un botón, sin perder tus fondos, ajustes ni Mirage Pro.",
+  "en": "Mirage now updates itself with one button, keeping your wallpapers, settings and Mirage Pro."
  }
 }
