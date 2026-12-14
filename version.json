@@ -1,23 +1,23 @@
 {
- "version": "4.4.2",
+ "version": "4.4.3",
  "fecha": "2026-12-14",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.2/Mirage-Wallpapers.dmg",
-  "sha256": "a047c665bd600dd7a8e339424c3d9dcd18d12220df09f3b577ca207e3c6f136e",
-  "firma": "TTEIrUNhJgGx4aQqzdkfmDRMsKgDrxg13PJFTW3e1KJ4pqlvrL2+KnUPyJnnRqu/zeoGDjeqROLZptlAMYD8yQ=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.3/Mirage-Wallpapers.dmg",
+  "sha256": "d94ad4b229ee73e28b03adc3a335aa374223c32c41830df2301d104b34f4baee",
+  "firma": "wAom9XJX5zi2y01tF2O2CkY5AmGvv/NeS5u4hBj0yKw8OdQx8uiSNnr5boXyb47TqioFKm09U5w/Tt0h5ehygA=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.2/Mirage-Wallpapers.exe",
-  "sha256": "675b98728f969a007c640f6c19b605af22dc5f4906cd16bd6e0f061a574954de",
-  "firma": "rvvCEdFcJRoAKKl9wsHMtMj/vODd54RNCEh9XIxyvEAuWH94XyJmVGZx5c4ZcI/UaTb6O+JILrvVWo09Aka05w=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.3/Mirage-Wallpapers.exe",
+  "sha256": "99764107549d014df420713c6f747e37f5db820f309042f2838d5823bc0852e7",
+  "firma": "m5RKgNufcp06SySwLBwcD5A9omw5SHfxbFtzpHc5fxobJOgLFQj/be5fqkpz5I+suQzpttsG1Qlfk6z/LOU85w=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.2/Mirage-Wallpapers.apk",
-  "sha256": "741d2de162b4438439f3f48c8b036a49f300ef022f24cdab113f917864b87458",
-  "firma": "3pNUNxPSJ9Z7L7aNjGwLIy17tPZE5FSCurRRMAIXei144XtWdONYBvyJB2VHxdos8iXnxxdJqAhMBAhyOu/iBg=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.3/Mirage-Wallpapers.apk",
+  "sha256": "d693f86a03deb755724d476c5a93ee7ebaa75b8e1b05a1a9a917a6eb2ee69541",
+  "firma": "IbqVJpVMY479YNLamv56wg0oznperGK3TNCr9jCCwSxPBh16gtPEf7wsesLPPssOxLSRNLBww3lsygaekFM16w=="
  },
  "notas": {
-  "es": "Actualizaciones firmadas: Mirage solo instala versiones oficiales. Y si algo falla, vuelve sola a la anterior.",
-  "en": "Signed updates: Mirage only installs official versions. And if something fails, it goes back to the previous one."
+  "es": "«Explorar» ahora muestra solo páginas que nos dieron permiso. Tus fondos guardados siguen igual.",
+  "en": "«Explore» now only shows sites that gave us permission. Your saved wallpapers stay the same."
  }
 }
