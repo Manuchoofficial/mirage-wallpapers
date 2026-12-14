@@ -1,23 +1,23 @@
 {
- "version": "4.4.3",
+ "version": "4.4.4",
  "fecha": "2026-12-14",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.3/Mirage-Wallpapers.dmg",
-  "sha256": "d94ad4b229ee73e28b03adc3a335aa374223c32c41830df2301d104b34f4baee",
-  "firma": "wAom9XJX5zi2y01tF2O2CkY5AmGvv/NeS5u4hBj0yKw8OdQx8uiSNnr5boXyb47TqioFKm09U5w/Tt0h5ehygA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.4/Mirage-Wallpapers.dmg",
+  "sha256": "aa4ced2df73039ce81db2e4d969d0636b4334f96878b526090bf422c005ae9a7",
+  "firma": "tXlihITnSHKlSzqbaTQDgnrhYnGHV7zWR4po/cp+eE9JNgEX2ddYwjddXheAxr11IcOo0LNODVVXGwd/fhLmow=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.3/Mirage-Wallpapers.exe",
-  "sha256": "99764107549d014df420713c6f747e37f5db820f309042f2838d5823bc0852e7",
-  "firma": "m5RKgNufcp06SySwLBwcD5A9omw5SHfxbFtzpHc5fxobJOgLFQj/be5fqkpz5I+suQzpttsG1Qlfk6z/LOU85w=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.4/Mirage-Wallpapers.exe",
+  "sha256": "a3a27cc3136c2a2b85a051fbd6985a86c89fa2a46240f070a498292c773b92ca",
+  "firma": "Kad39jn4vdWG0c+a7PmCV+DJBdimxD3BPwfOCus5fJX0BtCO62sDy2AoyTUUuMrlacAd4VJMDBzpnltW+l1AyQ=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.3/Mirage-Wallpapers.apk",
-  "sha256": "d693f86a03deb755724d476c5a93ee7ebaa75b8e1b05a1a9a917a6eb2ee69541",
-  "firma": "IbqVJpVMY479YNLamv56wg0oznperGK3TNCr9jCCwSxPBh16gtPEf7wsesLPPssOxLSRNLBww3lsygaekFM16w=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.4/Mirage-Wallpapers.apk",
+  "sha256": "24639302cb90f8e7f714bcb90fda909ae5d0783e283133be9c1fc3522c941371",
+  "firma": "YMmJ2L/5HLLhY4kWYnBIEMvdaxWwE7DqOCdpcVoornbcZ2sCS+OVFJ9WC39HmvDum9i4ttwB1JI3TfGct1C1xg=="
  },
  "notas": {
-  "es": "«Explorar» ahora muestra solo páginas que nos dieron permiso. Tus fondos guardados siguen igual.",
-  "en": "«Explore» now only shows sites that gave us permission. Your saved wallpapers stay the same."
+  "es": "Al cambiar el idioma, Mirage se vuelve a abrir sola ya en el idioma nuevo. No hay que cerrarla a mano.",
+  "en": "When you change the language, Mirage reopens by itself in the new language. No need to close it by hand."
  }
 }
