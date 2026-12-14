@@ -3,15 +3,18 @@
  "fecha": "2026-12-13",
  "mac": {
   "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.dmg",
-  "sha256": "76e2f8bb65d335acd248186149184860aeefceb6e8d264ff9ab1d9bb5dd09fde"
+  "sha256": "76e2f8bb65d335acd248186149184860aeefceb6e8d264ff9ab1d9bb5dd09fde",
+  "firma": "rZA/oTLGyuqZMW6LnNKtPMOtdKPiVpZAL2Z6nf+/2+UbWr/pG8r6z6LJCc5T03Bm4b3M23f4fPH0joeW8Ksk4Q=="
  },
  "windows": {
   "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.exe",
-  "sha256": "5668ee6a81b3ae427c271939c5e3e4ef080c39654ac93046b6af6876c66cdbe9"
+  "sha256": "5668ee6a81b3ae427c271939c5e3e4ef080c39654ac93046b6af6876c66cdbe9",
+  "firma": "kGmMex4w29onGC+aPl9u1aj15i1Kogy2IkgL5WyD0wvyoekTUsO96zzxXXeqwhcFF6P9Py5xeH9YcUOtxw5bxQ=="
  },
  "android": {
   "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.apk",
-  "sha256": "7b6f55a4f45815d404f5d9ca81a6e28a65d3b5fab3dfb0de7a5500e5fd526ecd"
+  "sha256": "7b6f55a4f45815d404f5d9ca81a6e28a65d3b5fab3dfb0de7a5500e5fd526ecd",
+  "firma": "0g48etZkCAtOxq5cX6cNj0pBaOs9cCE0QYRtUUh7R9lBORfYgrX58xhFM5SZy/szOCW6RugpdrnS5f2eUv3Dmg=="
  },
  "notas": {
   "es": "Ahora el botón «Actualizar» queda siempre a la vista cuando hay una versión nueva.",
