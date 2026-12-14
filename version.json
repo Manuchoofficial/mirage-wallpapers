@@ -1,20 +1,20 @@
 {
- "version": "4.4.0",
+ "version": "4.4.1",
  "fecha": "2026-12-13",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.0/Mirage-Wallpapers.dmg",
-  "sha256": "2b0988f21579fccec28775e700c28a1269bbbf44c417e28bdcbce42a543b0ca1"
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.dmg",
+  "sha256": "76e2f8bb65d335acd248186149184860aeefceb6e8d264ff9ab1d9bb5dd09fde"
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.0/Mirage-Wallpapers.exe",
-  "sha256": "1e85b6f5728eb8514206d7ec96615d273f4de215edc3275b6fb1ae6033920814"
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.exe",
+  "sha256": "5668ee6a81b3ae427c271939c5e3e4ef080c39654ac93046b6af6876c66cdbe9"
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.0/Mirage-Wallpapers.apk",
-  "sha256": "f9e61375663e95fb91a1af2f502ae2e338380b0457858cfb9cd47b64cd2ddcde"
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.1/Mirage-Wallpapers.apk",
+  "sha256": "7b6f55a4f45815d404f5d9ca81a6e28a65d3b5fab3dfb0de7a5500e5fd526ecd"
  },
  "notas": {
-  "es": "Ahora Mirage se actualiza solo con un botón, sin perder tus fondos, ajustes ni Mirage Pro.",
-  "en": "Mirage now updates itself with one button, keeping your wallpapers, settings and Mirage Pro."
+  "es": "Ahora el botón «Actualizar» queda siempre a la vista cuando hay una versión nueva.",
+  "en": "The Update button now stays visible whenever a new version is available."
  }
 }
