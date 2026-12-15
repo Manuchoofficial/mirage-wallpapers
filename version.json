@@ -1,23 +1,23 @@
 {
- "version": "4.4.4",
- "fecha": "2026-12-14",
+ "version": "4.5.0",
+ "fecha": "2026-12-15",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.4/Mirage-Wallpapers.dmg",
-  "sha256": "aa4ced2df73039ce81db2e4d969d0636b4334f96878b526090bf422c005ae9a7",
-  "firma": "tXlihITnSHKlSzqbaTQDgnrhYnGHV7zWR4po/cp+eE9JNgEX2ddYwjddXheAxr11IcOo0LNODVVXGwd/fhLmow=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.0/Mirage-Wallpapers.dmg",
+  "sha256": "0ccab4b6d44226b0f1249c676d535f22efcf4b45fbc841df0ed42f208b21ba48",
+  "firma": "ox27aUtyxNIq8uVWjr5Wp0fjGxLMS0J8QX43TsRf5aNhW4hjd6UngMTDx8eMqPHEKw/7egPmBpbjg0BhANkQyw=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.4/Mirage-Wallpapers.exe",
-  "sha256": "a3a27cc3136c2a2b85a051fbd6985a86c89fa2a46240f070a498292c773b92ca",
-  "firma": "Kad39jn4vdWG0c+a7PmCV+DJBdimxD3BPwfOCus5fJX0BtCO62sDy2AoyTUUuMrlacAd4VJMDBzpnltW+l1AyQ=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.0/Mirage-Wallpapers.exe",
+  "sha256": "5eb6940a285cf7e1d79d62852f6904ede276cac0e9861087b2ccd3ada59f040a",
+  "firma": "/3R7E5e4kpVpV6MhEl+hbiYzoOyqVAtxrFBcqbjwAFq8qZXX/ZhGUg0smvPkScE71Gk4igYygZ1UkuzDcdUHWA=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.4.4/Mirage-Wallpapers.apk",
-  "sha256": "24639302cb90f8e7f714bcb90fda909ae5d0783e283133be9c1fc3522c941371",
-  "firma": "YMmJ2L/5HLLhY4kWYnBIEMvdaxWwE7DqOCdpcVoornbcZ2sCS+OVFJ9WC39HmvDum9i4ttwB1JI3TfGct1C1xg=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.0/Mirage-Wallpapers.apk",
+  "sha256": "64e62d9b8f8e887cdc0a1b138a04eeb6bc31d7abd04c065f556b2ba9d06f4d8e",
+  "firma": "0r055bKxOaoaGnvk2HaHpBf/B6m3IpHjORu3DpfWAKV034JRZ2STjd8NCShG4zV2a4PEoGK0+QnDfN0DVc6WFA=="
  },
  "notas": {
-  "es": "Al cambiar el idioma, Mirage se vuelve a abrir sola ya en el idioma nuevo. No hay que cerrarla a mano.",
-  "en": "When you change the language, Mirage reopens by itself in the new language. No need to close it by hand."
+  "es": "Nuevo en Explorar: videos gratis de Coverr. Búscalos, míralos en movimiento y descárgalos para ponerlos de fondo.",
+  "en": "New in Explore: free videos from Coverr. Search them, preview them in motion and download them to use as your wallpaper."
  }
 }
