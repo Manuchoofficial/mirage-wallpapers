@@ -629,36 +629,15 @@
   }
   aviso.addEventListener('click', abrirApp);
 
-  // ---------- El celular (Android): tamaño y moverlo ----------
-  let posTel = null;
+  // ---------- El celular (Android): fijo en el centro (un celular no se arrastra como una ventana) ----------
   function ponerTelefono() {
     if (document.body.classList.contains('cel')) { telefono.style.removeProperty('--tw'); return; }
     const W = innerWidth, H = innerHeight;
     const tw = Math.round(Math.min(Math.min(H * 0.9, 900) / 2.08, W * 0.9, 430));
     telefono.style.setProperty('--tw', tw + 'px');
-    const th = tw * 2.08;
-    if (!posTel) posTel = { x: (W - tw) / 2, y: (H - th) / 2 };
-    posTel.x = Math.min(Math.max(posTel.x, 60 - tw), W - 60);
-    posTel.y = Math.min(Math.max(posTel.y, 40 - th), H - 60);
-    telefono.style.left = Math.round(posTel.x) + 'px';
-    telefono.style.top = Math.round(posTel.y) + 'px';
+    telefono.style.left = Math.round((W - tw) / 2) + 'px';
+    telefono.style.top = Math.round((H - tw * 2.08) / 2) + 'px';
   }
-  telefono.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || document.body.classList.contains('cel')) return;
-    // se agarra por el borde, o por la pantalla cuando la app está cerrada
-    const enBorde = e.target === telefono, enPantallaVacia = estadoApp !== 'abierta' && (e.target === pantalla || e.target.closest('.fondo, .reloj'));
-    if (!enBorde && !enPantallaVacia) return;
-    e.preventDefault();
-    const sx = e.clientX, sy = e.clientY, ox = posTel.x, oy = posTel.y;
-    telefono.setPointerCapture(e.pointerId);
-    telefono.classList.add('moviendo');
-    const mover = (ev) => { posTel.x = ox + ev.clientX - sx; posTel.y = oy + ev.clientY - sy; ponerTelefono(); ponerAviso(); };
-    const fin = () => {
-      telefono.removeEventListener('pointermove', mover); telefono.removeEventListener('pointerup', fin); telefono.removeEventListener('pointercancel', fin);
-      telefono.classList.remove('moviendo');
-    };
-    telefono.addEventListener('pointermove', mover); telefono.addEventListener('pointerup', fin); telefono.addEventListener('pointercancel', fin);
-  });
   gestos.addEventListener('click', () => cerrarApp('cerraste'));
 
   // ---------- Mac / Windows / Android ----------
