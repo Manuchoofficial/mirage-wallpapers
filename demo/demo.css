@@ -22,11 +22,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:
 
 /* ---------- La pantalla: fondo, reloj y marca de agua ---------- */
 .vista,.detalle,.hoja{touch-action:pan-y}
+body:not(.android) .barra,body:not(.android) [data-arrastre],.redim{touch-action:none}
 .app input,.app select{user-select:text;-webkit-user-select:text}
-.escritorio{position:fixed;inset:0;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+.escritorio{position:fixed;inset:0;overflow:hidden;background:#000;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .fondo{position:absolute;inset:0;overflow:hidden;background:#05060a}
-.fondo .capa{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
-.fondo .capa.on{opacity:1}
+.fondo .capa{position:absolute;inset:0;opacity:0;transform:scale(1.045);transition:opacity .8s ease,transform 1.6s var(--ease)}
+.fondo .capa.on{opacity:1;transform:none}
 .fondo img,.fondo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 body.android:not(.cel) #fondo-pc{filter:blur(34px) brightness(.5) saturate(1.2);transform:scale(1.12)}
 body.android:not(.cel) #reloj-pc,body.android:not(.cel) #marca-pc{display:none}
@@ -47,11 +48,12 @@ body.android:not(.cel) #fija-pc{display:none}
 .ventana{position:absolute;left:0;top:0;width:1100px;height:700px;display:flex;flex-direction:column;background:var(--app);overflow:hidden;z-index:3;
   container:ventana/inline-size;box-shadow:0 0 0 .5px rgba(0,0,0,.9),0 28px 90px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.35)}
 .ventana.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0!important}
-.ventana.abriendo{animation:abrir .28s var(--ease)}
+.ventana.abriendo{animation:abrir .42s var(--ease) both}
+.ventana.animar{transition:left .34s var(--ease),top .34s var(--ease),width .34s var(--ease),height .34s var(--ease),border-radius .34s}
 .ventana.cerrando{animation:cerrar .2s ease forwards;pointer-events:none}
 .ventana.minimizando{transition:transform .42s cubic-bezier(.45,0,.2,1),opacity .42s ease;transform:translate(var(--mx,0),var(--my,0)) scale(.06);opacity:0;pointer-events:none}
 .ventana.moviendo{transition:none;user-select:none}
-@keyframes abrir{from{opacity:0;transform:scale(.95)}}
+@keyframes abrir{from{opacity:0;transform:translateY(16px) scale(.96)}}
 @keyframes cerrar{to{opacity:0;transform:scale(.95)}}
 body.android .ventana{display:none}
 
@@ -305,7 +307,7 @@ body.cel .aviso:active{transform:translateX(-50%) scale(.98)}
 
 /* ---------- Android: el celular ---------- */
 .telefono{--tw:390px;position:absolute;left:0;top:0;z-index:3;width:var(--tw);height:calc(var(--tw)*2.08);padding:calc(var(--tw)*.028);border-radius:calc(var(--tw)*.15);background:#060607;
-  box-shadow:inset 0 0 0 1.5px #2c2c31,inset 0 0 0 4px #0b0b0d,0 40px 120px rgba(0,0,0,.65),0 10px 30px rgba(0,0,0,.4);touch-action:none}
+  box-shadow:inset 0 0 0 1.5px #2c2c31,inset 0 0 0 4px #0b0b0d,0 40px 120px rgba(0,0,0,.65),0 10px 30px rgba(0,0,0,.4)}
 .pantalla{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--tw)*.125);background:#000;container:pantalla/size;isolation:isolate}
 .pantalla::before{content:"";position:absolute;left:50%;top:11px;z-index:9;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#000;box-shadow:inset 0 0 0 2px #121214}
 .pantalla .reloj{top:calc(15% - var(--rh)*.034)}
@@ -378,3 +380,36 @@ body.cel .pantalla .marca{bottom:calc(30px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ---------- Animaciones (solo transform y opacidad: livianas) ---------- */
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
+@keyframes ticHora{from{opacity:.2;transform:translateY(-4px)}}
+/* al abrir la página: el fondo, el reloj y la ventana, en ese orden */
+.intro .reloj>div{animation:subir 1s var(--ease) both}
+.intro .reloj .r-dia{animation-delay:.25s}.intro .reloj .r-fecha{animation-delay:.42s}.intro .reloj .r-hora{animation-delay:.52s}
+.intro .ventana.abriendo{animation-delay:.45s}
+.intro .telefono{animation:subir .8s var(--ease) .2s both}
+.r-hora.tic{animation:ticHora .5s var(--ease)}
+/* otra vista: el contenido sube y las tarjetas entran una tras otra */
+.vista.entra>*{animation:aparece .45s var(--ease) both}
+.vista.entra .tarjeta{animation:aparece .5s var(--ease) both;animation-delay:calc(min(var(--i,0),16) * 28ms)}
+.hero>img{animation:kenburns 22s ease-in-out infinite alternate}
+.tarjeta:hover{transform:translateY(-3px);box-shadow:0 16px 34px -16px rgba(0,0,0,.9)}
+.tarjeta.sel:hover{box-shadow:0 0 0 2px #fff,0 16px 34px -16px rgba(0,0,0,.9)}
+.tarjeta:active{transform:scale(.98)}
+.chip.pop{animation:pop .5s var(--ease)}
+/* panel del fondo elegido: al cambiar de fondo, sus partes entran en cascada */
+.detalle.cambia>*{animation:aparece .4s var(--ease) both}
+.detalle.cambia>*:nth-child(2){animation-delay:.04s}.detalle.cambia>*:nth-child(3){animation-delay:.08s}.detalle.cambia>*:nth-child(4){animation-delay:.12s}.detalle.cambia>*:nth-child(n+5){animation-delay:.16s}
+/* botones que se hunden un poquito al tocarlos */
+.b-prim,.b-sec,.b-blanco,.b-vidrio,.b-agregar,.b-bajar,.b-pro,.b-icono,.b-borde,.b-peligro,.nav button,.chips button,.seg button,.colores button,.b-mas{transition:background .15s,color .15s,transform .14s var(--ease),filter .15s}
+.b-prim:active,.b-sec:active,.b-blanco:active,.b-vidrio:active,.b-agregar:active,.b-bajar:active,.b-pro:active,.b-icono:active,.b-borde:active,.b-peligro:active,.nav button:active,.chips button:active,.seg button:active,.b-mas:active{transform:scale(.96)}
+.colores button:hover{transform:scale(1.12)}
+/* Android: la pestaña elegida se estira con su nombre */
+body.android .nav button{transition:background .25s var(--ease),color .25s,padding .25s var(--ease)}
+body.android .nav button[aria-selected=true] span{animation:aparece .3s var(--ease)}
+.fija{animation:aparece .5s var(--ease)}
+.aviso:hover img{animation-play-state:paused;box-shadow:0 0 0 7px rgba(138,180,255,.25)}

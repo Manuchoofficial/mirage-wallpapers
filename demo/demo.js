@@ -120,8 +120,9 @@
       return new Promise((ok, mal) => {
         const tx = db.transaction('archivos', modo), r = fn(tx.objectStore('archivos'));
         tx.oncomplete = () => ok(r && r.result);
-        tx.onerror = () => mal(tx.error);
-        tx.onabort = () => mal(tx.error);
+        // en onerror, tx.error todavía puede ser null: el error está en el pedido que falló
+        tx.onerror = (ev) => mal((ev && ev.target && ev.target.error) || tx.error);
+        tx.onabort = (ev) => mal((ev && ev.target && ev.target.error) || tx.error);
       });
     },
     todos() { return this.hacer('readonly', (s) => s.getAll()); },
@@ -130,7 +131,36 @@
     vaciar() { return this.hacer('readwrite', (s) => s.clear()); }
   };
   let MIOS = [], M = {}, dbOk = true;
-  function enMemoria(x) { x.url = URL.createObjectURL(x.blob); MIOS.push(x); M[x.id] = x; }
+  function enMemoria(x) { x.url = URL.createObjectURL(x.blob); if (x.mini) x.miniUrl = URL.createObjectURL(x.mini); MIOS.push(x); M[x.id] = x; }
+  function soltarUrls(m) { URL.revokeObjectURL(m.url); if (m.miniUrl) URL.revokeObjectURL(m.miniUrl); }
+  /** Foto chiquita de un video propio (así las tarjetas no abren un video cada una: en celulares eso gasta mucha memoria). */
+  function miniatura(blob) {
+    return new Promise((ok) => {
+      const v = document.createElement('video'), u = URL.createObjectURL(blob);
+      let listo = false;
+      const fin = (b) => { if (listo) return; listo = true; URL.revokeObjectURL(u); v.removeAttribute('src'); try { v.load(); } catch (e) { /* nada */ } ok(b || null); };
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.onloadeddata = () => { try { v.currentTime = Math.min(0.5, (v.duration || 1) / 2); } catch (e) { fin(null); } };
+      v.onseeked = () => {
+        try {
+          const w = 480, h = Math.max(1, Math.round(w * (v.videoHeight || 270) / (v.videoWidth || 480)));
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(v, 0, 0, w, h);
+          c.toBlob((b) => fin(b), 'image/jpeg', 0.8);
+        } catch (e) { fin(null); }
+      };
+      v.onerror = () => fin(null);
+      setTimeout(() => fin(null), 8000);
+      v.src = u;
+    });
+  }
+  /** Tipo de un archivo propio. Acepta también .mov del iPhone y archivos sin tipo (se mira la extensión). */
+  function tipoDe(f) {
+    const ty = String(f.type || '').toLowerCase(), n = String(f.name || '').toLowerCase();
+    if (/^image\/(jpeg|png|webp|gif|avif)$/.test(ty) || (!ty && /\.(jpe?g|png|webp|gif|avif)$/.test(n))) return 'image';
+    if (/^video\/(mp4|webm|quicktime)$/.test(ty) || (!ty && /\.(mp4|m4v|webm|mov)$/.test(n))) return 'video';
+    return null;
+  }
   async function cargarMios() {
     try {
       const xs = (await DB.todos()) || [];
@@ -149,7 +179,7 @@
       return o ? { k: 'o', id: o.id, key: 'o:' + o.id, nombre: nombreO(o.id), g: o.g, o } : null;
     }
     const m = M[ref.id];
-    return m ? { k: 'm', id: m.id, key: 'm:' + m.id, nombre: m.nombre, video: m.tipo === 'video', url: m.url } : null;
+    return m ? { k: 'm', id: m.id, key: 'm:' + m.id, nombre: m.nombre, video: m.tipo === 'video', url: m.url, mini: m.miniUrl || '' } : null;
   }
   const itemDeKey = (key) => (key ? item({ k: key.slice(0, 1), id: key.slice(2) }) : null);
   const bloqueado = (it) => it.k === 'o' && !it.g;
@@ -162,11 +192,16 @@
     return it.video ? { video: it.url } : { img: it.url };
   }
   const esPuesto = (it) => E.fondo.k === it.k && E.fondo.id === it.id;
+  /** Imagen (o video quieto) para tarjetas, portada y panel. */
+  function vistaPrevia(it, med, lazy) {
+    if (it.k === 'm' && it.video) return it.mini ? '<img src="' + esc(it.mini) + '" alt=""' + (lazy ? ' loading="lazy"' : '') + '>' : '<video src="' + esc(it.url) + '#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>';
+    return '<img src="' + esc(med.img) + '" alt=""' + (lazy ? ' loading="lazy" decoding="async"' : '') + '>';
+  }
   function metaDe(it, comoFondo) {
     if (it.k === 'm') return t('tuArchivo') + ' · ' + (it.video ? t('video') : t('foto'));
     if (it.g) return t('original') + ' · ' + t('animado') + ' · ' + t('noche');
     if (comoFondo && E.fondo.foto) return 'Pro · ' + t('fotoFija') + ' · ' + t('ahoraMom', { m: t('mom')[momentoPara(it.o)] });
-    return t('original') + ' Pro · ' + t('hora');
+    return t('original') + ' Pro · ' + (it.o.mom.length > 1 ? t('hora') : t('noche'));
   }
 
   // ---------- Elementos ----------
@@ -177,7 +212,8 @@
   const buscar = $('#buscar'), archivo = $('#archivo'), soltarEl = $('#soltar'), bCompleta = $('#b-completa');
 
   const esCel = () => Math.min(innerWidth, innerHeight) < 560 || (innerWidth < 760 && matchMedia('(pointer: coarse)').matches);
-  const esAndroid = () => E.como === 'android';
+  let piel = 'mac';   // lo que se ve; en un celular siempre Android, sin cambiar lo que la persona eligió (E.como)
+  const esAndroid = () => piel === 'android';
 
   // ---------- Pintar el fondo (dos capas que se funden) ----------
   function limpiarCapa(c) {
@@ -234,7 +270,7 @@
     }
     // un Original Pro de fondo es solo su foto fija: se dice claro en la pantalla, para que nadie crea que «no se mueve»
     const foto = bloqueado(it) && !!E.fondo.foto;
-    fijas.forEach((f) => { f.hidden = !foto; if (foto) f.innerHTML = I.candado + '<span>' + t('fija') + '</span>'; });
+    fijas.forEach((f) => { f.hidden = !foto; if (foto) f.innerHTML = I.candado + '<span>' + t(it.o.mom.length > 1 ? 'fija' : 'fija1') + '</span>'; });
   }
   document.addEventListener('visibilitychange', () => {
     // como la app: no gasta nada cuando no se ve
@@ -254,7 +290,12 @@
     }
     fecha = fecha.toLocaleUpperCase(loc);
     const hora = '- ' + ahora.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' }) + ' -';
-    [relojPC, relojCel].forEach((r) => { $('.r-dia', r).textContent = dia; $('.r-fecha', r).textContent = fecha; $('.r-hora', r).textContent = hora; });
+    [relojPC, relojCel].forEach((r) => {
+      $('.r-dia', r).textContent = dia; $('.r-fecha', r).textContent = fecha;
+      const h = $('.r-hora', r);
+      if (h.textContent && h.textContent !== hora) { h.classList.remove('tic'); void h.offsetWidth; h.classList.add('tic'); }
+      h.textContent = hora;
+    });
     $('.e-hora', telefono).textContent = ahora.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]\.?M\.?$/i, '');
   }
   function medirReloj() {
@@ -295,14 +336,12 @@
   // ---------- Vistas de la app ----------
   let vistaActual = 'inicio', sel = null, filtro = 'todos', busq = '';
   const or = () => (esAndroid() ? 'v' : 'h');
-  function tarjeta(it) {
+  let recienPuesto = '';   // la tarjeta que se acaba de poner: su «Puesto» aparece con un saltito
+  function tarjeta(it, i) {
     const med = medios(it, or()), puesto = esPuesto(it) && !(bloqueado(it) && !E.fondo.foto), bloq = bloqueado(it);
     const fav = E.favs.includes(it.key);
-    const media = it.k === 'm' && it.video
-      ? '<video src="' + esc(it.url) + '#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>'
-      : '<img src="' + esc(med.img) + '" alt="" loading="lazy" decoding="async">';
-    return '<button type="button" class="tarjeta' + (sel === it.key ? ' sel' : '') + '" data-ref="' + esc(it.key) + '" aria-label="' + esc(it.nombre + (bloq ? ' · Pro' : '')) + '">' + media +
-      '<span class="t-chips">' + (puesto ? '<span class="chip">' + esc(t('puesto')) + '</span>' : '') + (bloq ? '<span class="chip pro">Pro</span>' : '') + '</span>' +
+    return '<button type="button" class="tarjeta' + (sel === it.key ? ' sel' : '') + '" style="--i:' + (i || 0) + '" data-ref="' + esc(it.key) + '" aria-label="' + esc(it.nombre + (bloq ? ' · Pro' : '')) + '">' + vistaPrevia(it, med, true) +
+      '<span class="t-chips">' + (puesto ? '<span class="chip' + (recienPuesto === it.key ? ' pop' : '') + '">' + esc(t('puesto')) + '</span>' : '') + (bloq ? '<span class="chip pro">Pro</span>' : '') + '</span>' +
       (fav ? '<span class="t-fav" aria-hidden="true">' + I.corazon + '</span>' : '') +
       '<span class="t-nombre">' + (bloq ? I.candado : '') + esc(it.nombre) + '</span></button>';
   }
@@ -314,15 +353,13 @@
 
   function vInicio() {
     const it = item(E.fondo), med = medios(it, or());
-    const fondoHero = it.k === 'm' && it.video
-      ? '<video src="' + esc(it.url) + '#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>'
-      : '<img src="' + esc(med.img) + '" alt="">';
+    const fondoHero = vistaPrevia(it, med, false);
     return '<section class="hero">' + fondoHero + '<div class="hero-in"><span class="etq">' + esc(t('ahora')) + '</span><h2>' + esc(it.nombre) + '</h2><p>' + esc(metaDe(it, true)) + '</p>' +
       '<div class="hero-b"><button type="button" class="b-vidrio" data-acc="grande">' + I.grande + esc(t('grande')) + '</button>' +
       '<button type="button" class="b-vidrio" data-acc="sig">' + esc(t('sig')) + I.flecha + '</button></div></div></section>' +
       seccion(t('oGratis'), gratisItems().map(tarjeta)) +
-      seccion(t('oPro'), proItems().map(tarjeta), '<span>' + esc(t('pro3', { p: PRECIO })) + '</span>') +
-      seccion(t('tuyos'), miosItems().map(tarjeta).concat(tarjetaNueva())) +
+      seccion(t('oPro'), proItems().map((x, i) => tarjeta(x, i + 3)), '<span>' + esc(t('pro3', { p: PRECIO })) + '</span>') +
+      seccion(t('tuyos'), miosItems().map((x, i) => tarjeta(x, i + 20)).concat(tarjetaNueva())) +
       '<div class="cta-fin"><img src="../img/icono-128.webp" alt="" width="44" height="44"><div><strong>' + esc(t('ctaT')) + '</strong><p>' + esc(t('ctaP')) + '</p></div>' +
       '<a class="b-bajar" href="' + DESCARGA + '" target="_top">' + esc(t('bajar')) + '</a></div>';
   }
@@ -346,7 +383,7 @@
   function vAjustes() {
     const cel = document.body.classList.contains('cel');
     const nom = { mac: 'Mac', win: 'Windows', android: 'Android' };
-    const seg = COMOS.map((p) => '<button type="button" data-como="' + p + '" aria-pressed="' + (E.como === p) + '"' + (cel && p !== 'android' ? ' disabled' : '') + '>' + I[p] + nom[p] + '</button>').join('');
+    const seg = COMOS.map((p) => '<button type="button" data-como="' + p + '" aria-pressed="' + (piel === p) + '"' + (cel && p !== 'android' ? ' disabled' : '') + '>' + I[p] + nom[p] + '</button>').join('');
     const colores = Object.keys(COLORES).map((c) => '<button type="button" data-color="' + c + '" aria-pressed="' + (E.color === c) + '" aria-label="' + esc(t('col')[c]) + '" title="' + esc(t('col')[c]) + '"></button>').join('');
     const idiomas = IDI.map((l) => '<option value="' + l + '"' + (l === L ? ' selected' : '') + '>' + esc(window.IDIOMAS_NOMBRE[l] || l) + '</option>').join('');
     return '<div class="ajustes">' +
@@ -366,12 +403,25 @@
     if (!xs.length) return '<div class="vacio">' + I.estrella + '<p>' + esc(t('sinRes', { q: busq.trim() })) + '</p></div>';
     return seccion('“' + busq.trim() + '”', xs.map(tarjeta), '<span>' + esc(t('nFondos', { n: xs.length })) + '</span>');
   }
+  /** Qué control tenía el foco dentro de `cont` (para devolvérselo al redibujar; si no, el foco se iría al body). */
+  function claveFoco(cont) {
+    const a = document.activeElement;
+    if (!a || a === cont || !cont.contains(a) || !a.dataset) return null;
+    for (const k of ['ref', 'acc', 'vista', 'filtro', 'como', 'color']) if (a.dataset[k]) return '[data-' + k + '="' + a.dataset[k] + '"]';
+    return a.id ? '#' + a.id : null;
+  }
+  function devolverFoco(cont, sel) { if (!sel) return; const el = $(sel, cont); if (el) el.focus({ preventScroll: true }); }
   function render() {
-    $$('.nav [data-vista]').forEach((b) => { const si = b.dataset.vista === vistaActual && !busq.trim(); b.setAttribute('aria-selected', si); b.tabIndex = si ? 0 : -1; });
-    const arriba = vista.scrollTop, misma = render.ultima === vistaActual + '|' + busq;
+    const navs = $$('.nav [data-vista]');
+    navs.forEach((b) => { const si = b.dataset.vista === vistaActual && !busq.trim(); b.setAttribute('aria-selected', si); b.tabIndex = si ? 0 : -1; });
+    if (busq.trim()) navs[0].tabIndex = 0;   // buscando, ninguna está elegida: igual se llega con Tab
+    const arriba = vista.scrollTop, clave = vistaActual + '|' + busq + '|' + piel, misma = render.ultima === clave, foco = claveFoco(vista);
     vista.innerHTML = busq.trim() ? vBusqueda() : { inicio: vInicio, originales: vOriginales, mios: vMios, favs: vFavs, ajustes: vAjustes }[vistaActual]();
     if (misma) vista.scrollTop = arriba;
-    render.ultima = vistaActual + '|' + busq;
+    else { vista.classList.remove('entra'); void vista.offsetWidth; vista.classList.add('entra'); }   // otra vista: entra animada
+    devolverFoco(vista, foco);
+    render.ultima = clave;
+    recienPuesto = '';
   }
   function irA(v) { vistaActual = v; busq = ''; buscar.value = ''; render(); vista.scrollTop = 0; }
 
@@ -381,13 +431,13 @@
     if (!it) { sel = null; it = item(E.fondo); }
     const med = medios(it, or()), bloq = bloqueado(it), puesto = esPuesto(it) && !(bloq && !E.fondo.foto);
     const fav = E.favs.includes(it.key);
-    const media = it.video ? '<video src="' + esc(it.url) + '#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>' : '<img src="' + esc(med.img) + '" alt="">';
+    const media = vistaPrevia(it, med, false), foco = claveFoco(detalle), otro = renderDetalle.ultimo !== it.key;
     let h = '<div class="d-cab"><h2>' + esc(t('elegido')) + '</h2><button type="button" class="d-cerrar" data-acc="cerrarDetalle" aria-label="' + esc(t('cerrar')) + '">' + I.x + '</button></div>' +
       '<div class="d-previa">' + media + (bloq ? '<span class="chip pro">Pro</span>' : '') + '</div>' +
       '<div><h3 class="d-nombre" id="d-nombre">' + esc(it.nombre) + '</h3><p class="d-meta">' + esc(metaDe(it, puesto)) + '</p></div>';
     if (!bloq) h += '<button type="button" class="b-prim" data-acc="poner"' + (puesto ? ' disabled' : '') + '>' + (puesto ? I.check + esc(t('puesto')) : esc(t('poner'))) + '</button>';
     else {
-      h += '<div class="caja-pro"><h3>' + I.candado + esc(t('proT')) + '</h3><p>' + esc(t('proP')) + '</p><ul>' +
+      h += '<div class="caja-pro"><h3>' + I.candado + esc(t('proT')) + '</h3><p>' + esc(t(it.o.mom.length > 1 ? 'proP' : 'proP1')) + '</p><ul>' +
         [t('pro1'), t('pro2'), t('pro3', { p: PRECIO })].map((x) => '<li>' + I.check + esc(x) + '</li>').join('') + '</ul>' +
         '<a class="b-pro" href="' + PAYHIP + '" target="_blank" rel="noopener noreferrer">' + esc(t('comprar')) + '</a></div>' +
         '<button type="button" class="b-prim" data-acc="foto"' + (puesto ? ' disabled' : '') + '>' + (puesto ? I.check + esc(t('puesto')) : esc(t('verFoto'))) + '</button>';
@@ -398,6 +448,9 @@
     h += '<p class="d-marca"><span>' + esc(t('marcaP')) + '</span></p>';
     h += '<div class="d-cta"><strong>' + esc(t('ctaT')) + '</strong><p>' + esc(t('ctaP')) + '</p><a class="b-bajar" href="' + DESCARGA + '" target="_top">' + esc(t('bajar')) + '</a></div>';
     detalle.innerHTML = h;
+    if (otro) { detalle.classList.remove('cambia'); void detalle.offsetWidth; detalle.classList.add('cambia'); }
+    renderDetalle.ultimo = it.key;
+    devolverFoco(detalle, foco);
   }
   function abrirDetalle() { detalle.classList.add('abierto'); }
   function cerrarDetalle() { detalle.classList.remove('abierto'); }
@@ -415,6 +468,7 @@
   function poner(it, foto) {
     if (!it || (bloqueado(it) && !foto)) return;
     E.fondo = { k: it.k, id: it.id, ...(foto ? { foto: true } : {}) };
+    recienPuesto = it.key;
     guardar(); aplicarFondo(); render(); renderDetalle();
   }
   function siguiente() {
@@ -431,19 +485,22 @@
     if (!it || it.k !== 'm') return;
     try { if (dbOk) await DB.quitar(it.id); } catch (e) { /* igual se quita de la lista */ }
     const m = M[it.id];
-    if (m) URL.revokeObjectURL(m.url);
+    if (m) soltarUrls(m);
     MIOS = MIOS.filter((x) => x.id !== it.id); delete M[it.id];
     E.favs = E.favs.filter((k) => k !== it.key);
     if (E.fondo.k === 'm' && E.fondo.id === it.id) E.fondo = { k: 'o', id: 'aurora' };
     sel = null; guardar(); aplicarFondo(); render(); renderDetalle(); cerrarDetalle();
   }
   async function agregarArchivos(lista) {
+    salirGrande();   // si se suelta un archivo en «Ver en grande», primero se vuelve
     let n = 0, ultimo = null;
     for (const f of Array.from(lista || [])) {
-      const tipo = /^image\/(jpeg|png|webp|gif|avif)$/.test(f.type) ? 'image' : /^video\/(mp4|webm)$/.test(f.type) ? 'video' : null;
+      const tipo = tipoDe(f);
       if (!tipo) { avisito(t('tipoMalo')); continue; }
       if (f.size > MAX_ARCHIVO) { avisito(t('pesado')); continue; }
-      const x = { id: nuevoId(), nombre: nombreArchivo(f.name), tipo, mime: f.type, blob: f.slice(0, f.size, f.type), fecha: Date.now() };
+      const mime = f.type || (tipo === 'video' ? (/\.webm$/i.test(f.name) ? 'video/webm' : /\.mov$/i.test(f.name) ? 'video/quicktime' : 'video/mp4') : 'image/jpeg');
+      const x = { id: nuevoId(), nombre: nombreArchivo(f.name), tipo, mime, blob: f.slice(0, f.size, mime), fecha: Date.now() };
+      if (tipo === 'video') x.mini = await miniatura(x.blob);
       if (dbOk) {
         try { await DB.poner(x); } catch (e) {
           if (e && e.name === 'QuotaExceededError') { avisito(t('lleno')); continue; }
@@ -458,10 +515,10 @@
     guardar(); aplicarFondo();
     vistaActual = 'mios'; busq = ''; buscar.value = '';
     render(); renderDetalle();
-    if (dbOk) avisito(t('agregados', { n }));
+    avisito(dbOk ? t('agregados', { n }) : t('sinGuardar'));
   }
   function bajarMios() {
-    const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif', 'video/mp4': 'mp4', 'video/webm': 'webm' };
+    const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' };
     MIOS.forEach((m, i) => setTimeout(() => {
       const a = document.createElement('a');
       a.href = m.url; a.download = m.nombre + '.' + (ext[m.mime] || 'bin');
@@ -471,10 +528,12 @@
   async function borrarTodo() {
     try { localStorage.removeItem(ALMACEN); } catch (e) { /* nada */ }
     try { if (dbOk) await DB.vaciar(); } catch (e) { /* nada */ }
-    MIOS.forEach((m) => URL.revokeObjectURL(m.url));
+    MIOS.forEach(soltarUrls);
     MIOS = []; M = {};
     Object.assign(E, { fondo: { k: 'o', id: 'aurora' }, favs: [], reloj: true, color: 'blanco' });
-    sel = null; cerrarHoja(); aplicarFondo(); medirReloj(); render(); renderDetalle(); guardar();
+    sel = null; focoAntes = null; cerrarHoja(); aplicarFondo(); medirReloj(); render(); renderDetalle();
+    const n = $('.nav [aria-selected="true"]'); if (n) n.focus({ preventScroll: true });
+    avisito(t('listo'));
   }
 
   // ---------- Hojas (ventanitas dentro de la app) y avisos cortos ----------
@@ -539,7 +598,12 @@
     ventana.classList.toggle('max', v.max);
     $$('[data-acc="maximizar"]').forEach((b) => { b.setAttribute('aria-label', v.max ? t('restaurar') : t('maximizar')); b.title = b.getAttribute('aria-label'); });
   }
-  function maximizar() { E.vent.max = !E.vent.max; ponerVentana(); guardar(); }
+  let animT = 0;
+  function maximizar() {
+    ventana.classList.add('animar'); clearTimeout(animT);
+    animT = setTimeout(() => ventana.classList.remove('animar'), 380);
+    E.vent.max = !E.vent.max; ponerVentana(); guardar();
+  }
   const esZonaArrastre = (el) => !!el.closest('[data-arrastre], .barra') && !el.closest('button, a, input, select, textarea, label, .tarjeta, .chips, .seg');
   ventana.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || !esZonaArrastre(e.target) || E.vent.max) return;
@@ -642,9 +706,11 @@
 
   // ---------- Mac / Windows / Android ----------
   function cambiarComo(p) {
+    salirGrande();   // el fondo temporal de «Ver en grande» nunca se guarda
     const cel = esCel();
-    if (cel) p = 'android';
-    E.como = p;
+    if (COMOS.includes(p)) E.como = p;
+    piel = cel ? 'android' : E.como;
+    p = piel;
     document.body.classList.remove('mac', 'win', 'android');
     document.body.classList.add(p);
     document.body.classList.toggle('cel', cel);
@@ -666,21 +732,23 @@
   }
 
   // ---------- Ver en grande (la app se esconde un momento) ----------
-  let enGrande = false, fondoAntes = null;
+  let enGrande = false, fondoAntes = null, pistaT = 0;
   function verGrande(itTemp) {
     if (enGrande) return;
     enGrande = true;
     if (itTemp && !esPuesto(itTemp)) { fondoAntes = E.fondo; E.fondo = { k: itTemp.k, id: itTemp.id, ...(bloqueado(itTemp) ? { foto: true } : {}) }; aplicarFondo(); }
     esc_.classList.add('grande');
     pista.textContent = t('volver'); pista.hidden = false; pista.classList.remove('fuera');
-    setTimeout(() => pista.classList.add('fuera'), 2600);
-    setTimeout(() => { document.addEventListener('pointerdown', salirGrandeEv, true); document.addEventListener('keydown', salirGrandeEv, true); }, 60);
+    clearTimeout(pistaT);
+    pistaT = setTimeout(() => pista.classList.add('fuera'), 2600);
+    setTimeout(() => { document.addEventListener('click', salirGrandeEv, true); document.addEventListener('keydown', salirGrandeEv, true); }, 60);
   }
   function salirGrandeEv(e) { e.preventDefault(); e.stopPropagation(); salirGrande(); }
   function salirGrande() {
     if (!enGrande) return;
     enGrande = false;
-    document.removeEventListener('pointerdown', salirGrandeEv, true);
+    document.removeEventListener('click', salirGrandeEv, true);
+    clearTimeout(pistaT);
     document.removeEventListener('keydown', salirGrandeEv, true);
     esc_.classList.remove('grande');
     pista.hidden = true;
@@ -744,6 +812,14 @@
     if (tj) { const it = itemDeKey(tj.dataset.ref); if (it && !bloqueado(it)) poner(it); }
   });
   hojaFondo.addEventListener('click', cerrarHoja);
+  hoja.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const fs = $$('button:not(:disabled), a[href], input, select', hoja);
+    if (!fs.length) return;
+    const i = fs.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); fs[fs.length - 1].focus(); }
+    else if (!e.shiftKey && i === fs.length - 1) { e.preventDefault(); fs[0].focus(); }
+  });
   $('.barra').addEventListener('click', (e) => { const b = e.target.closest('[data-acc]'); if (b) accion(b.dataset.acc, b); });
   app.addEventListener('change', (e) => {
     if (e.target.id === 'sel-idioma' && TX[e.target.value]) {
@@ -789,7 +865,7 @@
     cancelAnimationFrame(rTimer);
     rTimer = requestAnimationFrame(() => {
       const cel = esCel();
-      if (cel !== document.body.classList.contains('cel') || (cel && E.como !== 'android')) { cambiarComo(cel ? 'android' : E.como); return; }
+      if (cel !== document.body.classList.contains('cel') || (cel && piel !== 'android')) { cambiarComo(E.como); return; }
       if (esAndroid()) ponerTelefono(); else ponerVentana();
       aplicarFondo(); medirReloj(); ponerAviso();
     });
@@ -813,7 +889,9 @@
     pintarReloj();
     cambiarComo(E.como);
     document.body.classList.remove('cargando');
-    if (!esAndroid()) { ventana.classList.add('abriendo'); setTimeout(() => ventana.classList.remove('abriendo'), 300); }
+    esc_.classList.add('intro');
+    setTimeout(() => esc_.classList.remove('intro'), 1800);
+    if (!esAndroid()) { ventana.classList.add('abriendo'); setTimeout(() => ventana.classList.remove('abriendo'), 900); }
     setInterval(tic, 1000);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirReloj);
   }
