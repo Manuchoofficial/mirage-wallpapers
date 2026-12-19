@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Demo de Mirage: todo pasa en el navegador del visitante (sin servidor, sin cuentas). Lo que elige se guarda en
+     localStorage y sus archivos en IndexedDB de su propio navegador. Si agregas un recurso de otro dominio, súmalo aquí. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://mirage-pro.manuchoofficial0829.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba Mirage en tu navegador · Demo – Mirage Wallpapers</title>
+<meta name="description" content="Prueba Mirage sin instalar nada: mueve la app, cambia los fondos animados y pon tus propias fotos o videos. Versión Mac, Windows y Android.">
+<link rel="canonical" href="https://manuchoofficial.github.io/mirage-wallpapers/demo/">
+<link rel="icon" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mirage Wallpapers">
+<meta property="og:url" content="https://manuchoofficial.github.io/mirage-wallpapers/demo/">
+<meta property="og:title" content="Prueba Mirage en tu navegador">
+<meta property="og:description" content="Mueve la app, cambia los fondos animados y pon tus propias fotos o videos. Sin instalar nada.">
+<meta property="og:image" content="https://manuchoofficial.github.io/mirage-wallpapers/img/og-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="f/aurora-noche-h.jpg" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="demo.css?v=1">
+<script src="textos.js?v=1" defer></script>
+<script src="demo.js?v=1" defer></script>
+</head>
+<body class="cargando">
+<noscript><p class="sin-js">La demo necesita JavaScript. <a href="../">Volver a Mirage</a></p></noscript>
+
+<main id="escritorio" class="escritorio" aria-label="Demo de Mirage">
+  <h1 class="sr" id="titulo-sr">Demo de Mirage Wallpapers</h1>
+
+  <!-- El fondo de la pantalla (computadora) o el fondo borroso detrás del celular (Android) -->
+  <div class="fondo" id="fondo-pc" aria-hidden="true"></div>
+  <div class="reloj" id="reloj-pc" aria-hidden="true" hidden><div class="r-dia"></div><div class="r-fecha"></div><div class="r-hora"></div></div>
+  <div class="marca" id="marca-pc" aria-hidden="true"></div>
+  <div class="fija" id="fija-pc" role="note" hidden></div>
+
+  <!-- Android: el celular (se puede mover) -->
+  <div class="telefono" id="telefono" hidden>
+    <div class="pantalla" id="pantalla">
+      <div class="fondo" id="fondo-cel" aria-hidden="true"></div>
+      <div class="reloj" id="reloj-cel" aria-hidden="true" hidden><div class="r-dia"></div><div class="r-fecha"></div><div class="r-hora"></div></div>
+      <div class="marca" id="marca-cel" aria-hidden="true"></div>
+      <div class="fija" id="fija-cel" role="note" hidden></div>
+      <div class="estado" id="estado" aria-hidden="true"><span class="e-hora"></span><span class="e-iconos"><svg viewBox="0 0 24 24"><path d="M12 20.5 1.6 8.8a15.6 15.6 0 0 1 20.8 0z"/></svg><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="19" rx="2.5"/><rect class="e-tapa" x="9.5" y="1.2" width="5" height="2.4" rx="1"/></svg></span></div>
+      <button class="gestos" id="gestos" type="button"><span></span></button>
+    </div>
+  </div>
+
+  <!-- La ventana de la app (Mac y Windows). En Android, #app se muda adentro del celular. -->
+  <section class="ventana" id="ventana" aria-labelledby="app-nombre">
+    <div class="barra" id="barra">
+      <div class="semaforo">
+        <button type="button" class="s-cerrar" data-acc="cerrar"><svg viewBox="0 0 12 12"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button>
+        <button type="button" class="s-min" data-acc="minimizar"><svg viewBox="0 0 12 12"><path d="M2.8 6h6.4"/></svg></button>
+        <button type="button" class="s-max" data-acc="maximizar"><svg viewBox="0 0 12 12"><path d="M3.2 7.6V3.2h4.4zM8.8 4.4v4.4H4.4z"/></svg></button>
+      </div>
+      <div class="w-titulo"><img src="../img/icono-128.webp" alt="" width="16" height="16"><span>Mirage Wallpapers</span><span class="chip-demo" data-t="demo">Demo</span></div>
+      <div class="w-botones">
+        <button type="button" data-acc="minimizar"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+        <button type="button" data-acc="maximizar"><svg class="i-max" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg><svg class="i-rest" viewBox="0 0 16 16"><rect x="3" y="5" width="8" height="8" rx="1.5"/><path d="M5.5 5V4.2A1.2 1.2 0 0 1 6.7 3h5.1A1.2 1.2 0 0 1 13 4.2v5.1a1.2 1.2 0 0 1-1.2 1.2H11"/></svg></button>
+        <button type="button" class="w-cerrar" data-acc="cerrar"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+      </div>
+    </div>
+
+    <div class="app" id="app">
+      <nav class="lado" id="lado">
+        <div class="logo" data-arrastre>
+          <img src="../img/icono-128.webp" alt="" width="40" height="40">
+          <div><strong id="app-nombre">Mirage</strong><span>Wallpapers <em class="chip-demo" data-t="demo">Demo</em></span></div>
+        </div>
+        <div class="nav" role="tablist" aria-orientation="vertical">
+          <button type="button" role="tab" data-vista="inicio"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6.5H9V21H4.5a1 1 0 0 1-1-1z"/></svg><span data-t="inicio">Inicio</span></button>
+          <button type="button" role="tab" data-vista="originales"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.1 5.7 5.7 2.1-5.7 2.1L12 18.8l-2.1-5.7L4.2 11l5.7-2.1z"/></svg><span data-t="originales">Originales</span></button>
+          <button type="button" role="tab" data-vista="mios"><svg viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span data-t="mios">Mis fondos</span></button>
+          <button type="button" role="tab" data-vista="favs"><svg viewBox="0 0 24 24"><path d="M12 20.3s-7.8-4.6-7.8-10.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.8 2.7c0 5.6-7.8 10.2-7.8 10.2z"/></svg><span data-t="favs">Favoritos</span></button>
+          <button type="button" role="tab" data-vista="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/></svg><span data-t="ajustes">Ajustes</span></button>
+        </div>
+        <div class="lado-pie">
+          <button type="button" class="b-agregar" data-acc="agregar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="agregar">Agregar mis archivos</span></button>
+          <a class="b-bajar" href="../#descargar" target="_top" data-t="bajar">Descargar Mirage gratis</a>
+        </div>
+      </nav>
+
+      <div class="centro">
+        <header class="arriba" data-arrastre>
+          <div class="saludo"><span data-t="hola">Hola</span><strong>Mirage <em class="chip-demo" data-t="demo">Demo</em></strong></div>
+          <label class="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="buscar" type="search" autocomplete="off" spellcheck="false"></label>
+          <div class="arriba-der">
+            <button type="button" class="b-icono" data-acc="completa" id="b-completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            <button type="button" class="b-blanco" data-acc="pasar"><svg viewBox="0 0 24 24"><path d="M5 12h12M13 6l6 6-6 6"/></svg><span data-t="pasar">Pasar a mi app</span></button>
+            <button type="button" class="b-mas" data-acc="agregar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </header>
+        <div class="vista" id="vista" tabindex="-1"></div>
+      </div>
+
+      <aside class="detalle" id="detalle" aria-labelledby="d-nombre"></aside>
+
+      <div class="hoja-fondo" id="hoja-fondo" hidden></div>
+      <div class="hoja" id="hoja" role="dialog" aria-modal="true" hidden></div>
+      <div class="avisito" id="avisito" role="status" aria-live="polite"></div>
+      <div class="soltar" id="soltar" hidden><div><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 15v3.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><strong data-t="suelta">Suelta aquí tus fotos o videos</strong><span data-t="privado"></span></div></div>
+    </div>
+    <div class="redim" id="redim" aria-hidden="true"></div>
+  </section>
+
+  <!-- Aparece al cerrar o minimizar la app y NUNCA se quita solo: al tocarlo, la app vuelve -->
+  <button type="button" class="aviso" id="aviso" hidden>
+    <img src="../img/icono-128.webp" alt="" width="44" height="44">
+    <span><strong id="aviso-t">Cerraste la aplicación</strong><small id="aviso-p">Toca aquí para abrirla otra vez</small></span>
+  </button>
+  <div class="pista" id="pista" role="status" hidden></div>
+</main>
+
+<input type="file" id="archivo" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm" multiple hidden>
+</body>
+</html>
