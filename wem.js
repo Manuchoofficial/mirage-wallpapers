@@ -24,7 +24,7 @@
   }
   function cargar(l) {
     if (l === PAG) { reloj(); return; }
-    fetch('wem.json?v=3').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { datos = j; aplicar(l); }).catch(function () {});
+    fetch('wem.json?v=4').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { datos = j; aplicar(l); }).catch(function () {});
   }
   if (sel) sel.onchange = function () {
     var l = sel.value; try { localStorage.setItem('mirageLang', l); } catch (_) {}

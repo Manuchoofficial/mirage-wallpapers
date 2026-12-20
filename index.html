@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mirage Wallpapers – Fondos animados para Mac, Windows y Android</title>
-<meta name="description" content="Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta y sin anuncios. Mirage Pro: sin marca de agua, 2.99 USD pago único, un código para 3 equipos.">
+<meta name="description" content="Fondos de pantalla animados para Mac, Windows y Android. Pruébalo gratis, sin cuenta y sin anuncios. Mirage Pro: sin marca de agua y con 17 Originales exclusivos, 2.99 USD pago único, un código para 3 equipos.">
 <link rel="canonical" href="https://manuchoofficial.github.io/mirage-wallpapers/">
 <link rel="icon" href="img/icono.png">
 <link rel="apple-touch-icon" href="img/icono.png">
@@ -17,14 +17,15 @@
 <meta property="og:site_name" content="Mirage Wallpapers">
 <meta property="og:url" content="https://manuchoofficial.github.io/mirage-wallpapers/">
 <meta property="og:title" content="Mirage Wallpapers – Tu pantalla, viva.">
-<meta property="og:description" content="Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta.">
+<meta property="og:description" content="Fondos de pantalla animados para Mac, Windows y Android. Pruébalo gratis, sin cuenta.">
+<meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://manuchoofficial.github.io/mirage-wallpapers/img/og-1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mirage Wallpapers: un lago de noche con luna llena y montañas nevadas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mirage Wallpapers – Tu pantalla, viva.">
-<meta name="twitter:description" content="Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta.">
+<meta name="twitter:description" content="Fondos de pantalla animados para Mac, Windows y Android. Pruébalo gratis, sin cuenta.">
 <meta name="twitter:image" content="https://manuchoofficial.github.io/mirage-wallpapers/img/og-1200.jpg">
 <script type="application/ld+json">
 
@@ -34,7 +35,7 @@
   "name": "Mirage Wallpapers",
   "url": "https://manuchoofficial.github.io/mirage-wallpapers/",
   "image": "https://manuchoofficial.github.io/mirage-wallpapers/img/og-1200.jpg",
-  "description": "Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta y sin anuncios. Mirage Pro quita la marca de agua.",
+  "description": "Fondos de pantalla animados para Mac, Windows y Android. Se prueba gratis, sin cuenta y sin anuncios. Mirage Pro quita la marca de agua y suma 17 Originales exclusivos.",
   "operatingSystem": "macOS 13+, Windows 10/11, Android 8+",
   "applicationCategory": "MultimediaApplication",
   "softwareVersion": "4.5.0",
@@ -49,7 +50,7 @@
 <!-- media="print": se descarga sin bloquear el dibujo; app.js la activa -->
 <link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" media="print">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"></noscript>
-<script src="os.js?v=1"></script>
+<script src="os.js?v=2"></script>
 <link rel="preload" as="image" href="img/hero-lago-v.jpg" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-lago-h.jpg" media="(min-aspect-ratio: 801/1000)" fetchpriority="high">
 <style>
@@ -171,6 +172,9 @@ linear-gradient(180deg,rgba(6,8,14,.72) 0%,rgba(6,8,14,.28) 22%,rgba(6,8,14,.22)
 .otros a{color:var(--tx);font-weight:600;text-decoration:underline;text-underline-offset:3px;margin:0 4px}
 /* según el sistema (os.js marca <html data-os>): su botón grande primero, los otros en «También para» y solo su ayuda */
 html[data-os] .otros{display:block}
+/* iPhone/iPad (os.js marca <html data-ios>): no hay versión para iOS, se dice claro */
+.ios-nota{display:none;margin:14px auto 0;max-width:520px;font-size:14px;line-height:1.5;color:#C4C4CA}
+html[data-ios] .ios-nota{display:block}
 html[data-os=mac] .otros a[data-os=mac],html[data-os=android] .otros a[data-os=android],html[data-os=win] .otros a[data-os=win]{display:none}
 html[data-os=mac] .otros a[data-os=win]::before,html[data-os=android] .otros a[data-os=win]::before,html[data-os=win] .otros a[data-os=android]::before{content:"·";display:inline-block;margin:0 8px 0 0;text-decoration:none;color:#B0B0B8}
 html[data-os=mac] #descargar a[data-os]:not([data-os=mac]),html[data-os=android] #descargar a[data-os]:not([data-os=android]),html[data-os=win] #descargar a[data-os]:not([data-os=win]),html[data-os=mac] #fin-dl a[data-os]:not([data-os=mac]),html[data-os=android] #fin-dl a[data-os]:not([data-os=android]),html[data-os=win] #fin-dl a[data-os]:not([data-os=win]){display:none}
@@ -324,7 +328,7 @@ html[data-os=mac] .inst details[data-os]:not([data-os=mac]),html[data-os=android
 .dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2s var(--ease) infinite}
 .lanz{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:6px 12px;border-radius:999px;font:600 13px/1.2 var(--body,inherit);color:#CFE0FF;background:rgba(77,141,255,.12);border:1px solid rgba(77,141,255,.35)}.lanz .dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#4D8DFF,#22D3EE)}.precio .antes{align-self:center;font:600 clamp(28px,4vw,48px)/1 var(--head);color:rgba(255,255,255,.38);text-decoration:line-through;text-decoration-thickness:3px;margin-right:4px}
-.setups{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}.setups figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0d12}.setups img{display:block;width:100%;height:auto}.setups figcaption{padding:12px 16px;font-size:14px;color:#9AA3B2}.nota-set{text-align:center;margin-top:14px;font-size:13px;color:#6B7383}@media (max-width:760px){.setups{grid-template-columns:1fr}}
+.setups{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}.setups figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0d12}.setups img{display:block;width:100%;height:auto}.setups figcaption{padding:12px 16px;font-size:14px;color:#9AA3B2}.nota-set{text-align:center;margin-top:14px;font-size:13px;color:#8E96A6}@media (max-width:760px){.setups{grid-template-columns:1fr}}
 .precio{display:flex;align-items:flex-start;gap:8px;margin-top:18px}.precio b{font:700 clamp(96px,14vw,184px)/.9 var(--head);letter-spacing:-.055em;background:linear-gradient(180deg,#FFFFFF 18%,#9EC1FF 58%,#22D3EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}.precio span{margin-top:.6em;color:var(--mut);font-weight:700;font-size:clamp(16px,1.6vw,22px)}
 .pago{color:#CACAD0;font-size:16px;margin-top:-6px}
 .comprar{min-width:min(320px,100%);min-height:58px;font-size:17px;margin-top:10px}
@@ -390,7 +394,8 @@ td:nth-child(3) .ok{background:var(--grad);color:#04121F}
 .testi figcaption{color:#9A9AA2;font-size:14px;font-weight:600}
 
 /* ---- pie ---- */
-.foot{margin-top:clamp(88px,11vw,140px);border-top:1px solid rgba(255,255,255,.07);padding:56px 0 40px;font-size:14px;color:#A9A9B1;background:linear-gradient(180deg,rgba(255,255,255,.015),transparent)}
+/* abajo deja sitio para el botón flotante del asistente (antes tapaba la última línea del pie) */
+.foot{margin-top:clamp(88px,11vw,140px);border-top:1px solid rgba(255,255,255,.07);padding:56px 0 104px;font-size:14px;color:#A9A9B1;background:linear-gradient(180deg,rgba(255,255,255,.015),transparent)}
 .foot-in{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
 .foot-brand{display:flex;flex-direction:column;gap:12px;max-width:360px}
 .foot-brand p{margin:0;line-height:1.6}
@@ -409,7 +414,7 @@ td:nth-child(3) .ok{background:var(--grad);color:#04121F}
 .ay-btn .ay-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
 .ay-btn .ay-ic svg{width:19px;height:19px}
 .ay-btn[aria-expanded="true"]{opacity:0;pointer-events:none;transform:scale(.9)}
-.ay-panel{position:fixed;right:20px;bottom:20px;z-index:61;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 40px));display:flex;flex-direction:column;overflow:hidden;
+.ay-panel{position:fixed;right:20px;bottom:20px;z-index:61;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 40px));height:min(600px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;
   background:rgba(14,14,16,.92);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1px solid rgba(255,255,255,.1);border-radius:24px;
   box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(77,141,255,.06);transform-origin:bottom right;animation:ayIn .32s cubic-bezier(.2,.9,.25,1.1)}
 @keyframes ayIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
@@ -440,7 +445,8 @@ td:nth-child(3) .ok{background:var(--grad);color:#04121F}
 .ay-send:hover{background:#3B82F6}.ay-send:active{transform:scale(.92)}.ay-send:disabled{opacity:.35;cursor:default}.ay-send svg{width:18px;height:18px}
 .ay-note{margin:8px 4px 0;font-size:11.5px;color:#8E8E96;text-align:center}
 .ay-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:520px){.ay-panel{right:8px;left:8px;bottom:8px;width:auto;height:calc(100vh - 16px);border-radius:22px}.ay-btn{right:14px;bottom:14px;padding:6px;min-height:0;gap:0}.ay-btn #ay-btn-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* 100dvh: en el celular, 100vh incluye la barra del navegador y tapaba la caja para escribir */
+@media (max-width:520px){.ay-panel{right:8px;left:8px;bottom:8px;width:auto;height:calc(100vh - 16px);height:calc(100dvh - 16px);border-radius:22px}.ay-btn{right:14px;bottom:14px;padding:6px;min-height:0;gap:0}.ay-btn #ay-btn-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 /* ---- frase que se ilumina al bajar ---- */
 /* rendimiento: las secciones de abajo no se calculan hasta acercarse (alturas reales medidas para que el scroll no salte) */
@@ -591,7 +597,8 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
   .end{border-radius:28px}
   .foot-in{grid-template-columns:1fr 1fr;gap:28px}
 }
-@media (max-width:380px){.cmp{font-size:13px}.cmp th,.cmp td{padding:12px 6px}.cmp thead th{letter-spacing:0}.cmp tfoot td{padding:14px 4px 18px}.cmp .btn-s{padding:8px 6px;font-size:13px}.cmp td{overflow-wrap:anywhere}}
+/* celulares de 320-340 px: el texto de los botones de descarga se cortaba */
+@media (max-width:380px){.cta-row .btn{white-space:normal;text-align:center}.end{padding-left:16px;padding-right:16px}.cmp{font-size:13px}.cmp th,.cmp td{padding:12px 6px}.cmp thead th{letter-spacing:0}.cmp tfoot td{padding:14px 4px 18px}.cmp .btn-s{padding:8px 6px;font-size:13px}.cmp td{overflow-wrap:anywhere}}
 @media (min-width:561px){.nav-cta-i{display:none}}
 @media (max-width:350px){.nav-cta{display:none}.pf{grid-template-columns:1fr}.pf li:nth-child(even){border-left:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none}.par,.zoom,.seq-imgs{transform:none!important}a:hover,button:hover,.card:hover,.qa:hover,.chk:hover,.btn:hover,.ori:hover,.mini li:hover{transform:none}}
@@ -606,7 +613,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <nav id="nav" data-aria="navMain" aria-label="Principal">
 <div class="wrap nav-in">
 <a href="#inicio" class="logo-l" data-aria="navHome" aria-label="Mirage – inicio">
-<img src="img/icono.png" alt="" width="32" height="32" decoding="async">
+<img src="img/icono-128.webp" alt="" width="32" height="32" decoding="async">
 <span class="logo-t">Mirage</span>
 </a>
 <div class="nav-r">
@@ -632,7 +639,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <div class="wrap hero-in">
 <a class="badge" href="#novedades"><span class="badge-n" data-t="badgeNew">Nuevo</span><span data-t="badge4">Mirage 4.4: se actualiza con un botón</span><span class="badge-a" aria-hidden="true">→</span></a>
 <h1 id="h1-t" class="hero-h"><span data-t="h1a">Tu pantalla,</span><span class="h1-sp"> </span><span class="grad"><span data-t="h1b">viva.</span></span></h1>
-<p class="hero-p"><span data-t="sub">Mirage pone fondos animados en el escritorio de tu Mac o tu PC con Windows y en tu celular Android. Anime, carros, paisajes o tus propios videos: en movimiento, livianos y gratis.</span></p>
+<p class="hero-p"><span data-t="sub">Mirage pone fondos animados en el escritorio de tu Mac o tu PC con Windows y en tu celular Android. Anime, carros, paisajes o tus propios videos: en movimiento y livianos.</span></p>
 <div id="descargar" class="cta-row">
 <a class="btn btn-1" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg" data-os="mac">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-4.0.0s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM14 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"></path></svg>
@@ -645,6 +652,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <span data-t="dlWin">Descargar para Windows</span></a>
 </div>
 <p class="otros" id="otros"><span data-t="alsoFor">También para</span> <a data-os="mac" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg">Mac</a><a data-os="android" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk">Android</a><a data-os="win" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe">Windows</a></p>
+<p class="ios-nota"><span data-t="iosNota">Mirage todavía no está para iPhone ni iPad. Descárgalo en tu Mac, tu PC con Windows o tu celular Android.</span></p>
 <p class="probar"><a href="demo/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M10.3 8.4v4.6l3.9-2.3z"/></svg><span data-t="demoBtn">Pruébalo aquí mismo, sin instalar nada</span><span aria-hidden="true">→</span></a></p>
 <p class="meta"><span data-t="free">Versión 4.5.0 · Gratis · Sin crear cuenta · macOS 13+, Windows 10/11 y Android 8+</span></p>
 <div class="inst">
@@ -897,8 +905,8 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <p class="lead rv"><span data-t="setP">El lago de noche con el reloj grande, en un setup cálido o en uno oscuro.</span></p>
 </div>
 <div class="setups rv">
-<figure><img src="img/setup/setup-comfy.jpg" width="1600" height="887" loading="lazy" decoding="async" alt="Escritorio cálido con el fondo del lago de noche y el reloj de Mirage" data-alt="setA1"><figcaption data-t="setC1">Cálido</figcaption></figure>
-<figure><img src="img/setup/setup-oscuro.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Escritorio oscuro con el fondo del lago de noche y el reloj de Mirage" data-alt="setA2"><figcaption data-t="setC2">Oscuro</figcaption></figure>
+<figure><img src="img/setup/setup-comfy-1200.webp" srcset="img/setup/setup-comfy-800.webp 800w, img/setup/setup-comfy-1200.webp 1200w, img/setup/setup-comfy-1600.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(50vw - 43px), 548px" width="1600" height="887" loading="lazy" decoding="async" alt="Escritorio cálido con el fondo del lago de noche y el reloj de Mirage" data-alt="setA1"><figcaption data-t="setC1">Cálido</figcaption></figure>
+<figure><img src="img/setup/setup-oscuro-1200.webp" srcset="img/setup/setup-oscuro-800.webp 800w, img/setup/setup-oscuro-1200.webp 1200w, img/setup/setup-oscuro-1600.webp 1600w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1180px) calc(50vw - 43px), 548px" width="1600" height="900" loading="lazy" decoding="async" alt="Escritorio oscuro con el fondo del lago de noche y el reloj de Mirage" data-alt="setA2"><figcaption data-t="setC2">Oscuro</figcaption></figure>
 </div>
 <p class="nota-set" data-t="setNota">Imágenes de ejemplo: el fondo y el reloj son los de la app.</p>
 </div>
@@ -911,7 +919,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <div class="pro-top">
 <span class="pill"><span class="dot" aria-hidden="true"></span>MIRAGE PRO</span>
 <h2 id="pro-t" class="h2 h2-xl"><span data-t="proH">Sin marca de agua. Para siempre.</span></h2>
-<p class="lead"><span data-t="proP">La app es gratis y completa. El Pro quita la marca «Mirage · versión gratis» y apoya a un desarrollador independiente.</span></p>
+<p class="lead"><span data-t="proP">La app se usa gratis, con 3 Originales. El Pro quita la marca «Mirage · versión gratis», suma 17 Originales exclusivos y apoya a un desarrollador independiente.</span></p>
 <span class="lanz"><span class="dot" aria-hidden="true"></span><span data-t="lanz">Precio de lanzamiento · hasta el 31 de enero</span></span>
 <div class="precio"><s class="antes" aria-hidden="true">4.99</s><b>2.99</b><span>USD</span><span class="sr"> (<span data-t="antes">antes 4.99 USD</span>)</span></div>
 <span class="pago"><span data-t="proPago">una sola vez</span></span>
@@ -929,7 +937,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <div class="hd hd-c">
 <span class="ey rv"><span data-t="cmpKick">COMPARA</span></span>
 <h2 id="cmp-t" class="h2 rv rv-h"><span data-t="cmpH">Gratis vs Pro</span></h2>
-<p class="lead rv"><span data-t="cmpP">La versión gratis es completa. Pro quita la marca de agua y suma los Originales exclusivos.</span></p>
+<p class="lead rv"><span data-t="cmpP">La versión gratis trae 3 Originales. Pro quita la marca de agua y suma 17 Originales exclusivos.</span></p>
 </div>
 <div class="cmp-w rv">
 <table class="cmp">
@@ -997,8 +1005,8 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <footer class="foot">
 <div class="wrap foot-in">
 <div class="foot-brand">
-<a href="#inicio" class="logo-l" data-aria="navHome" aria-label="Mirage – inicio"><img src="img/icono.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="logo-t">Mirage</span></a>
-<p><span data-t="footDesc">Fondos de pantalla animados para Mac, Windows y Android. Gratis, sin cuenta y sin anuncios.</span></p>
+<a href="#inicio" class="logo-l" data-aria="navHome" aria-label="Mirage – inicio"><img src="img/icono-128.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><span class="logo-t">Mirage</span></a>
+<p><span data-t="footDesc">Fondos de pantalla animados para Mac, Windows y Android. Pruébalo gratis, sin cuenta y sin anuncios.</span></p>
 <p><span data-t="foot2">Hecho con ♥ por un desarrollador independiente</span></p>
 </div>
 <nav class="foot-col" aria-labelledby="fp-t">
@@ -1048,6 +1056,6 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </aside>
 <script src="asistente.js?v=10" defer></script>
-<script src="app.js?v=40" defer></script>
+<script src="app.js?v=41" defer></script>
 </body>
 </html>
