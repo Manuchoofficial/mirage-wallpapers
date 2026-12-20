@@ -1,23 +1,23 @@
 {
- "version": "4.5.1",
+ "version": "4.5.2",
  "fecha": "2026-12-20",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.1/Mirage-Wallpapers.dmg",
-  "sha256": "b0e8d25cfb8fa5a3703a26504a97d066c77e3cd08d9d3b9479b3aa2149946ba4",
-  "firma": "GO9YIqfL81dO6oDBdVdFfwIoS+ObuF4RKegyNrg08cgRJ+R82QfuHYF6Q/tCDBDLZvPTvio29QVv2/1xFuptaQ=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.2/Mirage-Wallpapers.dmg",
+  "sha256": "9873bcf4e3b3c8da3ba5f8f633eddb6d50a5c62136e823cc9d3eebaa45e0b2da",
+  "firma": "k3Eq27OL2dCMsnvydKNzlZq7osBeMh0noYD+qQCzyI24aq3D8Eojhqu5XdM+TXdnbSzKsgPVtCqrd3Qccjr9Ew=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.1/Mirage-Wallpapers.exe",
-  "sha256": "4a17e061369dd57420ec66b399bb6c97803da5b7956451b99a9cb66f34dbc0da",
-  "firma": "ZN5RnqXUbWYi2kak9wF4UqtVvKHQuaeAsWq8qMpdpyOAagfYXvKBn+J+/qfTnKWKgV/LShFJ12nyoj26gwCJkA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.2/Mirage-Wallpapers.exe",
+  "sha256": "4f337d11566ab26e353f087c2f538f8d9003c55123600d091b9901c5bffa0139",
+  "firma": "zCgNWic50+HElKoHu8EXz6DwIzpJWfVmbTR+MJeGrlYf5atW4zG4cCLin0y1P4WpXWmMTlvRz19P0fiEp4MDEA=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.1/Mirage-Wallpapers.apk",
-  "sha256": "9297b2f1330fe13f53a7a26f3c2c17a805a6133cc6ce4760d455ef0e411a694b",
-  "firma": "coSzCeKBOgkd6tqyZIHrHJw+bdM3Vq+wZ/wPbl0bfFjQ/2D11JUWTdGilSfh7LmjwoBX+jUn53wHdJLpllYNgw=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.2/Mirage-Wallpapers.apk",
+  "sha256": "28670a0df9ef975f2d1fd2e5b1999397ce8db0fb006379c44e84790f1ae7a5ee",
+  "firma": "ma1DmuG2yRlfBMfA3aqNuUNlCvD7aVGObWBVN2Y+DEIs31arHoP905IEIRMeKoR2Tvc3rBWOuzu5VXGoz4gYsw=="
  },
  "notas": {
-  "es": "En Mac: Explorar ya no se traba con fondos que son solo para Wallpaper Engine, descargas más seguras, volumen del fondo otra vez en Ajustes y más arreglos. En Windows y Android no cambia nada importante.",
-  "en": "On Mac: Explore no longer gets stuck on wallpapers made only for Wallpaper Engine, safer downloads, wallpaper volume back in Settings and more fixes. Nothing important changes on Windows and Android."
+  "es": "Mirage Pro ahora se compra en Ko-fi y el código llega por correo al instante (los de Payhip siguen valiendo). Regalar Mirage Pro muestra qué equipos usan cada regalo. En Windows, Explorar ya no se traba con fondos .zip de Wallpaper Engine.",
+  "en": "Mirage Pro is now sold on Ko-fi and your code arrives by email right away (Payhip codes still work). Gift Mirage Pro now shows which devices use each gift. On Windows, Explore no longer gets stuck on Wallpaper Engine .zip wallpapers."
  }
 }
