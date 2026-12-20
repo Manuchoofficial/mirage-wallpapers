@@ -1,23 +1,23 @@
 {
- "version": "4.5.0",
- "fecha": "2026-12-15",
+ "version": "4.5.1",
+ "fecha": "2026-12-20",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.0/Mirage-Wallpapers.dmg",
-  "sha256": "0ccab4b6d44226b0f1249c676d535f22efcf4b45fbc841df0ed42f208b21ba48",
-  "firma": "ox27aUtyxNIq8uVWjr5Wp0fjGxLMS0J8QX43TsRf5aNhW4hjd6UngMTDx8eMqPHEKw/7egPmBpbjg0BhANkQyw=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.1/Mirage-Wallpapers.dmg",
+  "sha256": "b0e8d25cfb8fa5a3703a26504a97d066c77e3cd08d9d3b9479b3aa2149946ba4",
+  "firma": "GO9YIqfL81dO6oDBdVdFfwIoS+ObuF4RKegyNrg08cgRJ+R82QfuHYF6Q/tCDBDLZvPTvio29QVv2/1xFuptaQ=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.0/Mirage-Wallpapers.exe",
-  "sha256": "5eb6940a285cf7e1d79d62852f6904ede276cac0e9861087b2ccd3ada59f040a",
-  "firma": "/3R7E5e4kpVpV6MhEl+hbiYzoOyqVAtxrFBcqbjwAFq8qZXX/ZhGUg0smvPkScE71Gk4igYygZ1UkuzDcdUHWA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.1/Mirage-Wallpapers.exe",
+  "sha256": "4a17e061369dd57420ec66b399bb6c97803da5b7956451b99a9cb66f34dbc0da",
+  "firma": "ZN5RnqXUbWYi2kak9wF4UqtVvKHQuaeAsWq8qMpdpyOAagfYXvKBn+J+/qfTnKWKgV/LShFJ12nyoj26gwCJkA=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.0/Mirage-Wallpapers.apk",
-  "sha256": "64e62d9b8f8e887cdc0a1b138a04eeb6bc31d7abd04c065f556b2ba9d06f4d8e",
-  "firma": "0r055bKxOaoaGnvk2HaHpBf/B6m3IpHjORu3DpfWAKV034JRZ2STjd8NCShG4zV2a4PEoGK0+QnDfN0DVc6WFA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.1/Mirage-Wallpapers.apk",
+  "sha256": "9297b2f1330fe13f53a7a26f3c2c17a805a6133cc6ce4760d455ef0e411a694b",
+  "firma": "coSzCeKBOgkd6tqyZIHrHJw+bdM3Vq+wZ/wPbl0bfFjQ/2D11JUWTdGilSfh7LmjwoBX+jUn53wHdJLpllYNgw=="
  },
  "notas": {
-  "es": "Nuevo en Explorar: videos gratis de Coverr. Búscalos, míralos en movimiento y descárgalos para ponerlos de fondo.",
-  "en": "New in Explore: free videos from Coverr. Search them, preview them in motion and download them to use as your wallpaper."
+  "es": "En Mac: Explorar ya no se traba con fondos que son solo para Wallpaper Engine, descargas más seguras, volumen del fondo otra vez en Ajustes y más arreglos. En Windows y Android no cambia nada importante.",
+  "en": "On Mac: Explore no longer gets stuck on wallpapers made only for Wallpaper Engine, safer downloads, wallpaper volume back in Settings and more fixes. Nothing important changes on Windows and Android."
  }
 }
