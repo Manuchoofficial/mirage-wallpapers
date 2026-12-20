@@ -205,7 +205,8 @@ html[data-os=mac] .inst details[data-os]:not([data-os=mac]),html[data-os=android
 .inst details[open] summary::before{transform:rotate(45deg)}
 .inst ol{margin:0;padding:0 18px 14px 36px;display:grid;gap:6px;font-size:14px;line-height:1.5;color:#E5E5EA}
 .inst ol li::marker{color:#8AB4FF;font-weight:700}
-.inst .cmd{display:block;margin:8px 0 2px;padding:10px 12px;border-radius:10px;background:#0b0d12;border:1px solid rgba(255,255,255,.12);font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#CFE0FF;user-select:all;-webkit-user-select:all;overflow-x:auto;white-space:nowrap}
+.inst .cmd{display:block;margin:8px 0 2px;padding:10px 12px;border-radius:10px;background:#0b0d12;border:1px solid rgba(255,255,255,.12);font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#CFE0FF;user-select:all;-webkit-user-select:all;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.inst li{min-width:0}
 .inst .nota{list-style:none;margin-left:-18px;color:var(--mut)}
 .hero-pro{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:10px 0;line-height:1.5;color:#C2D6FF;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
 .hero-pro:hover{color:#E0EAFF}
