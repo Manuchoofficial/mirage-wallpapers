@@ -27,6 +27,7 @@ You can also browse wallpaper sites from inside the app, or use your **own photo
 | 🪟 **Windows** | [Mirage-Wallpapers.exe](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe) | Windows 10 or 11 · no install needed |
 | 🤖 **Android** | [Mirage-Wallpapers.apk](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk) | Android 8 or newer |
 | 🐧 **Linux** | [.deb](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.0/mirage-wallpapers_1.0.0_all.deb) · [PKGBUILD (Arch)](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.0/PKGBUILD) · [.tar.gz](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.0/mirage-wallpapers-1.0.0.tar.gz) | GTK 4.10+ and libadwaita 1.4+ · Wayland or X11 |
+| 🦊 **Firefox** (new tab) | [Mirage – Live Wallpaper New Tab](https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/) | Firefox · animated wallpaper and a big clock on every new tab |
 
 Current versions: **4.5.2** (Mac, Windows, Android) and **1.0.0** (Linux). All releases: [Releases](https://github.com/Manuchoofficial/mirage-wallpapers/releases).
 Also on Uptodown: [Mac](https://mirage-wallpapers.en.uptodown.com/mac) · [Windows](https://mirage-wallpapers.en.uptodown.com/windows) · [Android](https://mirage-wallpapers.en.uptodown.com/android).
@@ -72,7 +73,7 @@ The app is free and complete. **Mirage Pro** is a one-time purchase that:
 
 - removes the watermark, forever;
 - unlocks the **17 exclusive Originals**, including the living wallpapers that change with the time of day;
-- works with **one code on 3 devices**: 1 Mac, 1 PC (Windows or Linux) and 1 Android.
+- works with **one code** on 1 Mac, 1 PC (Windows or Linux), 1 Android and 1 browser (the [Firefox extension](https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/)).
 
 **Launch price: 2.99 USD once** (until January 31, 2027; then 4.99 USD). No subscription, and you can ask for a refund within 14 days.
 You can **try Pro free for 3 days** from the app (once per device), and inviting a friend gives you both an extra day.
@@ -189,10 +190,10 @@ Yes, with downloaded wallpapers and your own videos. “Online” wallpapers nee
 No accounts, ads or tracking: your wallpapers and settings stay on your device. Only if you activate Pro, your code and an anonymous device identifier are sent to our server to check it. More details in Privacy.
 
 ### What does Pro include?
-No watermark forever, 17 exclusive Originals (with living wallpapers that change with the time of day) and one code for 3 devices: 1 Mac, 1 Windows PC and 1 Android. 2.99 USD once, no subscription. You can try it free for 3 days in the app. Invite a friend: when they use your invite code, you both get 1 day of Pro (up to 7 friends).
+No watermark forever, 17 exclusive Originals (with living wallpapers that change with the time of day) and one code for 1 Mac, 1 PC (Windows or Linux), 1 Android and 1 browser (the Firefox extension). 2.99 USD once, no subscription. You can try it free for 3 days in the app. Invite a friend: when they use your invite code, you both get 1 day of Pro (up to 7 friends).
 
 ### On how many devices can I use Pro?
-On 3 of your devices: 1 Mac, 1 Windows PC and 1 Android. To turn it on in another one without typing your purchase code: on the device with Pro open Pro → “Use Pro on another device” and, on the new one, Pro → “I have a code from another device”; type the 6-character code there (it's valid for 10 minutes). The new device counts toward the 3, and the free trial can't be moved. If you already use all 3 and changed devices, write to us and we'll free one.
+On 1 Mac, 1 PC (Windows or Linux), 1 Android and 1 browser with the Firefox extension. To turn it on in another one without typing your purchase code: on the device with Pro open Pro → “Use Pro on another device” and, on the new one, Pro → “I have a code from another device”; type the 6-character code there (it's valid for 10 minutes). The new device takes the spot for its type, and the free trial can't be moved. If that spot is already taken and you changed devices, write to us and we'll free one.
 
 ### I lost my code. How do I get it back?
 The code arrives by email right after you pay: search your inbox for “Mirage Pro” (check spam too). Can't find it? Get it resent from “Didn’t get your code?” at the bottom of this page, with your purchase email. Bought on Payhip before? Search for “Payhip”. Still nothing? Email miragewallpapers.soporte@gmail.com.
@@ -203,8 +204,12 @@ Yes, within 14 days of purchase: email miragewallpapers.soporte@gmail.com from y
 ### Is there a Windows or iPhone version?
 Yes, Mirage is now available for Windows 10 and 11: download it free with the “Download for Windows” button on this page. The first time, if Windows shows a warning, click “More info” → “Run anyway”. There is no iPhone version yet.
 
+### Is there a Mirage browser extension?
+For now only for Firefox (not yet for Chrome or Edge): “Mirage – Live Wallpaper New Tab” puts an animated wallpaper and a big clock on every new tab, with your usual search engine. It's free and includes 3 Originals; Mirage Pro adds the 17 exclusive Originals. Get it at https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/
+
 ## Changelog
 
+- **Firefox extension 1.0.3 (2026-12-22):** published on addons.mozilla.org as “Mirage – Live Wallpaper New Tab”: an animated wallpaper and a big clock on every new tab, 3 free Originals, and Mirage Pro works on 1 browser besides the Mac, PC and Android.
 - **Linux 1.0.0 (2026-12-22):** first Linux release. Same design as the Mac app: gallery, Originals, Explore (DesktopHut and Coverr with WebKitGTK 6), Downloaded, My uploads, Help with the assistant, rename, multi-monitor, pause with full-screen apps (Hyprland) and on battery. Packages: .deb, PKGBUILD (Arch) and .tar.gz.
 - **4.5.2 (2026-12-20):** Mirage Pro sold through Ko-fi with the code by email; gift codes show which devices use them; Windows Explore warns about Wallpaper Engine-only (.zip) wallpapers; texts updated in 10 languages.
 - **4.5.1 (2026-12-20):** Mac fixes: Explore no longer freezes on Wallpaper Engine-only wallpapers, safer downloads, wallpaper volume back in Settings, choose which screen shows each wallpaper, living Originals change correctly on every screen, pause works when switching users.
