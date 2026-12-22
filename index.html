@@ -210,7 +210,7 @@
      "name": "¿Hay extensión de Mirage para el navegador?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Por ahora solo para Firefox (todavía no para Chrome ni Edge): «Mirage – Fondos animados en la pestaña nueva» pone un fondo animado y un reloj grande en cada pestaña nueva, con tu buscador de siempre. Es gratuita y trae 3 Originales; con Mirage Pro se suman los 17 Originales exclusivos. Se instala desde addons.mozilla.org."
+      "text": "Sí. En Firefox se instala desde su tienda: busca «Mirage Live Wallpaper New Tab» en addons.mozilla.org. En Brave y Chrome, descárgala desde esta página (botón «Brave y Chrome») y cárgala con «Cargar descomprimida» en el modo de desarrollador. Pone un fondo animado y un reloj grande en cada pestaña nueva, con tu buscador de siempre. Es gratuita y trae 3 Originales; con Mirage Pro se suman los 17 Originales exclusivos."
      }
     }
    ]
@@ -360,7 +360,7 @@ html.abre .lap{opacity:0;animation:lapSola .5s 4.5s forwards}
 html[data-os] .otros{display:flex}
 /* iPhone/iPad (os.js marca <html data-ios>): no hay versión para iOS, se dice claro y lo primero es la demo en la web */
 .ext-nota{margin:12px 0 0;font-size:14px;color:#C3C7CF}
-html[data-ios] .ext-nota,html[data-os=android] .ext-nota{display:none}
+html[data-ios] .ext-nota,html[data-os=android] .ext-nota,html[data-ios] #inst-nav,html[data-os=android] #inst-nav{display:none}
 .ext-nota a{color:var(--tx);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .ios-nota{display:none;margin:16px auto 0;max-width:520px;font-size:14px;line-height:1.5;color:#D3D6DE}
 html[data-ios] .ios-nota{display:block}
@@ -1037,7 +1037,7 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 </div>
 <p class="otros" id="otros"><span data-t="alsoFor">También para</span> <a data-os="mac" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-mac"/></svg>Mac</a><a data-os="android" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-android"/></svg>Android</a><a data-os="win" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-win"/></svg>Windows</a><a data-os="linux" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.0/mirage-wallpapers_1.0.0_all.deb"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-linux"/></svg>Linux</a></p>
 <p class="ios-nota"><span data-t="iosNota">Mirage todavía no está para iPhone ni iPad. Descárgalo en tu Mac, tu PC con Windows o tu celular Android.</span></p>
-<p class="ext-nota"><a href="https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/" target="_blank" rel="noopener"><span data-t="extNota">Nuevo: Mirage para Firefox, fondos animados en cada pestaña nueva</span><span aria-hidden="true">&nbsp;→</span></a></p>
+<p class="ext-nota"><span data-t="extNota">Nuevo: Mirage en la pestaña nueva de tu navegador:</span> <a href="https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/" target="_blank" rel="noopener">Firefox</a> · <a href="#inst-nav" data-t="extBr">Brave y Chrome</a></p>
 <p class="meta"><span data-t="free">Versión 4.5.2 · Gratuita · Sin crear cuenta · macOS 13+, Windows 10/11, Android 8+ y Linux</span></p>
 </div>
 <div class="wrap">
@@ -1091,6 +1091,15 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 <li><span data-t="lin3">Otra distro (Fedora, openSUSE…): instala antes GTK 4, libadwaita, gtk-layer-shell, GStreamer y PyGObject; luego descarga el .tar.gz, descomprímelo y corre:</span> <a href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.0/mirage-wallpapers-1.0.0.tar.gz">.tar.gz</a><code class="cmd">./instalar.sh</code></li>
 <li><span data-t="lin4">En Hyprland, Sway o i3 agrega esta línea a tu configuración para que el fondo arranque solo:</span><code class="cmd">exec-once = mirage fondo</code></li>
 <li class="nota"><span data-t="lin5">Necesita GTK 4.10 y libadwaita 1.4 o más nuevos: Ubuntu 22.04, Mint 21, Zorin OS 17 y Debian 12 todavía no sirven. Funciona en Wayland (Hyprland, Sway, KDE) y X11; Explorar dentro de la app necesita WebKitGTK 6.</span></li>
+</ol>
+</details>
+<details id="inst-nav">
+<summary><span data-t="navS">Brave o Chrome: cómo instalar la extensión</span></summary>
+<ol>
+<li><span data-t="nav1">Descarga la extensión y descomprímela. Guarda la carpeta Mirage-Extension: no la borres.</span> <a href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/extension-v1.0.4/Mirage-Extension-1.0.4.zip">Mirage-Extension-1.0.4.zip</a></li>
+<li><span data-t="nav2">En la barra de direcciones escribe esto (en Chrome: chrome://extensions) y prende el «Modo de desarrollador»:</span><code class="cmd">brave://extensions</code></li>
+<li><span data-t="nav3">Toca «Cargar descomprimida» (Load unpacked), elige la carpeta Mirage-Extension y abre una pestaña nueva.</span></li>
+<li class="nota"><span data-t="nav4">Así no se actualiza sola: cuando haya versión nueva, bájala de aquí y cárgala otra vez. En Firefox se instala desde su tienda con un clic.</span></li>
 </ol>
 </details>
 </div>
@@ -1502,7 +1511,7 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 </div>
 </aside>
 <script src="asistente.js?v=10" defer></script>
-<script src="app.js?v=50" defer></script>
+<script src="app.js?v=51" defer></script>
 <script src="escenas.js?v=1" defer></script>
 <script src="fondos.js?v=1" defer></script>
 </body>

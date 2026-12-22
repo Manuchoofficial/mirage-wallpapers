@@ -19,6 +19,7 @@ Not to be confused with "MirageWallpaper" (one word, singular) by laobamac, a di
 - [Downloads on GitHub](https://github.com/Manuchoofficial/mirage-wallpapers/releases): Mac (.dmg), Windows (.exe), Android (.apk) and Linux (.deb, PKGBUILD, .tar.gz)
 - [README](https://github.com/Manuchoofficial/mirage-wallpapers#readme): full description and install steps
 - [Firefox extension](https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/): Mirage – Live Wallpaper New Tab
+- [Brave / Chrome extension (manual install)](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/extension-v1.0.4/Mirage-Extension-1.0.4.zip)
 - [Try it in the browser](https://miragewallpapers.com/demo/)
 - [Wallpaper Engine for Mac? (guide)](https://miragewallpapers.com/wallpaper-engine-mac-en)
 - [Full text for AI models](https://miragewallpapers.com/llms-full.txt)
