@@ -1,0 +1,4 @@
+# Archivos temporales de Wrangler (Cloudflare)
+.wrangler/
+node_modules/
+.DS_Store

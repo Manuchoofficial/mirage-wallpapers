@@ -1,0 +1,12 @@
+// Redirige www.miragewallpapers.com a miragewallpapers.com. Se publica junto con la web (ver .github/workflows/cloudflare.yml).
+{
+  "name": "mirage-www",
+  "account_id": "c836d47a21136144d6ee54fa4a56efe6",
+  "compatibility_date": "2026-12-01",
+  "main": "index.js",
+  "routes": [
+    { "pattern": "www.miragewallpapers.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

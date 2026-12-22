@@ -1,0 +1,20 @@
+// Publica la web en https://miragewallpapers.com (Cloudflare Workers, solo archivos estáticos: no hay código de servidor aquí).
+// Se publica sola con cada push a main (.github/workflows/cloudflare.yml). A mano: npx wrangler deploy
+// GitHub Pages sigue funcionando igual: las apps usan version.json y comprar.html desde allá.
+{
+  "name": "mirage-web",
+  "account_id": "c836d47a21136144d6ee54fa4a56efe6",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // La carpeta entera del repo; lo que NO se publica está en .assetsignore
+    "directory": ".",
+    // Direcciones limpias: /privacidad.html lleva a /privacidad y /demo a /demo/ (los enlaces viejos siguen sirviendo)
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "miragewallpapers.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

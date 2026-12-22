@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://manuchoofficial.github.io/mirage-wallpapers/</loc>
+    <loc>https://miragewallpapers.com/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac.html</loc>
+    <loc>https://miragewallpapers.com/wallpaper-engine-mac</loc>
     <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miragewallpapers.com/wallpaper-engine-mac"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miragewallpapers.com/wallpaper-engine-mac-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miragewallpapers.com/wallpaper-engine-mac-en"/>
   </url>
   <url>
-    <loc>https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac-en.html</loc>
+    <loc>https://miragewallpapers.com/wallpaper-engine-mac-en</loc>
     <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac-en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://manuchoofficial.github.io/mirage-wallpapers/wallpaper-engine-mac-en.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miragewallpapers.com/wallpaper-engine-mac"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miragewallpapers.com/wallpaper-engine-mac-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miragewallpapers.com/wallpaper-engine-mac-en"/>
   </url>
   <url>
-    <loc>https://manuchoofficial.github.io/mirage-wallpapers/demo/</loc>
-    <lastmod>2026-12-19</lastmod>
-  </url>
-  <url>
-    <loc>https://manuchoofficial.github.io/mirage-wallpapers/privacidad.html</loc>
+    <loc>https://miragewallpapers.com/demo/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://manuchoofficial.github.io/mirage-wallpapers/terminos.html</loc>
+    <loc>https://miragewallpapers.com/privacidad</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://miragewallpapers.com/terminos</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

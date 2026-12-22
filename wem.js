@@ -50,4 +50,4 @@
 })();
 
 // Aviso «alguien está pagando»: al tocar un botón de compra se avisa al servidor (sin datos personales; ver privacidad)
-document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="payhip.com/b/"]'); if (a && navigator.sendBeacon) { try { navigator.sendBeacon('https://mirage-pro.manuchoofficial0829.workers.dev/aviso/clic', JSON.stringify({ o: 'web' })); } catch (x) {} } }, true);
+document.addEventListener('click', function (e) { var a = e.target && e.target.closest && e.target.closest('a[href*="comprar.html"], a[href*="ko-fi.com/"]'); if (a && navigator.sendBeacon) { try { navigator.sendBeacon('https://mirage-pro.manuchoofficial0829.workers.dev/aviso/clic', JSON.stringify({ o: 'web' })); } catch (x) {} } }, true);

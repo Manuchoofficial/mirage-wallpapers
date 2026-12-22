@@ -10,7 +10,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const TX = window.TEXTOS, IDI = Object.keys(TX);
   const ALMACEN = 'mirageDemo';
-  const PAYHIP = 'https://payhip.com/b/5UIYb';
+  const COMPRAR = '../comprar.html';   // la tienda se cambia solo en comprar.html (hoy Ko-fi)
   const WORKER = 'https://mirage-pro.manuchoofficial0829.workers.dev';
   const DESCARGA = '../#descargar';
   // Precio de lanzamiento hasta el 31 de enero de 2027 (hora de Colombia); después vuelve a 4.99
@@ -439,7 +439,7 @@
     else {
       h += '<div class="caja-pro"><h3>' + I.candado + esc(t('proT')) + '</h3><p>' + esc(t(it.o.mom.length > 1 ? 'proP' : 'proP1')) + '</p><ul>' +
         [t('pro1'), t('pro2'), t('pro3', { p: PRECIO })].map((x) => '<li>' + I.check + esc(x) + '</li>').join('') + '</ul>' +
-        '<a class="b-pro" href="' + PAYHIP + '" target="_blank" rel="noopener noreferrer">' + esc(t('comprar')) + '</a></div>' +
+        '<a class="b-pro" href="' + COMPRAR + '" target="_blank" rel="noopener noreferrer">' + esc(t('comprar')) + '</a></div>' +
         '<button type="button" class="b-prim" data-acc="foto"' + (puesto ? ' disabled' : '') + '>' + (puesto ? I.check + esc(t('puesto')) : esc(t('verFoto'))) + '</button>';
     }
     h += '<div class="b-par"><button type="button" class="b-sec" data-acc="fav" aria-pressed="' + fav + '" aria-label="' + esc(fav ? t('favQuitar') : t('favPoner')) + '">' + I.corazon + esc(t('fav')) + '</button>' +
@@ -796,7 +796,7 @@
     }
   }
   app.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href*="payhip.com/b/"]');
+    const a = e.target.closest('a[href*="comprar.html"], a[href*="ko-fi.com/"]');
     if (a && navigator.sendBeacon) { try { navigator.sendBeacon(WORKER + '/aviso/clic', JSON.stringify({ o: 'web' })); } catch (x) { /* nada */ } }
     const v = e.target.closest('[data-vista]'); if (v) { irA(v.dataset.vista); cerrarDetalle(); return; }
     const tj = e.target.closest('.tarjeta[data-ref]'); if (tj) { elegir(tj.dataset.ref); return; }

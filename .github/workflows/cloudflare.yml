@@ -1,0 +1,56 @@
+# Publica la web en https://miragewallpapers.com cada vez que se sube algo a main.
+# Necesita un secreto del repo llamado CLOUDFLARE_API_TOKEN (Settings → Secrets and variables → Actions).
+# Si todavía no está, el paso de publicar se salta (sin error) y GitHub Pages sigue igual.
+name: Publicar en miragewallpapers.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      WRANGLER_HIDE_BANNER: "true"
+      WRANGLER: wrangler@4.176.2
+    steps:
+      - name: Falta el token de Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::No se publicó en miragewallpapers.com porque falta el secreto CLOUDFLARE_API_TOKEN."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version: 22
+
+      - name: Publicar la web
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes "$WRANGLER" deploy
+
+      - name: Publicar la redirección de www
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes "$WRANGLER" deploy --config cloudflare/www/wrangler.jsonc
+
+      - name: Comprobar que la web responde
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://miragewallpapers.com/) && [ "$code" = "200" ] && { echo "miragewallpapers.com responde 200"; exit 0; }
+            sleep 10
+          done
+          echo "::error::miragewallpapers.com no respondió 200 (último código: $code)"; exit 1
