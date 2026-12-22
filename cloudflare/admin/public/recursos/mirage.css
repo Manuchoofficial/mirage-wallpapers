@@ -1,0 +1,112 @@
+/* Diseño de Mirage para el panel del dueño (admin.miragewallpapers.com).
+   Va encima de panel.css: mismos nombres de clases, con los colores, letras y formas de la web. */
+:root{--bg:#000;--card:#0D0E12;--card2:#15171D;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);--txt:#F5F5F7;--sub:#ADB1BC;--dim:#8E93A0;--a1:#4D8DFF;--a2:#22D3EE;--acct:#8AB4FF;--fill:#2563EB;--mac:#4D8DFF;--win:#E76624;--android:#1FA89A;--r:20px;--head:"Space Grotesk",Inter,system-ui,sans-serif}
+html,body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14.5px}
+body{background:#000}
+.titulo,.login h1,.kpi-v b,.card h3,.marca b,.cifra b,.emb-conv b,.emb-cab b,.marca-movil{font-family:var(--head)}
+a{color:var(--acct)}
+
+/* menú lateral */
+.lado{background:#070708;border-right:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.marca b{font-size:17px;font-weight:700}
+.logo,.login-logo{background:linear-gradient(135deg,#3B82F6,#22D3EE);color:#000;box-shadow:none}
+.nav-t{color:var(--dim)}
+.nav a{color:#D3D6DE;font-weight:500}
+.nav a.activo{background:rgba(77,141,255,.14);box-shadow:none;font-weight:600}
+.nav a.activo::before{background:var(--a1)}
+.nav a.activo svg.ico{color:var(--acct)}
+.badge{background:#3A2A0B;color:#FCD34D;border-color:rgba(250,204,21,.35)}
+.lado-pie{color:var(--dim)}
+.lado-pie a{color:var(--acct);text-decoration:none;font-weight:600;white-space:nowrap}
+.lado-pie a:hover{text-decoration:underline}
+
+/* cabeceras de sección */
+.sec-ico{width:48px;height:48px;border-radius:14px;background:rgba(77,141,255,.12);color:var(--acct);border:1px solid rgba(77,141,255,.25);box-shadow:none}
+.sec-ico svg.ico{width:24px;height:24px}
+.titulo{font-size:36px;font-weight:700;letter-spacing:-.02em}
+.titulo small{font-family:Inter,system-ui,sans-serif;font-size:15px;color:var(--sub);font-weight:400}
+
+/* números grandes */
+.kpi{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:var(--r)}
+a.kpi:hover{border-color:rgba(77,141,255,.4);box-shadow:none}
+.kpi.destacada{background:#0F1424;border-color:rgba(77,141,255,.35)}
+.kpi.destacada .kpi-v b{background:none;color:var(--txt)}
+.kpi.urge{background:#160D0E;border-color:rgba(248,113,113,.38)}
+.kpi-et{color:var(--sub);font-weight:500}
+.kpi-ic{background:rgba(77,141,255,.12);color:var(--acct);border-color:rgba(77,141,255,.22)}
+.kpi-ic.ambar{background:rgba(250,204,21,.1);color:#FCD34D;border-color:rgba(250,204,21,.28)}
+.kpi-v b{font-weight:700;letter-spacing:-.02em}
+.delta.bien{color:#86EFAC}.delta.mal{color:#FCA5A5}
+
+/* tarjetas */
+.card{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:var(--r);padding:22px}
+.card h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.card h3 svg.ico{color:var(--acct)}
+.cab-der{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.rango{padding:3px;border-radius:11px}
+.rango .tab{height:32px;padding:0 12px}
+.tabs{background:#070708;border-color:var(--line)}
+.tab{color:#D3D6DE}
+.tab.activo{background:var(--fill);color:#fff;box-shadow:none}
+.tab.activo em{background:rgba(255,255,255,.2)}
+.vacio{border-color:var(--line2);background:rgba(255,255,255,.02)}
+
+/* gráficas */
+.graf text{fill:var(--dim)}
+.graf text.lin-et{fill:#D3D6DE;font-size:12px}
+.graf tspan.lin-v{fill:var(--txt);font-weight:700}
+.graf .guia{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:3 3}
+.graf .hit-l{fill:transparent}
+.emb-conv svg.ico{color:var(--acct)}
+.chip-mini{color:#C4D8FF;background:rgba(77,141,255,.12);border-color:rgba(77,141,255,.3)}
+
+/* listas */
+.fd-ic.venta{background:rgba(77,141,255,.12);color:var(--acct)}
+.fd-ic.rep{background:rgba(250,204,21,.1);color:#FCD34D}
+.pend .ico-izq{color:var(--acct)}
+.rep{background:rgba(255,255,255,.02)}
+.rep-juego{background:rgba(77,141,255,.12);color:#C4D8FF;border-color:rgba(77,141,255,.3)}
+.leer{color:var(--acct)}
+.pill.venta{background:rgba(77,141,255,.12);color:#A9C6FF;border-color:rgba(77,141,255,.35)}
+.pill.reembolso{color:#FCA5A5}
+
+/* selector de horarios */
+.chip{border-color:var(--line2);background:#0D0E12;color:#D3D6DE}
+.chip.activo{background:var(--fill);color:#fff;border-color:transparent;box-shadow:none}
+
+/* tablas */
+.tabla{background:#070708;border-color:var(--line)}
+th{background:var(--card);color:var(--sub)}
+tr:hover td{background:rgba(255,255,255,.025)}
+
+/* botones y campos */
+.btn{background:#0D0E12;border-color:var(--line2);color:#D3D6DE}
+.btn:hover{background:#15171D;border-color:rgba(255,255,255,.25);color:var(--txt)}
+.btn.prim{background:var(--fill);color:#fff;border-color:transparent;box-shadow:none;font-weight:700}
+.btn.prim:hover{background:#3B76F0;box-shadow:none}
+.control,#codigo{background:#070708;border-color:var(--line2)}
+.control:hover{border-color:rgba(255,255,255,.25)}
+.enlaces a{background:#070708}
+.enlaces a:hover{background:#0F1424}
+.enlaces a:hover svg.ico{color:var(--acct)}
+
+/* globo y aviso flotante */
+.tip{background:#15171D;border-color:var(--line2)}
+.toast{background:#15171D}
+
+/* entrar */
+.login{max-width:460px;margin-top:14vh}
+.login-luz{display:none}
+.login-caja{background:var(--card);border-color:rgba(255,255,255,.1);border-radius:28px;padding:38px 34px 28px;box-shadow:0 40px 120px -50px rgba(59,130,246,.55)}
+.login-caja::before{display:none}
+.login h1{font-size:30px;font-weight:700}
+.login .nota{color:var(--sub)}
+.login-pie{color:var(--dim)}
+
+/* celular */
+@media (max-width:860px){
+  .lado{background:rgba(0,0,0,.92);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+  .barra{background:rgba(0,0,0,.85)}
+  .titulo{font-size:28px}
+  .cab-der{align-items:flex-start}
+}

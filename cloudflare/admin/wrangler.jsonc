@@ -1,0 +1,14 @@
+// admin.miragewallpapers.com: el Panel del dueño con el diseño de Mirage (public/), con los datos del servidor mirage-pro. Se publica con ./publicar.sh
+{
+  "name": "mirage-admin",
+  "account_id": "c836d47a21136144d6ee54fa4a56efe6",
+  "compatibility_date": "2026-12-01",
+  "main": "index.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+  "services": [{ "binding": "PRO", "service": "mirage-pro" }],
+  "routes": [
+    { "pattern": "admin.miragewallpapers.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

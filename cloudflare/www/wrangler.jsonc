@@ -1,4 +1,4 @@
-// Redirige www.miragewallpapers.com a miragewallpapers.com. Se publica junto con la web (ver .github/workflows/cloudflare.yml).
+// Redirige www.miragewallpapers.com a miragewallpapers.com. Se publica junto con la web con ./publicar.sh
 {
   "name": "mirage-www",
   "account_id": "c836d47a21136144d6ee54fa4a56efe6",

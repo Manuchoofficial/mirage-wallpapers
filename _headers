@@ -1,4 +1,4 @@
-# Cabeceras de seguridad de miragewallpapers.com (Cloudflare las lee; GitHub Pages ignora este archivo)
+# Cabeceras de seguridad de miragewallpapers.com (las lee Cloudflare)
 /*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff

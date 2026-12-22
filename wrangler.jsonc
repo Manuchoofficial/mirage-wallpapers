@@ -1,6 +1,5 @@
 // Publica la web en https://miragewallpapers.com (Cloudflare Workers, solo archivos estáticos: no hay código de servidor aquí).
-// Se publica sola con cada push a main (.github/workflows/cloudflare.yml). A mano: npx wrangler deploy
-// GitHub Pages sigue funcionando igual: las apps usan version.json y comprar.html desde allá.
+// Se publica desde el computador con ./publicar.sh (o: npx wrangler deploy).
 {
   "name": "mirage-web",
   "account_id": "c836d47a21136144d6ee54fa4a56efe6",

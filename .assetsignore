@@ -1,6 +1,7 @@
-# Lo que NO se sube a miragewallpapers.com (todo lo demás del repo sí se publica, igual que en GitHub Pages)
+# Lo que NO se sube a miragewallpapers.com (todo lo demás del repo sí se publica)
 .git
 .github
+.nojekyll
 .claude
 .wrangler
 .DS_Store
@@ -10,3 +11,7 @@ revision-diseno
 wrangler.jsonc
 .gitignore
 *.md
+publicar.sh
+.env
+.env.*
+LICENSE
