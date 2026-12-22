@@ -1,3 +1,10 @@
+/* La copia vieja en GitHub Pages (manuchoofficial.github.io/mirage-wallpapers) manda a la gente al dominio propio:
+   así los buscadores y las IAs ven una sola web oficial. version.json y comprar.html no cargan este archivo (las apps 4.5.2 los usan ahí). */
+(function () {
+  if (location.hostname !== 'manuchoofficial.github.io' || !/^\/mirage-wallpapers(\/|$)/.test(location.pathname)) return;
+  var p = location.pathname.replace(/^\/mirage-wallpapers/, '').replace(/\.html$/, '').replace(/\/index$/, '/');
+  location.replace('https://miragewallpapers.com' + (p || '/') + location.search + location.hash);
+})();
 /* Antes de dibujar la página: qué sistema tiene quien entra (para mostrar su botón de descarga sin que la página «brinque") */
 (function () {
   var u = navigator.userAgent || '', p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';

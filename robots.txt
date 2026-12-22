@@ -1,0 +1,6 @@
+# Mirage Wallpapers (miragewallpapers.com): search engines and AI assistants are welcome.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://miragewallpapers.com/sitemap.xml

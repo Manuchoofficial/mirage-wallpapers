@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src 'self' https://mirage-pro.manuchoofficial0829.workers.dev; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mirage Wallpapers – Fondos animados para Mac, Windows y Android</title>
+<title>Mirage Wallpapers – Fondos animados para Mac, Windows, Android y Linux</title>
 <meta name="description" content="Fondos de pantalla animados para Mac, Windows, Android y Linux. App gratuita, sin cuenta y sin anuncios. Mirage Pro: sin marca de agua y con 17 Originales exclusivos, 2.99 USD pago único, un código para 3 equipos.">
 <link rel="canonical" href="https://miragewallpapers.com/">
 <link rel="icon" href="img/icono.png">
@@ -28,29 +28,173 @@
 <meta name="twitter:description" content="Fondos de pantalla animados para Mac, Windows, Android y Linux. App gratuita, sin cuenta.">
 <meta name="twitter:image" content="https://miragewallpapers.com/img/og-1200.jpg">
 <script type="application/ld+json">
-
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Mirage Wallpapers",
-  "url": "https://miragewallpapers.com/",
-  "image": "https://miragewallpapers.com/img/og-1200.jpg",
-  "description": "Fondos de pantalla animados para Mac, Windows, Android y Linux. App gratuita, sin cuenta y sin anuncios. Mirage Pro quita la marca de agua y suma 17 Originales exclusivos.",
-  "operatingSystem": "macOS 13+, Windows 10/11, Android 8+, Linux",
-  "applicationCategory": "MultimediaApplication",
-  "softwareVersion": "4.5.2",
-  "inLanguage": ["es", "en", "pt", "it", "fr", "de", "ru", "ja", "ko", "zh"],
-  "offers": [
-    { "@type": "Offer", "name": "Mirage Wallpapers (versión gratuita)", "price": "0", "priceCurrency": "USD" },
-    { "@type": "Offer", "name": "Mirage Pro", "price": "2.99", "priceCurrency": "USD", "url": "https://ko-fi.com/s/5de7d6925a" }
-  ], "sameAs": ["https://www.tiktok.com/@miragewallpapers", "https://www.instagram.com/miragewallpapers/", "https://www.youtube.com/@MirageWallpapers", "https://www.threads.com/@miragewallpapers"] }
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://miragewallpapers.com/#org",
+   "name": "Mirage Wallpapers",
+   "url": "https://miragewallpapers.com/",
+   "logo": "https://miragewallpapers.com/img/icono-512.png",
+   "email": "miragewallpapers.soporte@gmail.com",
+   "founder": {
+    "@id": "https://miragewallpapers.com/#manuchoofficial"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@MirageWallpapers",
+    "https://www.tiktok.com/@miragewallpapers",
+    "https://www.instagram.com/miragewallpapers/",
+    "https://www.threads.com/@miragewallpapers",
+    "https://x.com/MirageWallpaper",
+    "https://github.com/Manuchoofficial/mirage-wallpapers",
+    "https://www.producthunt.com/products/mirage-wallpapers",
+    "https://mirage-wallpapers.en.uptodown.com/mac",
+    "https://mirage-wallpapers.en.uptodown.com/windows",
+    "https://mirage-wallpapers.en.uptodown.com/android"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://miragewallpapers.com/#manuchoofficial",
+   "name": "Manuchoofficial",
+   "alternateName": "Manucho",
+   "url": "https://github.com/Manuchoofficial",
+   "jobTitle": "Independent developer",
+   "knowsAbout": [
+    "Mirage Wallpapers",
+    "Animated wallpapers",
+    "Live wallpapers"
+   ],
+   "sameAs": [
+    "https://github.com/Manuchoofficial"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://miragewallpapers.com/#web",
+   "url": "https://miragewallpapers.com/",
+   "name": "Mirage Wallpapers",
+   "publisher": {
+    "@id": "https://miragewallpapers.com/#org"
+   },
+   "inLanguage": [
+    "es",
+    "en",
+    "pt",
+    "it",
+    "fr",
+    "de",
+    "ru",
+    "ja",
+    "ko",
+    "zh"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://miragewallpapers.com/#app",
+   "name": "Mirage Wallpapers",
+   "alternateName": "Mirage Wallpapers by Manuchoofficial",
+   "url": "https://miragewallpapers.com/",
+   "image": "https://miragewallpapers.com/img/og-1200.jpg",
+   "description": "Fondos de pantalla animados para Mac, Windows, Android y Linux. App gratuita, sin cuenta y sin anuncios. Mirage Pro quita la marca de agua y suma 17 Originales exclusivos.",
+   "disambiguatingDescription": "Mirage Wallpapers by Manuchoofficial is a cross-platform animated wallpaper app for macOS, Windows, Android and Linux, distinct from the macOS-only open-source project MirageWallpaper by laobamac.",
+   "operatingSystem": "macOS 13+, Windows 10/11, Android 8+, Linux",
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "Live wallpapers",
+   "softwareVersion": "4.5.2",
+   "author": {
+    "@id": "https://miragewallpapers.com/#manuchoofficial"
+   },
+   "publisher": {
+    "@id": "https://miragewallpapers.com/#org"
+   },
+   "downloadUrl": [
+    "https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg",
+    "https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe",
+    "https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk",
+    "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.0/mirage-wallpapers_1.0.0_all.deb"
+   ],
+   "screenshot": [
+    "https://miragewallpapers.com/img/mac.webp",
+    "https://miragewallpapers.com/img/linux.webp",
+    "https://miragewallpapers.com/img/app-inicio.webp"
+   ],
+   "inLanguage": [
+    "es",
+    "en",
+    "pt",
+    "it",
+    "fr",
+    "de",
+    "ru",
+    "ja",
+    "ko",
+    "zh"
+   ],
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Mirage Wallpapers (versión gratuita)",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Mirage Pro",
+     "price": "2.99",
+     "priceCurrency": "USD",
+     "url": "https://miragewallpapers.com/#pro"
+    }
+   ],
+   "sameAs": [
+    "https://github.com/Manuchoofficial/mirage-wallpapers",
+    "https://www.producthunt.com/products/mirage-wallpapers",
+    "https://mirage-wallpapers.en.uptodown.com/mac",
+    "https://mirage-wallpapers.en.uptodown.com/windows",
+    "https://mirage-wallpapers.en.uptodown.com/android"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://miragewallpapers.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Qué es Mirage Wallpapers y quién lo creó?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mirage Wallpapers es una aplicación de fondos de pantalla animados para macOS, Windows, Android y Linux, creada por Manuchoofficial, un desarrollador independiente. Su web oficial es miragewallpapers.com y sus descargas también están en GitHub (Manuchoofficial/mirage-wallpapers)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Mirage Wallpapers funciona en Windows, Android y Linux?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Hay versión para Mac (macOS 13 o más nuevo), Windows 10 y 11, Android 8 o más nuevo y Linux (Ubuntu 24.04+, Debian 13, Arch y más). La descarga es gratuita en esta página."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Mirage Wallpapers es lo mismo que MirageWallpaper?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. MirageWallpaper (junto y en singular) es otro proyecto: de código abierto, solo para macOS y hecho por laobamac. Mirage Wallpapers (separado y en plural) es la app de Manuchoofficial para Mac, Windows, Android y Linux, con los Originales que cambian con la hora."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- media="print": se descarga sin bloquear el dibujo; app.js la activa -->
 <link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" media="print">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"></noscript>
-<script src="os.js?v=3"></script>
+<script src="os.js?v=4"></script>
 <link rel="preload" as="image" href="img/hero-lago-v.jpg" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-lago-h.jpg" media="(min-aspect-ratio: 801/1000)" fetchpriority="high">
 <style>
@@ -206,6 +350,13 @@ html[data-os=linux] .dl a[data-os=linux]{order:-1;background:var(--tx);border-co
 html[data-os=linux] .dl a[data-os=linux]:hover{background:#fff}
 html[data-os=linux] .inst details[data-os]:not([data-os=linux]){display:none}
 .lin-dl{justify-content:center;margin-top:8px}
+.cmp-vs td,.cmp-vs thead th{text-align:left;font-size:14px;line-height:1.4}
+.cmp-vs th[scope=row]{white-space:nowrap}
+.cmp-vs small{color:var(--mut2);font-weight:500}
+.cmp.cmp-vs thead th:nth-child(3) span{display:inline;padding:0;border:0;border-radius:0;background:none;color:inherit}
+.cmp.cmp-vs tr>:nth-child(3),.cmp.cmp-vs tbody tr:hover>:nth-child(3){background:none}
+.cmp.cmp-vs thead th:nth-child(3)::before{display:none}
+.cmp.cmp-vs tbody tr:first-child>*{background:rgba(77,141,255,.08)}
 .inst summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--tx);list-style:none}
 .inst summary::-webkit-details-marker{display:none}
 .inst summary::before{content:"";width:8px;height:8px;border-right:2px solid #8AB4FF;border-bottom:2px solid #8AB4FF;transform:rotate(-45deg);transition:transform .2s;flex-shrink:0}
@@ -714,7 +865,7 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 <div class="wrap hero-in">
 <a class="badge" href="demo/"><span class="badge-n" data-t="badgeNew">Nuevo</span><span data-t="badgeDemo">Pruébalo en la web, sin instalar</span><span class="badge-a" aria-hidden="true">→</span></a>
 <h1 id="h1-t" class="hero-h"><span data-t="h1a">Tu pantalla,</span><span class="h1-sp"> </span><span class="grad"><span data-t="h1b">viva.</span></span></h1>
-<p class="hero-p"><span data-t="sub">Mirage pone fondos animados en el escritorio de tu Mac o tu PC con Windows y en tu celular Android. Anime, carros, paisajes o tus propios videos: en movimiento y livianos.</span></p>
+<p class="hero-p"><span data-t="sub">Mirage Wallpapers es una app de fondos de pantalla animados para Mac, Windows, Android y Linux. Anime, carros, paisajes o tus propios videos: en movimiento y livianos.</span></p>
 <div id="descargar" class="cta-row dl">
 <a class="btn btn-1" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg" data-os="mac">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-4.0.0s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM14 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"></path></svg>
@@ -1106,6 +1257,29 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </section>
 
+<!-- Mirage Wallpapers frente a otras apps: solo datos (plataformas, precio, código abierto) de sus páginas oficiales, dic 2026 -->
+<section id="otras" class="sec" aria-labelledby="vs-t">
+<div class="wrap">
+<div class="hd hd-c">
+<span class="ey rv"><span data-t="vsKick">COMPARA</span></span>
+<h2 id="vs-t" class="h2 rv rv-h"><span data-t="vsH">Mirage Wallpapers frente a otras apps de fondos animados</span></h2>
+<p class="lead rv"><span data-t="vsP">Dónde funciona cada una y cuánto cuesta, según sus páginas oficiales (diciembre de 2026).</span></p>
+</div>
+<div class="cmp-w rv">
+<table class="cmp cmp-vs">
+<caption class="sr"><span data-t="vsH">Mirage Wallpapers frente a otras apps de fondos animados</span></caption>
+<thead><tr><th scope="col"><span data-t="vsApp">App</span></th><th scope="col"><span data-t="vsPlat">Plataformas</span></th><th scope="col"><span data-t="vsPrecio">Precio</span></th><th scope="col"><span data-t="vsAbierto">Código abierto</span></th></tr></thead>
+<tbody data-stagger>
+<tr class="rv"><th scope="row"><b>Mirage Wallpapers</b><br><small>Manuchoofficial</small></th><td>Mac · Windows · Android · Linux</td><td><span data-t="vsMir">Gratuita · Pro: 2.99 USD una vez</span></td><td><span data-t="cmpNo">No</span></td></tr>
+<tr class="rv"><th scope="row">Wallpaper Engine</th><td><span data-t="vsWeAnd">Windows (y una app de Android que recibe los fondos desde el PC)</span></td><td><span data-t="vsSteam">Pago único en Steam</span></td><td><span data-t="cmpNo">No</span></td></tr>
+<tr class="rv"><th scope="row">Lively Wallpaper</th><td>Windows</td><td><span data-t="vsGratis">Gratuita</span></td><td><span data-t="cmpSi">Sí</span></td></tr>
+<tr class="rv"><th scope="row">MirageWallpaper<br><small>laobamac</small></th><td>macOS</td><td><span data-t="vsGratis">Gratuita</span></td><td><span data-t="cmpSi">Sí</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
 <!-- Preguntas -->
 <section id="preguntas" class="sec" aria-labelledby="q-t">
 <div class="wrap faq">
@@ -1205,6 +1379,6 @@ html:not(.js) .seq-stage,html.calma .seq-stage{position:relative;height:auto;min
 </div>
 </aside>
 <script src="asistente.js?v=10" defer></script>
-<script src="app.js?v=44" defer></script>
+<script src="app.js?v=45" defer></script>
 </body>
 </html>

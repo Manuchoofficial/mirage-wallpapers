@@ -1,0 +1,19 @@
+/* TEAM */
+Creator: Manuchoofficial
+Role: Independent developer (apps, website, Mirage Originals)
+GitHub: https://github.com/Manuchoofficial
+Contact: miragewallpapers.soporte [at] gmail.com
+From: Colombia
+
+/* PRODUCT */
+Name: Mirage Wallpapers
+Website: https://miragewallpapers.com/
+Platforms: macOS, Windows, Android, Linux
+First public release: 2026
+Not to be confused with: MirageWallpaper (by laobamac), a different macOS-only project
+
+/* SITE */
+Last update: 2026/12/22
+Language: Spanish, English and 8 more
+Standards: HTML5, CSS3, JSON-LD
+Software: Swift (Mac), C# / WPF (Windows), Java (Android), Python + GTK 4 (Linux), Cloudflare Workers

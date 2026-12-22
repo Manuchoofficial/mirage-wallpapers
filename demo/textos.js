@@ -1,3 +1,10 @@
+/* La copia vieja en GitHub Pages (manuchoofficial.github.io/mirage-wallpapers) manda a la gente al dominio propio:
+   así los buscadores y las IAs ven una sola web oficial. version.json y comprar.html no cargan este archivo (las apps 4.5.2 los usan ahí). */
+(function () {
+  if (location.hostname !== 'manuchoofficial.github.io' || !/^\/mirage-wallpapers(\/|$)/.test(location.pathname)) return;
+  var p = location.pathname.replace(/^\/mirage-wallpapers/, '').replace(/\.html$/, '').replace(/\/index$/, '/');
+  location.replace('https://miragewallpapers.com' + (p || '/') + location.search + location.hash);
+})();
 /* Textos de la demo de Mirage en los 10 idiomas de la web. N = nombres de los Originales (los de la app en es/en/pt). */
 'use strict';
 window.TEXTOS = {

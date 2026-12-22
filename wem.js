@@ -1,3 +1,10 @@
+/* La copia vieja en GitHub Pages (manuchoofficial.github.io/mirage-wallpapers) manda a la gente al dominio propio:
+   así los buscadores y las IAs ven una sola web oficial. version.json y comprar.html no cargan este archivo (las apps 4.5.2 los usan ahí). */
+(function () {
+  if (location.hostname !== 'manuchoofficial.github.io' || !/^\/mirage-wallpapers(\/|$)/.test(location.pathname)) return;
+  var p = location.pathname.replace(/^\/mirage-wallpapers/, '').replace(/\.html$/, '').replace(/\/index$/, '/');
+  location.replace('https://miragewallpapers.com' + (p || '/') + location.search + location.hash);
+})();
 // Página «Wallpaper Engine para Mac»: idioma (los mismos 10 de la web) y el reloj de ejemplo con la hora de quien visita.
 // Español e inglés son páginas propias (para Google); los otros 8 idiomas se cambian aquí con wem.json.
 // Sin innerHTML: la página activa Trusted Types. Todo va con textContent.
