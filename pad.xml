@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>4.0</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>Hand-written</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by shareware authors to disseminate information to anyone interested in their software products. To find out more go to http://pad.asp-software.org</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>Manuchoofficial</Company_Name>
+    <Address_1></Address_1>
+    <Address_2></Address_2>
+    <City_Town></City_Town>
+    <State_Province></State_Province>
+    <Zip_Postal_Code></Zip_Postal_Code>
+    <Country></Country>
+    <Company_WebSite_URL>https://miragewallpapers.com/</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Manuchoofficial</Author_First_Name>
+      <Author_Last_Name></Author_Last_Name>
+      <Author_Email>miragewallpapers.soporte@gmail.com</Author_Email>
+      <Contact_First_Name>Manuchoofficial</Contact_First_Name>
+      <Contact_Last_Name></Contact_Last_Name>
+      <Contact_Email>miragewallpapers.soporte@gmail.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>miragewallpapers.soporte@gmail.com</Sales_Email>
+      <Support_Email>miragewallpapers.soporte@gmail.com</Support_Email>
+      <General_Email>miragewallpapers.soporte@gmail.com</General_Email>
+      <Sales_Phone></Sales_Phone>
+      <Support_Phone></Support_Phone>
+      <General_Phone></General_Phone>
+      <Fax_Phone></Fax_Phone>
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>Mirage Wallpapers</Program_Name>
+    <Program_Version>4.5.2</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>20</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>0</Program_Cost_Dollars>
+    <Program_Cost_Other_Code></Program_Cost_Other_Code>
+    <Program_Cost_Other></Program_Cost_Other>
+    <Program_Type>Freeware</Program_Type>
+    <Program_Release_Status>Minor Update</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win10,Win11,Windows 10,Windows 11</Program_OS_Support>
+    <Program_Language>English,Spanish,Portuguese,French,German,Italian,Russian,Japanese,Korean,Chinese</Program_Language>
+    <Program_Change_Info>Mirage Pro codes now arrive by email; gift codes show which devices use them; Explore warns about Wallpaper Engine-only wallpapers; texts updated in 10 languages.</Program_Change_Info>
+    <Program_Specific_Category>Utilities</Program_Specific_Category>
+    <Program_Category_Class>Desktop::Themes &amp; Wallpaper</Program_Category_Class>
+    <Program_System_Requirements>Windows 10 or 11 (64-bit)</Program_System_Requirements>
+    <File_Info>
+      <File_Size_Bytes>84749976</File_Size_Bytes>
+      <File_Size_K>82764</File_Size_K>
+      <File_Size_MB>80.82</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>N</Has_Expire_Info>
+      <Expire_Count></Expire_Count>
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info></Expire_Other_Info>
+      <Expire_Month></Expire_Month>
+      <Expire_Day></Expire_Day>
+      <Expire_Year></Expire_Year>
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>live wallpaper, animated wallpaper, video wallpaper, desktop wallpaper, wallpaper engine alternative, desktop customization, moving wallpaper</Keywords>
+      <Char_Desc_45>Live animated wallpapers for your desktop</Char_Desc_45>
+      <Char_Desc_80>Live animated wallpapers for Windows, with scenes that follow the time of day</Char_Desc_80>
+      <Char_Desc_250>Mirage Wallpapers plays live video wallpapers behind your windows and pauses on its own while you game or on battery. It includes Originals that follow the real time of day. Free to use, no account, no ads. Also on Mac, Android and Linux.</Char_Desc_250>
+      <Char_Desc_450>Mirage Wallpapers is a live wallpaper app for Windows, Mac, Android and Linux, by independent developer Manuchoofficial. It plays video wallpapers behind your windows and pauses on its own while you play full-screen games, on battery or when the desktop can't be seen. It includes the Mirage Originals, scenes drawn with code that follow the real time of day. Free to use with no account and no ads; an optional one-time Pro removes the watermark.</Char_Desc_450>
+      <Char_Desc_2000>Mirage Wallpapers is a live wallpaper app for Windows, macOS, Android and Linux, made by Manuchoofficial, an independent developer.
+
+It plays video and photo wallpapers behind your windows and pauses on its own while you play full-screen games, on battery or when the desktop can't be seen, so it stays light. It includes the Mirage Originals: scenes drawn with code (lake, forest, aurora, fireflies and more) that follow the real time of day, from sunrise to night. You can also use your own videos, set a different wallpaper for each screen, change wallpapers automatically and show a big clock on your wallpaper.
+
+Free to use, with no account and no ads. Mirage Pro is an optional one-time purchase (2.99 USD launch price until Jan 31, 2027) that removes the small watermark and unlocks 17 exclusive Originals; one code works on 1 Mac, 1 PC (Windows or Linux) and 1 Android. There is a free 3-day trial.
+
+Available in 10 languages: English, Spanish, Portuguese, French, German, Italian, Russian, Japanese, Korean and Chinese.
+
+Not to be confused with "MirageWallpaper" by laobamac, a different open-source macOS-only project.</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://miragewallpapers.com/</Application_Info_URL>
+      <Application_Order_URL>https://miragewallpapers.com/#pro</Application_Order_URL>
+      <Application_Screenshot_URL>https://miragewallpapers.com/img/windows.jpg</Application_Screenshot_URL>
+      <Application_Icon_URL>https://miragewallpapers.com/img/icono-32.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://miragewallpapers.com/pad.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.2/Mirage-Wallpapers.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://miragewallpapers.com/#descargar</Secondary_Download_URL>
+      <Additional_Download_URL_1></Additional_Download_URL_1>
+      <Additional_Download_URL_2></Additional_Download_URL_2>
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>You may link to the official download. Please do not re-host or modify the installer.</Distribution_Permissions>
+    <EULA>https://miragewallpapers.com/terminos</EULA>
+  </Permissions>
+</XML_DIZ_INFO>
