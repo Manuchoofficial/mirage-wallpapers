@@ -9,7 +9,8 @@
     "directory": ".",
     // Direcciones limpias: /privacidad.html lleva a /privacidad y /demo a /demo/ (los enlaces viejos siguen sirviendo)
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    // Una dirección que no existe muestra 404.html
+    "not_found_handling": "404-page"
   },
   "routes": [
     { "pattern": "miragewallpapers.com", "custom_domain": true }
