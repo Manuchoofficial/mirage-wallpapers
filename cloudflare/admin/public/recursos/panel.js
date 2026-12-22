@@ -1,10 +1,11 @@
 
 (function () {
   "use strict";
-  var CLAVE = "mirage-panel-codigo", NS = "http://www.w3.org/2000/svg";
-  // Colores de plataforma revisados para fondo oscuro y para daltonismo (azul, naranja, verde azulado)
-  var PLAT = [{ k: "mac", n: "Mac", c: "#4D8DFF" }, { k: "win", n: "Windows", c: "#E76624" }, { k: "android", n: "Android", c: "#1FA89A" }];
-  var CIAN = "#22D3EE", CIAN_SUAVE = "#1C7F93", CIAN_OSC = "#0E7490", AZUL = "#4D8DFF", PIZARRA = "#8B98AD", GRIS = "#3A4356";
+  var CLAVE = "mirage-panel-codigo", CLAVE_META = "mirage-panel-meta", CLAVE_OJO = "mirage-panel-oculto", NS = "http://www.w3.org/2000/svg";
+  // Colores de plataforma revisados para fondo oscuro y para daltonismo (cobre, dorado, verde)
+  var PLAT = [{ k: "mac", n: "Mac", c: "#CF5A2C" }, { k: "win", n: "Windows", c: "#B8981C" }, { k: "android", n: "Android", c: "#2E8F57" }];
+  // El verde es para la plata y para lo que sube; los grises, para todo lo demás; el blanco marca hoy
+  var VERDE = "#35D07F", VERDE_OSC = "#1F7F4E", ACERO = "#7A8083", ACERO_OSC = "#565B5E", CLARO = "#EDEFEF", COBRE = "#CF5A2C", GRIS = "#565B5E", PLACA = "#131415", RAYA = "#1F2223", RAYA2 = "#3A3D3F";
   var PORTALES = { poki: "Poki", crazygames: "CrazyGames", itch: "itch.io", y8: "Y8", gamepix: "GamePix", playgama: "Playgama", otro: "Otro" };
   var JUEGOS = { "shadow-katana": "Shadow Katana" };
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], DIAS_C = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
@@ -32,10 +33,14 @@
     ir: ["M9 6l6 6-6 6"],
     fuego: ["M12 21c3.9 0 6.5-2.6 6.5-6.3 0-3.6-2.6-5.7-4-8.7-.9 2.2-2 3.3-3.5 3.8.2-2.4-.6-4.6-2.5-6.3C8.7 7 5.5 9.4 5.5 14.7 5.5 18.4 8.1 21 12 21z"],
     reembolso: ["M9 14 4.5 9.5 9 5", "M4.5 9.5h10a5 5 0 0 1 0 10H11"],
+    trofeo: ["M8 4h8v5.5a4 4 0 0 1-8 0z", "M8 5.5H4.5v1.5A3.5 3.5 0 0 0 8 10.5", "M16 5.5h3.5v1.5a3.5 3.5 0 0 1-3.5 3.5", "M12 13.5V17", "M8.5 20h7l-1-3h-5z"],
+    camino: ["M9.5 4 5 20", "M14.5 4 19 20", "M12 5v2.5", "M12 11v2.5", "M12 17v2.5"],
     escudo: ["M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z", "M9 12l2 2 4-4"]
   };
   var $ = function (id) { return document.getElementById(id); };
-  var datos = null, dibujos = [], vista = "resumen", filtroRep = "nuevos", queHora = "uso", nGrad = 0, ocupado = false, idsTodos = [], rango = 30;
+  var datos = null, dibujos = [], vista = "resumen", filtroRep = "nuevos", queHora = "uso", nGrad = 0, ocupado = false, idsTodos = [], rango = 30, queUso = "hoy", latido = null, medida = "ventas", rangoP = 30, oculto = false, mostrada = null, espera0 = 0, aMano = false;
+  var M = window.Movimiento || null;   // animar.js: solo adorno
+  try { oculto = localStorage.getItem(CLAVE_OJO) === "1"; } catch (e) {}
 
   // ---------- utilidades (todo texto entra con textContent o nodos creados: nunca como HTML) ----------
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = String(txt); return e; }
@@ -47,9 +52,9 @@
   function entero(n) { return Math.round(num(n)).toLocaleString("es-CO"); }
   var formatoCorto = null; try { formatoCorto = new Intl.NumberFormat("es-CO", { notation: "compact", maximumFractionDigits: 1 }); } catch (e) {}
   function compacto(n) { n = num(n); return Math.abs(n) >= 10000 && formatoCorto ? formatoCorto.format(n) : entero(n); }
-  function dinero(c, m) { m = m || "USD"; try { return (num(c) / 100).toLocaleString("es-CO", { style: "currency", currency: m, minimumFractionDigits: 2 }); } catch (e) { return (num(c) / 100).toFixed(2) + " " + m; } }
-  function plata(c) { var v = num(c) / 100, a = Math.abs(v); return (v < 0 ? "−$" : "$") + (a >= 100000 && formatoCorto ? formatoCorto.format(a) : a.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
-  function plataEje(c) { var v = num(c) / 100; return "$" + (v >= 10000 ? compacto(v) : v.toLocaleString("es-CO", { maximumFractionDigits: 2 })); }
+  function dinero(c, m) { m = m || "USD"; if (oculto) return "••••"; try { return (num(c) / 100).toLocaleString("es-CO", { style: "currency", currency: m, minimumFractionDigits: 2 }); } catch (e) { return (num(c) / 100).toFixed(2) + " " + m; } }
+  function plata(c) { if (oculto) return "$••••"; var v = num(c) / 100, a = Math.abs(v); return (v < 0 ? "−$" : "$") + (a >= 100000 && formatoCorto ? formatoCorto.format(a) : a.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
+  function plataEje(c) { if (oculto) return "$••"; var v = num(c) / 100; return "$" + (v >= 10000 ? compacto(v) : v.toLocaleString("es-CO", { maximumFractionDigits: 2 })); }
   function porcentaje(a, b) { if (!num(b)) return "—"; var p = num(a) / num(b) * 100; return (p >= 10 || p === 0 ? Math.round(p) : Math.round(p * 10) / 10).toLocaleString("es-CO") + " %"; }
   function diaCorto(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("es-CO", { day: "numeric", month: "short", timeZone: "UTC" }).split(".").join(""); }
   function diaLargo(d) { var t = new Date(d + "T12:00:00Z").toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }); return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -99,7 +104,7 @@
   function redibujar() { ocultarTip(); dibujos.forEach(function (d) { if (d.caja.isConnected && d.caja.getClientRects().length) d.f(); }); }
   function redondo(max) {
     if (!(max > 4)) return 4;
-    var p = Math.pow(10, Math.floor(Math.log(max) / Math.LN10 + 1e-9)), c = [1, 2, 4, 5, 6, 8, 10];
+    var p = Math.pow(10, Math.floor(Math.log(max) / Math.LN10 + 1e-9)), c = [1, 2, 2.5, 3, 4, 5, 6, 8, 10];
     for (var i = 0; i < c.length; i++) { var t = c[i] * p; if (t >= max && (t / 2) % 1 === 0) return t; }
     return 20 * p;
   }
@@ -121,7 +126,7 @@
       var s = svg("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": o.titulo || "Gráfica" });
       [0, 0.5, 1].forEach(function (q) {
         var y = Math.round(base - q * util) + 0.5;
-        s.appendChild(svg("line", { x1: izq, x2: W, y1: y, y2: y, stroke: q ? "#161B26" : "#2A3242", "stroke-width": 1 }));
+        s.appendChild(svg("line", { x1: izq, x2: W, y1: y, y2: y, stroke: q ? RAYA : RAYA2, "stroke-width": 1 }));
         var t = svg("text", { x: izq - 8, y: y + 4, "text-anchor": "end" }); t.textContent = fe(tope * q); s.appendChild(t);
       });
       filas.forEach(function (r, i) {
@@ -130,7 +135,7 @@
         var segs = o.series.filter(function (se) { return num(r[se.k]) > 0; });
         segs.forEach(function (se, j) {
           var h = num(r[se.k]) / tope * util, alto = Math.max(1.5, j ? h - 2 : h), y = y0 - h + (j ? 0 : 0);
-          var color = o.color ? o.color(r, i, se) : se.c, arriba = j === segs.length - 1;
+          var color = o.color ? o.color(r, i, se) : o.ultima && i === n - 1 ? o.ultima : se.c, arriba = j === segs.length - 1;
           g.appendChild(svg("path", { d: arriba ? topeRedondo(x, y, bw, alto, Math.min(4, bw / 2, alto)) : cuadro(x, y, bw, alto), fill: color, "class": "barra" }));
           y0 -= h;
         });
@@ -139,7 +144,7 @@
         s.appendChild(g);
       });
       (o.marcas ? o.marcas(n, W - izq) : marcasX(n, W - izq)).forEach(function (i) {
-        var t = svg("text", { x: f1(izq + i * banda + banda / 2), y: H - 6, "text-anchor": "middle" }); t.textContent = o.x(filas[i], i); s.appendChild(t);
+        var fin = i === n - 1 && banda < 40, t = svg("text", { x: f1(fin ? W : izq + i * banda + banda / 2), y: H - 6, "text-anchor": fin ? "end" : "middle" }); t.textContent = o.x(filas[i], i); s.appendChild(t);
       });
       caja.appendChild(s);
     });
@@ -156,9 +161,9 @@
       var defs = svg("defs", {}), g = svg("linearGradient", { id: id, x1: 0, y1: 0, x2: 0, y2: 1 });
       g.appendChild(svg("stop", { offset: "0", "stop-color": color, "stop-opacity": ".22" })); g.appendChild(svg("stop", { offset: "1", "stop-color": color, "stop-opacity": "0" }));
       defs.appendChild(g); s.appendChild(defs);
-      s.appendChild(svg("path", { d: d + "L" + f1(px(n - 1)) + " " + H + "L" + f1(px(0)) + " " + H + "Z", fill: "url(#" + id + ")" }));
-      s.appendChild(svg("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-      s.appendChild(svg("circle", { cx: f1(px(n - 1)), cy: f1(py(vals[n - 1])), r: 4, fill: color, stroke: "#0D0E12", "stroke-width": 2 }));
+      s.appendChild(svg("path", { d: d + "L" + f1(px(n - 1)) + " " + H + "L" + f1(px(0)) + " " + H + "Z", fill: "url(#" + id + ")", "class": "ch-a" }));
+      s.appendChild(svg("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", "class": "ch-l" }));
+      s.appendChild(svg("circle", { cx: f1(px(n - 1)), cy: f1(py(vals[n - 1])), r: 4, fill: color, stroke: PLACA, "stroke-width": 2 }));
       caja.appendChild(s);
     });
   }
@@ -177,7 +182,7 @@
       var s = svg("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": o.titulo || "Gráfica" });
       [0, 0.5, 1].forEach(function (q) {
         var y = Math.round(base - q * util) + 0.5;
-        s.appendChild(svg("line", { x1: izq, x2: izq + ancho, y1: y, y2: y, stroke: q ? "#16181F" : "#2A2D36", "stroke-width": 1 }));
+        s.appendChild(svg("line", { x1: izq, x2: izq + ancho, y1: y, y2: y, stroke: q ? RAYA : RAYA2, "stroke-width": 1 }));
         var t = svg("text", { x: izq - 8, y: y + 4, "text-anchor": "end" }); t.textContent = fe(tope * q); s.appendChild(t);
       });
       var guia = svg("line", { "class": "guia", x1: 0, x2: 0, y1: ARR, y2: base, visibility: "hidden" }); s.appendChild(guia);
@@ -186,7 +191,7 @@
         s.appendChild(svg("path", { d: d, fill: "none", stroke: se.c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round", "class": "linea" }));
       });
       var ult = filas[n - 1];
-      o.series.forEach(function (se) { s.appendChild(svg("circle", { cx: f1(X(n - 1)), cy: f1(Y(ult[se.k])), r: 3.5, fill: se.c, stroke: "#0D0E12", "stroke-width": 2 })); });
+      o.series.forEach(function (se) { s.appendChild(svg("circle", { cx: f1(X(n - 1)), cy: f1(Y(ult[se.k])), r: 3.5, fill: se.c, stroke: PLACA, "stroke-width": 2 })); });
       if (der > 12) {
         var ets = o.series.map(function (se) { return { se: se, y: Y(ult[se.k]), v: ult[se.k] }; }).sort(function (a, b) { return a.y - b.y; });
         for (var i = 1; i < ets.length; i++) if (ets[i].y - ets[i - 1].y < 16) ets[i].y = ets[i - 1].y + 16;
@@ -196,7 +201,7 @@
           v.textContent = entero(e.v); t.appendChild(v); t.appendChild(document.createTextNode(" " + e.se.n)); s.appendChild(t);
         });
       }
-      var puntos = o.series.map(function (se) { var c = svg("circle", { r: 4.5, fill: se.c, stroke: "#0D0E12", "stroke-width": 2, visibility: "hidden" }); s.appendChild(c); return c; });
+      var puntos = o.series.map(function (se) { var c = svg("circle", { r: 4.5, fill: se.c, stroke: PLACA, "stroke-width": 2, visibility: "hidden" }); s.appendChild(c); return c; });
       var ver = function (i) {
         guia.setAttribute("x1", f1(X(i))); guia.setAttribute("x2", f1(X(i))); guia.setAttribute("visibility", "visible");
         o.series.forEach(function (se, j) { puntos[j].setAttribute("cx", f1(X(i))); puntos[j].setAttribute("cy", f1(Y(filas[i][se.k]))); puntos[j].setAttribute("visibility", "visible"); });
@@ -242,7 +247,7 @@
       var r = el("div", "hb"), nom = el("div", "hb-n");
       if (f.c && o.punto !== false) { var sw = el("i", "sw"); sw.style.background = f.c; nom.appendChild(sw); }
       nom.appendChild(el("span", "hb-t", f.n)); if (f.chip) nom.appendChild(el("em", "chip-mini", f.chip));
-      var pista = el("div", "hb-p"), b = el("i"); b.style.width = (num(f.v) > 0 ? Math.max(1.5, num(f.v) / max * 100) : 0) + "%"; b.style.background = f.c || CIAN; pista.appendChild(b);
+      var pista = el("div", "hb-p"), b = el("i"); b.style.width = (num(f.v) > 0 ? Math.max(1.5, num(f.v) / max * 100) : 0) + "%"; b.style.background = f.c || ACERO; pista.appendChild(b);
       r.appendChild(nom); r.appendChild(pista); r.appendChild(el("b", "hb-v", f.txt != null ? f.txt : entero(f.v)));
       if (f.tip) conTip(r, function () { return f.tip; });
       lista.appendChild(r);
@@ -279,9 +284,9 @@
       semana.forEach(function (r) { r.forEach(function (v) { if (num(v) > max) max = num(v); }); });
       var celda = function (w, h) {
         var v = num(semana[w][h]), c = el("span", "cc");
-        if (v > 0) c.style.background = "rgba(34,211,238," + (0.14 + 0.86 * v / max).toFixed(3) + ")";
+        if (v > 0) c.style.background = "rgba(53,208,127," + (0.12 + 0.88 * v / max).toFixed(3) + ")";
         if (o.ahora && o.ahora.w === w && o.ahora.h === h) c.classList.add("ahora");
-        conTip(c, function () { return { t: mayus(DIAS[w]) + " · " + rangoHora(h), filas: [{ c: CIAN, v: entero(v), n: o.unidad }], pie: o.pie }; });
+        conTip(c, function () { return { t: mayus(DIAS[w]) + " · " + rangoHora(h), filas: [{ c: VERDE, v: entero(v), n: o.unidad }], pie: o.pie }; });
         return c;
       };
       g.appendChild(el("span"));
@@ -296,34 +301,23 @@
       if (o.sobre) { var so = el("div", "sobre"), dv = el("div"); dv.appendChild(el("b", null, o.sobre[0])); dv.appendChild(document.createTextNode(o.sobre[1])); so.appendChild(dv); caja.appendChild(so); }
     });
   }
-  /** Embudo de dos pasos con el porcentaje que pasa del primero al segundo. */
-  function embudo(caja, a, b, txt) {
-    vaciar(caja);
-    var max = Math.max(num(a.v), num(b.v), 1), w = el("div", "embudo");
-    [a, b].forEach(function (p, i) {
-      var r = el("div"), cab = el("div", "emb-cab"); cab.appendChild(el("span", null, p.n)); cab.appendChild(el("b", null, entero(p.v)));
-      var pista = el("div", "emb-p"), bar = el("i"); bar.style.width = (num(p.v) ? Math.max(2, num(p.v) / max * 100) : 0) + "%"; bar.style.background = p.c; pista.appendChild(bar);
-      r.appendChild(cab); r.appendChild(pista); w.appendChild(r);
-      if (!i) { var cv = el("div", "emb-conv"); cv.appendChild(ico("baja")); cv.appendChild(el("b", null, porcentaje(b.v, a.v))); cv.appendChild(el("span", null, txt)); w.appendChild(cv); }
-    });
-    caja.appendChild(w);
+  /** Cuánto va de un tope: gris normal, ámbar desde el 70 %, rojo desde el 90 %. */
+  function medidor(padre, nombre, n, tope, nota, corto) {
+    var q = n == null || !num(tope) ? null : num(n) / num(tope), r = el("div", "md" + (q >= 0.9 ? " roja" : q >= 0.7 ? " ambar" : "")), c = el("div", "md-c"); padre.appendChild(r);
+    c.appendChild(el("span", null, nombre)); c.appendChild(el("b", null, q == null ? "Sin dato" : corto ? Math.round(q * 100) + " %" : entero(n) + " de " + entero(tope))); r.appendChild(c);
+    var p = el("div", "md-p"), i = el("i"); i.style.width = (q ? Math.max(1.5, Math.min(100, q * 100)) : 0) + "%"; p.appendChild(i); r.appendChild(p); if (nota) r.appendChild(el("small", null, nota));
   }
-  function medidor(padre, nombre, n, tope, nota) {
-    var r = el("div", "med"), cab = el("div", "med-cab"); cab.appendChild(el("span", null, nombre));
-    cab.appendChild(el("b", null, n == null ? "sin dato" : entero(n) + " de " + entero(tope)));
-    var p = el("div", "med-p"), f = el("i"), q = n == null || !tope ? 0 : Math.min(1, num(n) / num(tope));
-    f.style.width = (q * 100) + "%"; if (q >= 0.9) f.className = "rojo"; else if (q >= 0.7) f.className = "ambar";
-    p.appendChild(f); r.appendChild(cab); r.appendChild(p); if (nota) r.appendChild(el("small", null, nota)); padre.appendChild(r);
-  }
+  /** Un nombre chico con su valor debajo. */
+  function par(nombre, valor, extra) { var p = el("div", "par"); p.appendChild(el("small", null, nombre)); p.appendChild(el("b", null, valor)); if (extra) p.appendChild(extra); return p; }
   /** Flecha de sube/baja contra otro periodo. alReves: para cosas donde subir es malo (reportes, robots). */
-  function delta(actual, antes, txt, alReves) {
+  function delta(actual, antes, txt, alReves, fmt) {
     if (antes == null) return null;
     var a = num(actual), b = num(antes), d = a - b, bueno = d === 0 ? null : (d > 0) !== !!alReves;
     var s = el("span", "delta " + (bueno === null ? "igual" : bueno ? "bien" : "mal"));
     s.appendChild(ico(d > 0 ? "sube" : d < 0 ? "baja" : "igual"));
-    s.appendChild(document.createTextNode(d === 0 ? "igual" : b > 0 ? porcentaje(Math.abs(d), b) : (d > 0 ? "+" : "−") + entero(Math.abs(d))));
+    s.appendChild(document.createTextNode(d === 0 ? "igual" : b > 0 ? porcentaje(Math.abs(d), b) : (d > 0 ? "+" : "−") + (fmt || entero)(Math.abs(d))));
     if (txt) s.appendChild(el("em", null, txt));
-    s.title = "Antes " + entero(b) + ", ahora " + entero(a);
+    s.title = "Antes " + (fmt || entero)(b) + ", ahora " + (fmt || entero)(a);
     return s;
   }
   /** Tarjeta de número grande. o.ir: lleva a una sección al tocarla. */
@@ -337,8 +331,34 @@
     if (o.sub) { var s = el("div", "kpi-sub"); (Array.isArray(o.sub) ? o.sub : [o.sub]).forEach(function (x) { if (x) s.appendChild(typeof x === "string" ? el("span", null, x) : x); }); c.appendChild(s); }
     padre.appendChild(c);
     if (o.extra) c.appendChild(o.extra);
-    if (o.chispa && o.chispa.length > 1) { var ch = el("div", "chispa"); c.appendChild(ch); chispa(ch, o.chispa, o.colorChispa || CIAN); }
+    if (o.chispa && o.chispa.length > 1) { var ch = el("div", "chispa"); c.appendChild(ch); chispa(ch, o.chispa, o.colorChispa || ACERO); }
     return c;
+  }
+
+  // ---------- piezas del panel (piezas.js) ----------
+  var Z = window.Piezas({ el: el, svg: svg, vaciar: vaciar, registrar: registrar, conTip: conTip, marcasX: marcasX, f1: f1, num: num, entero: entero, plata: plata, porcentaje: porcentaje, diaLargo: diaLargo, vacio: vacio, colores: { verde: VERDE, acero: ACERO, raya: RAYA, raya2: RAYA2, fondo: "#0A0B0B" } });
+  function mejor(lista, fn) { var m = null; lista.forEach(function (x) { var v = num(fn(x)); if (v > 0 && (!m || v >= m.v)) m = { v: v, x: x }; }); return m; }
+
+  // ---------- la meta de ventas del mes (se guarda en este navegador) ----------
+  function metaGuardada() { try { var m = Math.round(Number(localStorage.getItem(CLAVE_META))); return m > 0 ? Math.min(m, 9999999) : 0; } catch (e) { return 0; } }
+  /** Sin meta propia se sugiere pasar lo del mes anterior, en número redondo. */
+  function metaSugerida(v) { var x = num(v.mesPrev.bruto) / 100, p = x < 200 ? 25 : x < 1000 ? 50 : x < 10000 ? 250 : 1000; return Math.max(25, Math.ceil(x / p) * p); }
+  function metaDe(v) { return metaGuardada() || metaSugerida(v); }
+  function guardarMeta(m) { m = Math.round(num(m)); try { if (m > 0) localStorage.setItem(CLAVE_META, String(Math.min(m, 9999999))); else localStorage.removeItem(CLAVE_META); } catch (e) {} if (datos) pintar(); }
+  function moverMeta(d) { var m = metaDe(ventasDe(est())), p = m >= 1000 ? 100 : m >= 300 ? 50 : 25; guardarMeta(Math.max(p, d > 0 ? Math.floor(m / p) * p + p : Math.ceil(m / p) * p - p)); }
+  function pintarMeta(e, v) {
+    var c = vaciar($("resMeta")), meta = metaDe(v), va = num(v.mes.bruto) / 100, hoy = e.hoy || new Date().toISOString().slice(0, 10), dia = num(hoy.slice(8)), largo = new Date(Date.UTC(num(hoy.slice(0, 4)), num(hoy.slice(5, 7)), 0)).getUTCDate();
+    var q = va / meta, ya = va >= meta;
+    document.querySelector("#cardMeta .meta-ed").hidden = oculto; $("metaTit").textContent = "Meta de " + mesSolo(hoy.slice(0, 7)); if (document.activeElement !== $("inMeta")) $("inMeta").value = String(meta);
+    var t = el("p", "cifrota"); t.appendChild(el("span", "cif-n", plata(v.mes.bruto))); t.appendChild(el("small", null, ya ? "Meta cumplida" : porcentaje(va, meta) + " de la meta")); c.appendChild(t);
+    var b = el("div", "avance"), lleno = el("i"), toca = el("em"); b.setAttribute("role", "img"); b.setAttribute("aria-label", porcentaje(va, meta) + " de la meta; hoy tocaría ir en " + porcentaje(dia, largo)); lleno.style.width = Math.min(100, q * 100) + "%"; toca.style.left = Math.min(100, dia / largo * 100) + "%"; b.appendChild(lleno); b.appendChild(toca); c.appendChild(b);
+    var r = el("div", "pares"); r.appendChild(par("Hoy tocaría ir en", plata(meta * 100 * dia / largo))); r.appendChild(par("A este ritmo cierras en", plata(v.mes.bruto / dia * largo))); r.appendChild(par(largo === dia ? "Último día" : "Días que faltan", largo === dia ? "Hoy" : entero(largo - dia))); c.appendChild(r);
+    if (!metaGuardada()) c.appendChild(el("p", "nota", num(v.mesPrev.bruto) ? "Meta sugerida: pasar lo del mes pasado (" + plata(v.mesPrev.bruto) + "). Pon la tuya con + y −." : "Es una meta para empezar. Pon la tuya con + y −."));
+  }
+  /** Shadow Katana: lo ganado, sobre la luna. */
+  function pintarKatana(caja, jg, extra) {
+    vaciar(caja); var t = el("div", "ka-t"); t.appendChild(el("span", null, "Shadow Katana")); t.appendChild(el("b", null, plata(jg.total))); t.appendChild(el("small", null, "ganado en total")); caja.appendChild(t);
+    if (extra) { var p = el("div", "pares"); extra.forEach(function (x) { p.appendChild(x); }); caja.appendChild(p); }
   }
 
   // ---------- datos de cada parte (con valores vacíos si faltan) ----------
@@ -359,23 +379,62 @@
   function porDiaX(r) { return diaCorto(r.dia); }
 
   // ---------- secciones ----------
+  /** La gráfica principal y las cuatro medidas que la cambian. Todo son datos del servidor; lo acumulado empieza en cero. */
+  function pintarPrincipal(d, e, u, v) {
+    var ed = e.eventosDias || [], ca = contraAyer(e, u), ventas = function (n) { return entero(n) + (num(n) === 1 ? " venta" : " ventas"); };
+    var M = [
+      { k: "ventas", n: "Ventas", fmt: plata, eje: plataEje, dinero: true, acum: true, dias: v.dias.map(function (r) { return { dia: r.dia, v: num(r.bruto), n: num(r.ventas) }; }) },
+      { k: "usuarios", n: "Usuarios activos", fmt: entero, eje: compacto, dias: u.dias.map(function (r) { return { dia: r.dia, v: totDia(r) }; }) },
+      { k: "instalaciones", n: "Instalaciones nuevas", fmt: entero, eje: compacto, acum: true, que: "instalaciones", dias: u.dias.map(function (r) { return { dia: r.dia, v: num(r.nuevos) }; }) },
+      { k: "pruebas", n: "Pruebas gratis", fmt: entero, eje: compacto, acum: true, que: "pruebas", dias: ed.map(function (r) { return { dia: r.dia, v: num(r.prueba) }; }) }
+    ], A = M[0], caja = vaciar($("resMedidas"));
+    M.forEach(function (m) {
+      var on = m.k === medida, vals = m.dias.map(function (r) { return r.v; }), b = el("button", "med" + (on ? " activo" : "")); if (on) A = m;
+      b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false"); b.appendChild(el("span", "med-n", m.n));
+      b.appendChild(el("b", null, m.acum ? m.fmt(suma(ultimos(vals, 30))) : m.fmt(u.hoy.total)));
+      var de = m.acum ? (vals.length >= 14 ? delta(suma(ultimos(vals, 7)), suma(ultimos(vals, 7, 7)), "esta semana", false, m.fmt) : null) : delta(u.hoy.total, ca.n, ca.txt), p = el("span", "med-p", m.acum ? "30 días" : "hoy"); if (de) p.appendChild(de); b.appendChild(p);
+      b.addEventListener("click", function () { medida = m.k; pintar(); }); caja.appendChild(b);
+    });
+    var ops = [[7, "7 días"], [30, "30 días"]]; if (A.k === "ventas" && v.meses.length > 1) ops.push([12, "12 meses"]); else if (A.dias.length > 30) ops.push([0, "Todo"]);
+    var R = ops.some(function (o) { return o[0] === rangoP; }) ? rangoP : 30, tabs = vaciar($("resRango"));
+    ops.forEach(function (o) { var on = o[0] === R, b = el("button", "tab" + (on ? " activo" : ""), o[1]); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false"); b.addEventListener("click", function () { rangoP = o[0]; pintar(); }); tabs.appendChild(b); });
+    var base = R === 12 ? v.meses.slice(-12).map(function (r) { return { x: mesCorto(r.mes), t: mayus(mesLargo(r.mes)), v: num(r.bruto), n: num(r.ventas) }; }) : (R ? ultimos(A.dias, R) : A.dias).map(function (r) { return { x: diaCorto(r.dia), t: diaLargo(r.dia), v: r.v, n: r.n }; });
+    var g = $("resPrincipal"); document.querySelector(".pr-botones").hidden = !base.length; if (!base.length) { vaciar(g).appendChild(vacio(A.n, "Todavía no hay datos. Apenas entren, aquí sale la gráfica.")); return; }
+    var van = 0, filas = base.map(function (r) { van += r.v; return { x: r.x, t: A.acum ? r.t + ", acumulado" : r.t, v: A.acum ? van : r.v, et: !A.acum ? "usuarios activos" : A.dinero ? "Ese " + (R === 12 ? "mes" : "día") + ": " + ventas(r.n) + ", " + plata(r.v) : "Ese día: " + entero(r.v) + " " + A.que }; });
+    var per = R === 12 ? "últimos 12 meses" : R ? "últimos " + entero(Math.min(R, base.length)) + " días" : "todos los días guardados", vals = A.dias.map(function (r) { return r.v; }), pie = [];
+    if (!A.acum) pie.push(delta(u.hoy.total, ca.n, ca.txt)); else if (R === 7 && vals.length >= 14) pie.push(delta(suma(ultimos(vals, 7)), suma(ultimos(vals, 7, 7)), "vs los 7 días de antes", false, A.fmt));
+    if (A.dinero) pie.push(ventas(suma(base.map(function (r) { return r.n; })))); else if (A.k === "usuarios") pie.push("Promedio de " + entero(van / base.length) + " al día"); else if (A.k === "instalaciones") pie.push(entero(u.instalaciones.total) + " desde el inicio"); else pie.push(entero(((e.eventos || {}).prueba || {}).siempre) + " desde el inicio");
+    Z.principal(g, { nombre: A.acum ? A.n + ", " + per : "Usuarios activos hoy", valor: filas[filas.length - 1].v, filas: filas, fmt: A.fmt, fmtEje: A.eje, dinero: A.dinero, pie: pie, titulo: A.n + ", " + per + ": " + A.fmt(filas[filas.length - 1].v) + (A.acum ? " en total" : " hoy") });
+  }
   function pintarResumen(d, e) {
-    var u = usoDe(e), v = ventasDe(e), jg = juegosDe(e), rp = reportesDe(e), k = vaciar($("resKpis")), tot = u.dias.map(totDia), ca = contraAyer(e, u);
-    kpi(k, { et: "Activos hoy", icono: "usuarios", valor: entero(u.hoy.total), delta: delta(u.hoy.total, ca.n, ca.txt), sub: [plats(u.hoy)], chispa: tot, ir: "usuarios", clase: "destacada" });
-    kpi(k, { et: "Activos · 7 días", icono: "semana", valor: entero(u.d7.total), delta: delta(u.d7.total, u.d7prev.total, "vs 7 días antes"), sub: [dato("30 días", entero(u.d30.total)), dato("instalaciones", entero(u.instalaciones.total))], chispa: tot, ir: "usuarios" });
-    var mes = (e.hoy || "").slice(0, 7);
-    kpi(k, { et: "Ventas de " + (mes ? mesSolo(mes) : "este mes"), icono: "plata", valor: plata(v.mes.bruto), sub: [dato(num(v.mes.ventas) === 1 ? "venta" : "ventas", entero(v.mes.ventas)), dato("neto", plata(v.mes.neto)), dato("mes pasado", plata(v.mesPrev.bruto))], chispa: v.dias.map(function (x) { return x.bruto; }), ir: "pagos" });
-    var cl = (d.clics || []).map(function (c) { return num(c.n); }), c7 = suma(ultimos(cl, 7)), c7p = suma(ultimos(cl, 7, 7)), v7 = suma(ultimos(v.dias.map(function (x) { return x.ventas; }), 7));
-    kpi(k, { et: "Tocaron «Comprar» · 7 días", icono: "clic", valor: entero(c7), delta: delta(c7, c7p, "vs semana antes"), sub: [dato("compraron", entero(v7) + (c7 ? " (" + porcentaje(v7, c7) + ")" : ""))], chispa: cl, ir: "pagos" });
-    var ed = e.eventosDias || [], pr = ed.map(function (x) { return num(x.prueba); }), p7 = suma(ultimos(pr, 7)), p7p = suma(ultimos(pr, 7, 7)), pro7 = suma(ultimos(ed.map(function (x) { return num(x.pro); }), 7));
-    kpi(k, { et: "Pruebas nuevas · 7 días", icono: "prueba", valor: entero(p7), delta: delta(p7, p7p, "vs semana antes"), sub: [dato("equipos con Pro", entero(pro7))], chispa: pr, ir: "usuarios" });
-    var porMes = {}; jg.meses.forEach(function (m) { porMes[m.mes] = m.centavos; });
-    var jm = [], hoyM = (e.hoy || new Date().toISOString()).slice(0, 7);
-    for (var i = 5; i >= 0; i--) { var dm = new Date(Date.UTC(num(hoyM.slice(0, 4)), num(hoyM.slice(5, 7)) - 1 - i, 15)).toISOString().slice(0, 7); jm.push(num(porMes[dm])); }
-    kpi(k, { et: "Shadow Katana · ganado", icono: "juego", tono: "verde", valor: plata(jg.total), sub: [dato("últimos 30 días", plata(jg.d30)), dato("reportes nuevos", entero(rp.estados.nuevos))], chispa: jg.total ? jm : null, colorChispa: "#4ADE80", ir: "juegos" });
-    leyenda($("resLey"), PLAT);
-    botonesRango($("resRango"), u.dias.length); $("resUsoNota").textContent = notaRango(u.dias) + ", por plataforma";
-    if (u.dias.length) lineas($("resUso"), { filas: diasDeRango(u.dias), series: PLAT, alto: 236, llenar: true, titulo: "Usuarios activos por día, " + notaRango(u.dias).toLowerCase() + ". Hoy: " + PLAT.map(function (p) { return p.n + " " + entero(u.dias[u.dias.length - 1][p.k]); }).join(", "), x: porDiaX, tip: tipUso }); else vaciar($("resUso")).appendChild(vacio(null, "Todavía no hay datos de uso."));
+    var u = usoDe(e), v = ventasDe(e), jg = juegosDe(e), rp = reportesDe(e), cl = (d.clics || []).map(function (c) { return num(c.n); });
+    pintarPrincipal(d, e, u, v); pintarMeta(e, v); pintarKatana($("resKatana"), jg);
+    // por revisar: solo aparece lo que pide atención; abajo, los dos cupos
+    var rob = (d.robots || []).map(function (x) { return num(x.n); }), robHoy = rob.length ? rob[rob.length - 1] : 0, robAntes = ultimos(rob, 7, 1), robMedia = robAntes.length ? suma(robAntes) / robAntes.length : 0, dev7 = v.recientes.filter(function (r) { return r.tipo === "refunded" && num(d.ahora) - num(r.fecha) < 604800; }).length, nr = num(rp.estados.nuevos), cu = d.cupos || {};
+    var pend = [], pe = vaciar($("resPend"));
+    if (nr) pend.push(["reporte", nr === 1 ? "1 reporte de jugadores" : entero(nr) + " reportes de jugadores", "Sin revisar", "moderacion"]);
+    if (dev7) pend.push(["reembolso", dev7 === 1 ? "1 reembolso" : entero(dev7) + " reembolsos", "En los últimos 7 días", "pagos"]);
+    if (robHoy >= 10 && robHoy > robMedia * 2) pend.push(["robot", entero(robHoy) + " robots hoy", "Más del doble de lo normal", "moderacion"]);
+    if (!pend.length) { var ok = el("p", "aldia"); if (e.ok) ok.appendChild(ico("check")); ok.appendChild(document.createTextNode(e.ok ? "Todo al día" : "Sin datos por ahora")); pe.appendChild(ok); }
+    pend.forEach(function (p) { var a = el("a", "pend"); a.href = "#" + p[3]; a.appendChild(ico(p[0])); var c = el("div"); c.appendChild(el("b", null, p[1])); c.appendChild(el("span", null, p[2])); a.appendChild(c); a.appendChild(ico("ir", "pend-ir")); pe.appendChild(a); });
+    var cups = el("div", "cupos"); pe.appendChild(cups);
+    medidor(cups, "Cupo de IA de hoy", cu.ia ? cu.ia.n : null, cu.ia ? cu.ia.tope : 0, null, true); medidor(cups, "Pedidos a Coverr, esta hora", cu.coverr ? cu.coverr.n : null, cu.coverr ? cu.coverr.tope : 0, null, true);
+    // aparatos
+    var a7 = vaciar($("resAp7")); a7.appendChild(el("b", null, entero(u.d7.total))); a7.appendChild(document.createTextNode("activos en 7 días")); var da = delta(u.d7.total, u.d7prev.total); if (da) a7.appendChild(da);
+    Z.aparatos($("resAparatos"), u.d7, PLAT, "Activos, últimos 7 días", function (p, donde) {
+      var ch = el("div", "chispa"); donde.appendChild(ch); chispa(ch, u.dias.map(function (x) { return num(x[p.k]); }), p.c);
+      var vs = u.versiones.filter(function (x) { return x.p === p.k; }).sort(function (a, b) { return versionMayor(b.v, a.v); });
+      if (vs.length) donde.appendChild(el("small", null, porcentaje(vs[0].n, suma(vs.map(function (x) { return x.n; }))) + " ya tiene la " + vs[0].v));
+    });
+    // mejores marcas
+    var recU = mejor(u.dias, totDia), recV = mejor(v.dias, function (x) { return x.ventas; }), recM = mejor(v.meses, function (x) { return x.neto; }), larga = 0, van = 0, ahoraVan = 0;
+    v.dias.forEach(function (x, i) { if (num(x.ventas)) { van++; larga = Math.max(larga, van); ahoraVan = van; } else { if (i < v.dias.length - 1) ahoraVan = 0; van = 0; } });
+    Z.marcas($("resMarcas"), [
+      { valor: recM ? plata(recM.v) : "—", nombre: "Mejor mes, lo que te quedó", cuando: recM ? mayus(mesLargo(recM.x.mes)) : "" },
+      { valor: recV ? entero(recV.v) + (recV.v === 1 ? " venta" : " ventas") : "—", nombre: "Mejor día de ventas", cuando: recV ? diaLargo(recV.x.dia) : "" },
+      { valor: entero(ahoraVan) + (ahoraVan === 1 ? " día" : " días"), nombre: "Días seguidos vendiendo", cuando: "Lo máximo en 30 días: " + entero(larga) },
+      { valor: recU ? entero(recU.v) : "—", nombre: "Día con más usuarios", cuando: recU ? diaLargo(recU.x.dia) : "" }
+    ]);
     // lo último: ventas, reportes nuevos y pagos de los juegos, mezclados por fecha
     var feed = [];
     v.recientes.slice(0, 8).forEach(function (r) { var re = r.tipo === "refunded"; feed.push({ t: r.fecha, cls: re ? "reemb" : "venta", icono: re ? "reembolso" : "plata", tit: (re ? "Reembolso · −" : "Venta · ") + dinero(re && r.devuelto != null ? r.devuelto : r.monto, r.moneda), sub: [r.producto || "Mirage Pro", ({ card: "Tarjeta", paypal: "PayPal" })[r.pago] || r.pago, r.cupon ? "cupón " + r.cupon : ""].filter(Boolean).join(" · "), ir: "pagos" }); });
@@ -384,34 +443,30 @@
     feed.sort(function (a, b) { return b.t - a.t; });
     var fd = vaciar($("resFeed"));
     if (!feed.length) fd.appendChild(vacio("Todo tranquilo", "Aquí salen las ventas, los reportes nuevos y los pagos de los juegos."));
-    feed.slice(0, 6).forEach(function (f) {
+    feed.slice(0, 5).forEach(function (f) {
       var a = el("a", "fd"); a.href = "#" + f.ir;
       var ic = el("span", "fd-ic " + f.cls); ic.appendChild(ico(f.icono)); a.appendChild(ic);
       var cu = el("div", "fd-cu"); cu.appendChild(el("div", "fd-t", f.tit)); cu.appendChild(el("div", "fd-s", f.sub)); a.appendChild(cu);
       a.appendChild(el("span", "fd-cuando", f.dia ? diaCorto(f.dia) : hace(f.t)));
       fd.appendChild(a);
     });
-    var pl = vaciar($("resPlat")), p1 = el("div"), p2 = el("div"); pl.appendChild(p1); pl.appendChild(p2);
-    segmentada(p1, PLAT.map(function (p) { return { n: p.n, v: u.d7[p.k], c: p.c }; }), { titulo: "Activos · 7 días" });
-    segmentada(p2, PLAT.map(function (p) { return { n: p.n, v: u.instalaciones[p.k], c: p.c }; }), { titulo: "Instalaciones en total" });
-    var usd = usdDe(v.monedas), cl30 = suma(cl);
-    embudo($("resEmbudo"), { n: "Tocaron «Comprar»", v: cl30, c: AZUL }, { n: "Compraron Mirage Pro", v: usd.ventas30, c: CIAN }, "de los que tocaron «Comprar» compraron");
-    // para revisar
-    var pe = vaciar($("resPend")), rob = d.robots || [], ia = d.cupos && d.cupos.ia, hu = e.horas && e.horas.tipos && e.horas.tipos.uso;
-    var fila = function (icono, txt, valor, ir, urgente) { var a = el("a", "pend" + (urgente ? " urgente" : "")); a.href = "#" + ir; a.appendChild(ico(icono, "ico-izq")); a.appendChild(el("span", null, txt)); if (urgente) a.appendChild(el("i", "punto-rojo")); a.appendChild(el("b", null, valor)); a.appendChild(ico("ir")); pe.appendChild(a); };
-    fila("reporte", "Reportes sin revisar", entero(rp.estados.nuevos), "moderacion", rp.estados.nuevos > 0);
-    fila("robot", "Robots filtrados hoy", entero(rob.length ? rob[rob.length - 1].n : 0), "moderacion");
-    fila("cupo", "Respuestas de la IA hoy", ia ? entero(ia.n) + " / " + entero(ia.tope) : "sin dato", "moderacion", ia && ia.n >= ia.tope * 0.9);
-    var pico = -1; if (hu && hu.total) { var ph = horasJuntas(hu.semana); pico = ph.indexOf(Math.max.apply(null, ph)); }
-    fila("fuego", "Hora pico de uso", pico >= 0 ? hora12(pico) : "sin datos aún", "horarios");
+    var h = e.horas, hu = h && h.tipos && h.tipos.uso, hb = $("resHoras");
+    if (hu && hu.total) barrasHora(hb, horasJuntas(hu.semana), "A qué hora abren la app", "abrieron la app"); else vaciar(hb).appendChild(vacio(null, "Se empieza a llenar desde mañana."));
+    if (e.ok) Z.conversion($("resConv"), suma(cl), usdDe(v.monedas).ventas30); else vaciar($("resConv")).appendChild(vacio(null, "Sin datos de ventas por ahora."));
+  }
+  /** Las 24 horas en barras; la verde es la de más movimiento. */
+  function barrasHora(caja, horas, titulo, unidad) {
+    var total = suma(horas), pico = horas.indexOf(Math.max.apply(null, horas));
+    columnas(caja, { filas: horas.map(function (v, h) { return { h: h, v: v }; }), series: [{ k: "v", c: ACERO }], alto: 230, llenar: true, titulo: titulo + (total ? ". Hora con más movimiento: " + hora12(pico) : ""), color: function (r) { return total && r.h === pico ? VERDE : ACERO; }, x: function (r) { return horaCorta(r.h); }, marcas: function (n, w) { return w < 420 ? [0, 6, 12, 18] : [0, 3, 6, 9, 12, 15, 18, 21]; }, tip: function (r) { return { t: rangoHora(r.h), filas: [{ c: r.h === pico ? VERDE : ACERO, v: entero(r.v), n: unidad }], pie: porcentaje(r.v, total) + " del día" }; } });
   }
 
   function pintarUsuarios(d, e) {
     var u = usoDe(e), k = vaciar($("usKpis")), ca = contraAyer(e, u);
-    var fina = function (o) { var w = el("div"); w.className = "seg-fina-caja"; return { caja: w, partes: PLAT.map(function (p) { return { n: p.n, v: o[p.k], c: p.c }; }) }; };
-    [["Hoy", "hoy", u.hoy, delta(u.hoy.total, ca.n, ca.txt), "destacada"], ["Últimos 7 días", "semana", u.d7, delta(u.d7.total, u.d7prev.total, "vs 7 días antes")], ["Últimos 30 días", "semana", u.d30, delta(u.d30.total, u.d30prev.total, "vs 30 días antes")], ["Instalaciones en total", "instalar", u.instalaciones, null]].forEach(function (x) {
-      var f = fina(x[2]), c = kpi(k, { et: x[0], icono: x[1], valor: entero(x[2].total), delta: x[3], sub: [plats(x[2])], clase: x[4] });
-      c.appendChild(f.caja); segmentada(f.caja, f.partes, { fina: true, leyenda: false });
+    [["hoy", "Hoy", delta(u.hoy.total, ca.n, ca.txt)], ["d7", "Últimos 7 días", delta(u.d7.total, u.d7prev.total, "vs 7 antes")], ["d30", "Últimos 30 días", delta(u.d30.total, u.d30prev.total, "vs 30 antes")], ["instalaciones", "Instalaciones", null]].forEach(function (x) {
+      var on = queUso === x[0], b = el("button", "llave" + (on ? " activo" : "")); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.appendChild(el("span", null, x[1])); b.appendChild(el("b", null, entero(u[x[0]].total))); if (x[2]) b.appendChild(x[2]); else b.appendChild(el("small", null, "desde el inicio"));
+      b.addEventListener("click", function () { queUso = x[0]; pintar(); }); k.appendChild(b);
+      if (on) Z.aparatos($("usAparatos"), u[x[0]], PLAT, x[1]);
     });
     leyenda($("usLey"), PLAT);
     botonesRango($("usRango"), u.dias.length); $("usUsoNota").textContent = notaRango(u.dias) + ". Cada instalación cuenta una vez por día.";
@@ -419,11 +474,11 @@
     var tu = vaciar($("tablaUso")), cab = el("tr");
     ["Día", "Mac", "Windows", "Android", "Total", "Nuevas"].forEach(function (t, i) { cab.appendChild(el("th", i ? "num" : null, t)); }); tu.appendChild(cab);
     u.dias.slice().reverse().forEach(function (f) { var tr = el("tr"); tr.appendChild(el("td", null, diaCorto(f.dia))); [f.mac, f.win, f.android, totDia(f), f.nuevos].forEach(function (x) { tr.appendChild(el("td", "num", entero(x))); }); tu.appendChild(tr); });
-    columnas($("usNuevos"), { filas: u.dias, series: [{ k: "nuevos", c: CIAN }], alto: 190, titulo: "Instalaciones nuevas por día", x: porDiaX, tip: function (r) { return { t: diaLargo(r.dia), filas: [{ c: CIAN, v: entero(r.nuevos), n: "instalaciones nuevas" }] }; } });
+    columnas($("usNuevos"), { filas: u.dias, series: [{ k: "nuevos", c: ACERO }], ultima: CLARO, alto: 190, titulo: "Instalaciones nuevas por día", x: porDiaX, tip: function (r) { return { t: diaLargo(r.dia), filas: [{ c: ACERO, v: entero(r.nuevos), n: "instalaciones nuevas" }] }; } });
     var ed = e.eventosDias || [], eo = e.eventos || {}, ev = function (t) { return eo[t] || { d30: { mac: 0, win: 0, android: 0, total: 0 }, siempre: 0 }; };
     var cif = vaciar($("usPruebasCif")); cifra(cif, "30 días", entero(ev("prueba").d30.total)); cifra(cif, "desde el inicio", entero(ev("prueba").siempre));
-    columnas($("usPruebas"), { filas: ed, series: [{ k: "prueba", c: CIAN }], alto: 190, titulo: "Pruebas gratis por día", x: porDiaX, tip: function (r) { return { t: diaLargo(r.dia), filas: [{ c: CIAN, v: entero(r.prueba), n: "pruebas empezadas" }] }; } });
-    var SPRO = [{ k: "pro", n: "Pro comprado", c: CIAN }, { k: "regalo", n: "Regalo", c: CIAN_OSC }];
+    columnas($("usPruebas"), { filas: ed, series: [{ k: "prueba", c: ACERO }], ultima: CLARO, alto: 190, titulo: "Pruebas gratis por día", x: porDiaX, tip: function (r) { return { t: diaLargo(r.dia), filas: [{ c: ACERO, v: entero(r.prueba), n: "pruebas empezadas" }] }; } });
+    var SPRO = [{ k: "pro", n: "Pro comprado", c: VERDE }, { k: "regalo", n: "Regalo", c: ACERO_OSC }];
     leyenda($("usProLey"), SPRO);
     columnas($("usPro"), { filas: ed, series: SPRO, alto: 190, llenar: true, titulo: "Equipos nuevos con Pro por día", x: porDiaX, tip: function (r) { return { t: diaLargo(r.dia), filas: SPRO.slice().reverse().map(function (s) { return { c: s.c, v: entero(r[s.k]), n: s.n }; }) }; } });
     var ue = vaciar($("usEventos"));
@@ -443,28 +498,26 @@
   }
 
   function pintarPagos(d, e) {
-    var v = ventasDe(e), usd = usdDe(v.monedas), k = vaciar($("paKpis")), mes = (e.hoy || "").slice(0, 7);
+    var v = ventasDe(e), usd = usdDe(v.monedas), k = vaciar($("paKpis")), mes = (e.hoy || "").slice(0, 7), meta = metaDe(v);
     var cl = (d.clics || []).map(function (c) { return num(c.n); }), cl30 = suma(cl);
-    kpi(k, { et: mes ? mayus(mesLargo(mes)) : "Este mes", icono: "plata", valor: plata(v.mes.bruto), sub: [dato(num(v.mes.ventas) === 1 ? "venta" : "ventas", entero(v.mes.ventas)), dato("neto", plata(v.mes.neto)), dato("mes pasado", plata(v.mesPrev.bruto))], clase: "destacada" });
-    kpi(k, { et: "Desde el inicio · te queda", icono: "tarjeta", valor: plata(usd.neto), sub: [dato("ventas", entero(usd.ventas)), dato("bruto", plata(usd.bruto))] });
-    kpi(k, { et: "Conversión · 30 días", icono: "clic", valor: porcentaje(usd.ventas30, cl30), sub: [dato("tocaron Comprar", entero(cl30)), dato("compraron", entero(usd.ventas30))] });
-    kpi(k, { et: "Reembolsos", icono: "reembolso", tono: "rojo", valor: entero(usd.reembolsos), sub: [dato("devuelto", plata(usd.devuelto)), dato("de", entero(usd.ventas) + " ventas")] });
+    $("paNeto").textContent = plata(usd.neto);
+    k.appendChild(par("Ventas", entero(usd.ventas))); k.appendChild(par("Vendido", plata(usd.bruto))); k.appendChild(par("Reembolsos", entero(usd.reembolsos)));
+    segmentada($("paDesglose"), [{ n: "Te queda", v: Math.max(0, num(usd.neto)), c: VERDE }, { n: "Comisiones", v: num(usd.comision), c: ACERO }, { n: "Reembolsos", v: num(usd.devuelto), c: COBRE }], { fmt: plata, titulo: "De todo lo vendido", totalTxt: plata(usd.bruto) });
+    var pm = vaciar($("paMes")), qm = num(v.mes.bruto) / 100 / meta, av = el("div", "avance"), ll = el("i"); $("paMesTit").textContent = "Ventas de " + (mes ? mesSolo(mes) : "este mes");
+    pm.appendChild(el("p", "cifrota", plata(v.mes.bruto))); ll.style.width = Math.min(100, qm * 100) + "%"; av.appendChild(ll); pm.appendChild(av);
+    var uh = v.dias.length && v.dias[v.dias.length - 1].dia === e.hoy ? v.dias[v.dias.length - 1] : {}, dl = el("div", "datos");
+    [["Hoy", plata(uh.bruto)], ["Te queda este mes", plata(v.mes.neto)], ["Mes pasado", plata(v.mesPrev.bruto)], ["Meta", plata(meta * 100)]].forEach(function (x) { var r = el("div"); r.appendChild(el("span", null, x[0])); r.appendChild(el("b", null, x[1])); dl.appendChild(r); }); pm.appendChild(dl);
+    Z.calendario($("paCalendario"), v.dias, { hoy: e.hoy });
     var cf = vaciar($("paCifras")); cifra(cf, "este mes", plata(v.mes.bruto)); cifra(cf, "30 días", plata(usd.bruto30)); cifra(cf, "desde el inicio", plata(usd.bruto));
-    if (v.dias.length) columnas($("paDias"), { filas: v.dias, series: [{ k: "bruto", c: CIAN }], alto: 236, llenar: true, titulo: "Ventas por día en USD", fmtEje: plataEje, x: porDiaX, tip: function (r) {
-      var f = [{ c: CIAN, v: plata(r.bruto), n: entero(r.ventas) + (num(r.ventas) === 1 ? " venta" : " ventas") }];
-      if (num(r.reembolsos)) f.push({ c: "#F87171", v: "−" + plata(r.devuelto), n: entero(r.reembolsos) + " reembolso" + (num(r.reembolsos) === 1 ? "" : "s") });
+    if (v.dias.length) columnas($("paDias"), { filas: v.dias, series: [{ k: "bruto", c: VERDE_OSC }], ultima: VERDE, alto: 220, llenar: true, titulo: "Ventas por día en USD", fmtEje: plataEje, x: porDiaX, tip: function (r) {
+      var f = [{ c: ACERO, v: plata(r.bruto), n: entero(r.ventas) + (num(r.ventas) === 1 ? " venta" : " ventas") }];
+      if (num(r.reembolsos)) f.push({ c: COBRE, v: "−" + plata(r.devuelto), n: entero(r.reembolsos) + " reembolso" + (num(r.reembolsos) === 1 ? "" : "s") });
       return { t: diaLargo(r.dia), filas: f, pie: "Comisiones del día: " + plata(r.comision) };
     } }); else vaciar($("paDias")).appendChild(vacio(null, "Todavía no hay ventas anotadas."));
-    var c7 = suma(ultimos(cl, 7)), v7 = suma(ultimos(v.dias.map(function (x) { return x.ventas; }), 7)), em = vaciar($("paEmbudo")), ec = el("div"); em.appendChild(ec);
-    embudo(ec, { n: "Tocaron «Comprar»", v: cl30, c: AZUL }, { n: "Compraron Mirage Pro", v: usd.ventas30, c: CIAN }, "compraron");
-    em.appendChild(el("p", "aviso", "Últimos 7 días: " + entero(c7) + " tocaron «Comprar» y " + entero(v7) + " compraron (" + porcentaje(v7, c7) + "). Cuenta a una persona como mucho cada 30 minutos y hasta 60 por día; los robots no cuentan."));
-    if (v.meses.length) columnas($("paMeses"), { filas: v.meses, series: [{ k: "neto", c: CIAN }], alto: 210, titulo: "Neto por mes", fmtEje: plataEje, x: function (r) { return mesCorto(r.mes); }, marcas: function (n, w) { var r = []; for (var i = n - 1; i >= 0; i -= (w < 420 ? 3 : 2)) r.push(i); return r; }, tip: function (r) { return { t: mayus(mesLargo(r.mes)), filas: [{ c: CIAN, v: plata(r.neto), n: "neto" }, { v: plata(r.bruto), n: "bruto · " + entero(r.ventas) + " ventas" }, { v: "−" + plata(num(r.comision) + num(r.devuelto)), n: "comisiones y reembolsos" }] }; } });
-    barrasH($("paDesglose"), [
-      { n: "Vendido (bruto)", v: usd.bruto, c: CIAN, txt: plata(usd.bruto) },
-      { n: "Comisiones", v: usd.comision, c: GRIS, txt: "−" + plata(usd.comision) },
-      { n: "Reembolsos", v: usd.devuelto, c: GRIS, txt: "−" + plata(usd.devuelto) },
-      { n: "Te queda (neto)", v: Math.max(0, usd.neto), c: CIAN, txt: plata(usd.neto) }
-    ], { punto: false });
+    var c7 = suma(ultimos(cl, 7)), v7 = suma(ultimos(v.dias.map(function (x) { return x.ventas; }), 7));
+    if (!e.ok) vaciar($("paEmbudo")).appendChild(vacio(null, "Sin datos de ventas por ahora.")); else Z.conversion($("paEmbudo"), cl30, usd.ventas30, "En los últimos 7 días tocaron " + entero(c7) + " y compraron " + entero(v7) + ". Una persona cuenta una vez cada 30 minutos; los robots no cuentan.");
+    if (cl.length) columnas($("paToques"), { filas: d.clics, series: [{ k: "n", c: ACERO }], ultima: CLARO, alto: 130, llenar: true, titulo: "Personas que tocaron Comprar, por día", x: porDiaX, tip: function (r) { return { t: diaLargo(r.dia), filas: [{ c: ACERO, v: entero(r.n), n: "tocaron «Comprar»" }] }; } }); else vaciar($("paToques"));
+    if (v.meses.length) columnas($("paMeses"), { filas: v.meses, series: [{ k: "neto", c: VERDE_OSC }], ultima: VERDE, alto: 220, llenar: true, titulo: "Neto por mes", fmtEje: plataEje, x: function (r) { return mesCorto(r.mes); }, marcas: function (n, w) { var r = []; for (var i = n - 1; i >= 0; i -= (w < 420 ? 3 : 2)) r.push(i); return r; }, tip: function (r) { return { t: mayus(mesLargo(r.mes)), filas: [{ c: ACERO, v: plata(r.neto), n: "neto" }, { v: plata(r.bruto), n: "bruto · " + entero(r.ventas) + " ventas" }, { v: "−" + plata(num(r.comision) + num(r.devuelto)), n: "comisiones y reembolsos" }] }; } });
     var mo = vaciar($("paMonedas")), otras = v.monedas.filter(function (m) { return m.moneda !== "USD"; });
     mo.hidden = !otras.length;
     otras.forEach(function (m) { var s = el("span"); s.appendChild(document.createTextNode(m.moneda + ": ")); s.appendChild(el("b", null, entero(m.ventas) + " ventas")); s.appendChild(document.createTextNode(" · neto " + dinero(m.neto, m.moneda))); mo.appendChild(s); });
@@ -537,42 +590,43 @@
       if (f.k === queHora) F = f;
       var b = el("button", "chip" + (f.k === queHora ? " activo" : "")); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", f.k === queHora ? "true" : "false");
       b.appendChild(ico(f.ico)); b.appendChild(document.createTextNode(f.n));
-      b.addEventListener("click", function () { queHora = f.k; pintarHorarios(datos, est()); redibujar(); });
+      b.addEventListener("click", function () { queHora = f.k; conMovimiento(function () { pintarHorarios(datos, est()); redibujar(); }); });
       sel.appendChild(b);
     });
     var h = e.horas || null, x = h ? F.de(h) : null, semana = x && x.semana ? x.semana : semanaVacia(), total = x ? num(x.total) : 0;
     var porH = horasJuntas(semana), porW = semana.map(function (r) { return suma(r); });
     var pico = porH.indexOf(Math.max.apply(null, porH)), diaF = [1, 2, 3, 4, 5, 6, 0].reduce(function (a, w) { return porW[w] > porW[a] ? w : a; }, 1);
-    $("hoTit").textContent = F.n + " · día y hora";
+    $("hoTit").textContent = "La semana, hora por hora";
     $("hoDesc").textContent = F.desc;
     var k = vaciar($("hoKpis"));
-    kpi(k, { et: "Hora pico", icono: "fuego", tono: "ambar", valor: total ? hora12(pico) : "—", sub: total ? [dato("de " + hora12(pico) + " a " + hora12(pico + 1) + ":", entero(porH[pico]) + " (" + porcentaje(porH[pico], total) + ")")] : ["Todavía sin datos"] });
-    kpi(k, { et: "Día más fuerte", icono: "semana", valor: total ? mayus(DIAS[diaF]) : "—", sub: total ? [dato("ese día:", entero(porW[diaF]) + " (" + porcentaje(porW[diaF], total) + ")")] : ["Todavía sin datos"] });
-    kpi(k, { et: "En total", icono: F.ico, valor: entero(total), sub: [F.unidad + (F.vivo && h && h.desde ? " · contando desde el " + diaCorto(h.desde) : "")] });
-    var es = vaciar($("hoEscala")); es.appendChild(el("span", null, "Menos")); [0.14, 0.35, 0.57, 0.78, 1].forEach(function (a) { var i = el("i"); i.style.background = "rgba(34,211,238," + a + ")"; es.appendChild(i); }); es.appendChild(el("span", null, "Más"));
+    k.appendChild(par("Hora pico", total ? hora12(pico) : "—", total ? el("em", null, porcentaje(porH[pico], total) + " del día") : null));
+    k.appendChild(par("Día más fuerte", total ? mayus(DIAS[diaF]) : "—", total ? el("em", null, porcentaje(porW[diaF], total) + " de la semana") : null));
+    k.appendChild(par("En total", entero(total), el("em", null, F.unidad + (F.vivo && h && h.desde ? ", desde el " + diaCorto(h.desde) : ""))));
+    $("hoAhora").textContent = "La barra verde es la hora con más movimiento.";
+    var es = vaciar($("hoEscala")); es.appendChild(el("span", null, "Menos")); [0.14, 0.35, 0.57, 0.78, 1].forEach(function (a) { var i = el("i"); i.style.background = "rgba(53,208,127," + a + ")"; es.appendChild(i); }); es.appendChild(el("span", null, "Más"));
     var hoyW = e.hoy ? new Date(e.hoy + "T12:00:00Z").getUTCDay() : -1;
     var sobre = null;
     if (!total) sobre = F.vivo && (!h || !h.desde || h.desde === e.hoy) ? ["Se empieza a llenar desde hoy", "El servidor cuenta desde ahora a qué hora pasa cada cosa (solo totales, nada de quién). Vuelve mañana para ver los primeros colores."] : ["Todavía no hay datos", F.k === "ventas" ? "Cuando entre la primera venta, aquí verás a qué hora compra la gente." : "Aún no hay nada que mostrar aquí."];
     calor($("hoCalor"), semana, { unidad: F.unidad, ahora: F.vivo && h ? { w: hoyW, h: num(h.hora) } : null, sobre: sobre, pie: F.vivo ? "Suma de los últimos 28 días" : "Suma de todo lo guardado" });
-    var filas = porH.map(function (n, i) { return { h: i, n: n }; });
-    columnas($("hoBarras"), { filas: filas, series: [{ k: "n", c: CIAN }], alto: 210, titulo: "Por hora del día", color: function (r) { return total && r.h === pico ? CIAN : CIAN_SUAVE; }, x: function (r) { return horaCorta(r.h); }, marcas: function (n, w) { var r = [], paso = w < 420 ? 6 : 3; for (var i = 0; i < 24; i += paso) r.push(i); return r; }, etiqueta: function (r) { return total && r.h === pico ? "Pico" : ""; }, tip: function (r) { return { t: mayus(rangoHora(r.h)), filas: [{ c: CIAN, v: entero(r.n), n: F.unidad + " (" + porcentaje(r.n, total) + ")" }] }; } });
+    if (total) barrasHora($("hoBarras"), porH, F.n + " por hora", F.unidad); else { registrar($("hoBarras"), function () { vaciar($("hoBarras")).appendChild(vacio(null, "Todavía no hay datos.")); }); }
   }
 
   // ---------- moderación ----------
   function pintarModeracion(d, e) {
     var r = reportesDe(e), k = vaciar($("moKpis")), rob = (d.robots || []).map(function (x) { return num(x.n); }), cu = d.cupos || {};
     var rd = r.dias.map(function (x) { return num(x.n); });
-    kpi(k, { et: "Reportes sin revisar", icono: "reporte", tono: r.estados.nuevos ? "rojo" : "verde", clase: r.estados.nuevos ? "urge" : "", valor: entero(r.estados.nuevos), sub: [dato("resueltos", entero(r.estados.resueltos)), dato("ocultos", entero(r.estados.ocultos))] });
+    var partes = el("div"); segmentada(partes, [{ n: "Nuevos", v: r.estados.nuevos, c: "#F0B03A" }, { n: "Resueltos", v: r.estados.resueltos, c: VERDE }, { n: "Ocultos", v: r.estados.ocultos, c: ACERO }], { fina: true });
+    kpi(k, { et: "Reportes sin revisar", icono: "reporte", tono: r.estados.nuevos ? "rojo" : "verde", clase: r.estados.nuevos ? "urge" : "", valor: entero(r.estados.nuevos), extra: partes });
     kpi(k, { et: "Reportes · 30 días", icono: "semana", valor: entero(r.d30), delta: delta(suma(ultimos(rd, 7)), suma(ultimos(rd, 7, 7)), "vs semana antes", true), sub: [dato("hoy", entero(r.hoy))], chispa: rd });
-    kpi(k, { et: "Robots filtrados · hoy", icono: "robot", valor: entero(rob.length ? rob[rob.length - 1] : 0), delta: rob.length > 1 ? delta(rob[rob.length - 1], rob[rob.length - 2], "vs ayer", true) : null, sub: [dato("en 30 días", entero(suma(rob)))], chispa: rob, colorChispa: PIZARRA });
+    kpi(k, { et: "Robots filtrados · hoy", icono: "robot", valor: entero(rob.length ? rob[rob.length - 1] : 0), delta: rob.length > 1 ? delta(rob[rob.length - 1], rob[rob.length - 2], "vs ayer", true) : null, sub: [dato("en 30 días", entero(suma(rob)))], chispa: rob });
     var meds = vaciar($("moTopes"));
-    medidor(meds, "IA del asistente: respuestas hoy", cu.ia ? cu.ia.n : null, cu.ia ? cu.ia.tope : 0, cu.ia ? "Cupo gratis de Workers AI; se reinicia cada día (UTC)." : "Sin dato (falta el candado o no respondió).");
-    medidor(meds, "Coverr en «Explorar»: pedidos esta hora", cu.coverr ? cu.coverr.n : null, cu.coverr ? cu.coverr.tope : 0, cu.coverr ? "El plan Demo da 50 por hora; el servidor corta antes." : "Sin dato (falta el candado o no respondió).");
-    medidor(meds, "Reportes de jugadores guardados hoy", r.hoy, r.topeDia || 300, "Los que pasen del tope se ignoran en silencio.");
+    medidor(meds, "Respuestas de la IA hoy", cu.ia ? cu.ia.n : null, cu.ia ? cu.ia.tope : 0, cu.ia ? "Cupo gratis de Workers AI; se reinicia cada día (UTC)." : "Sin dato (falta el candado o no respondió).");
+    medidor(meds, "Pedidos a Coverr en esta hora", cu.coverr ? cu.coverr.n : null, cu.coverr ? cu.coverr.tope : 0, cu.coverr ? "El plan Demo da 50 por hora; el servidor corta antes." : "Sin dato (falta el candado o no respondió).");
+    medidor(meds, "Reportes guardados hoy", r.hoy, r.topeDia || 300, "Los que pasen del tope se ignoran en silencio.");
     pintarBandeja();
-    columnas($("moDias"), { filas: r.dias, series: [{ k: "n", c: CIAN }], alto: 190, titulo: "Reportes por día", x: porDiaX, tip: function (x) { return { t: diaLargo(x.dia), filas: [{ c: CIAN, v: entero(x.n), n: "reportes" }] }; } });
-    columnas($("moRobots"), { filas: d.robots || [], series: [{ k: "n", c: PIZARRA }], alto: 190, titulo: "Robots filtrados por día", x: porDiaX, tip: function (x) { return { t: diaLargo(x.dia) + " (UTC)", filas: [{ c: PIZARRA, v: entero(x.n), n: "robots filtrados" }] }; } });
-    barrasH($("moQuien"), (d.robotsQuien || []).map(function (q) { return { n: q.k, v: q.n, c: PIZARRA }; }), { punto: false, vacio: "No llegaron robots en los últimos 7 días." });
+    columnas($("moDias"), { filas: r.dias, series: [{ k: "n", c: ACERO }], ultima: CLARO, alto: 190, titulo: "Reportes por día", x: porDiaX, tip: function (x) { return { t: diaLargo(x.dia), filas: [{ c: ACERO, v: entero(x.n), n: "reportes" }] }; } });
+    columnas($("moRobots"), { filas: d.robots || [], series: [{ k: "n", c: ACERO }], ultima: CLARO, alto: 190, titulo: "Robots filtrados por día", x: porDiaX, tip: function (x) { return { t: diaLargo(x.dia) + " (UTC)", filas: [{ c: ACERO, v: entero(x.n), n: "robots filtrados" }] }; } });
+    barrasH($("moQuien"), (d.robotsQuien || []).map(function (q) { return { n: q.k, v: q.n, c: ACERO }; }), { punto: false, vacio: "No llegaron robots en los últimos 7 días." });
   }
   function nombreEstado(x) { return x === "resuelto" ? "resueltos" : x === "oculto" ? "ocultos" : "nuevos"; }
   function pintarBandeja() {
@@ -580,7 +634,7 @@
     [["nuevos", "Nuevos"], ["resueltos", "Resueltos"], ["ocultos", "Ocultos"]].forEach(function (t) {
       var b = el("button", "tab" + (filtroRep === t[0] ? " activo" : "")); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", filtroRep === t[0] ? "true" : "false");
       b.appendChild(document.createTextNode(t[1])); b.appendChild(el("em", null, entero(r.estados[t[0]])));
-      b.addEventListener("click", function () { filtroRep = t[0]; pintarBandeja(); });
+      b.addEventListener("click", function () { filtroRep = t[0]; conMovimiento(pintarBandeja); });
       tabs.appendChild(b);
     });
     var lista = filtroRep === "ocultos" ? r.ocultosLista : r.recientes.filter(function (x) { return filtroRep === "nuevos" ? !x.estado : x.estado === "resuelto"; });
@@ -590,7 +644,7 @@
     idsTodos = ids;
     if (!lista.length) caja.appendChild(vacio(filtroRep === "nuevos" ? "Nada pendiente" : "Nada aquí", filtroRep === "nuevos" ? "No hay reportes nuevos de los jugadores." : filtroRep === "resueltos" ? "Todavía no marcaste reportes como resueltos." : "No hay reportes ocultos."));
     lista.slice(0, 60).forEach(function (x) {
-      var it = el("article", "rep" + (x.estado ? " " + x.estado : "")), cab = el("div", "rep-cab");
+      var it = el("article", "rep" + (x.estado ? " " + x.estado : "")); it.setAttribute("data-r", x.id); var cab = el("div", "rep-cab");
       var chip = el("span", "rep-juego"); chip.appendChild(ico("juego")); chip.appendChild(document.createTextNode(nombreJuego(x.j))); cab.appendChild(chip);
       var es = el("span", "rep-est " + (x.estado || "nuevo")); es.appendChild(ico(x.estado === "resuelto" ? "check" : x.estado === "oculto" ? "ocultar" : "reporte")); es.appendChild(document.createTextNode(x.estado === "resuelto" ? "Resuelto" : x.estado === "oculto" ? "Oculto" : "Nuevo")); cab.appendChild(es);
       cab.appendChild(el("span", "rep-meta", [x.v ? "v" + x.v : "", x.d, x.l ? "idioma " + x.l : ""].filter(Boolean).join(" · ")));
@@ -671,17 +725,14 @@
   }
 
   function pintarJuegos(d, e) {
-    var jg = juegosDe(e), rp = reportesDe(e), k = vaciar($("juKpis")), sk = 0;
+    var jg = juegosDe(e), rp = reportesDe(e), sk = 0;
     rp.porJuego.forEach(function (x) { if (x.j === "shadow-katana") sk = num(x.n); });
-    kpi(k, { et: "Ganado en total", icono: "plata", tono: "verde", valor: plata(jg.total), sub: [dato("portales", entero(Object.keys(jg.porPortal).filter(function (p) { return num(jg.porPortal[p]); }).length))], clase: "destacada" });
-    kpi(k, { et: "Últimos 30 días", icono: "semana", valor: plata(jg.d30) });
-    kpi(k, { et: "Pagos anotados", icono: "tarjeta", valor: entero(jg.cuantos != null ? jg.cuantos : jg.ingresos.length), ir: "pagos" });
-    kpi(k, { et: "Reportes · 30 días", icono: "reporte", valor: entero(sk), sub: [dato("sin revisar", entero(rp.estados.nuevos))], ir: "moderacion" });
+    pintarKatana($("juKatana"), jg, [par("Últimos 30 días", plata(jg.d30)), par("Pagos anotados", entero(jg.cuantos != null ? jg.cuantos : jg.ingresos.length)), par("Reportes en 30 días", entero(sk)), par("Sin revisar", entero(rp.estados.nuevos))]);
     var mes = (e.hoy || new Date().toISOString()).slice(0, 7), y = num(mes.slice(0, 4)), m = num(mes.slice(5, 7)), meses = [], por = {};
     jg.meses.forEach(function (x) { por[x.mes] = x; });
     for (var i = 11; i >= 0; i--) { var dt = new Date(Date.UTC(y, m - 1 - i, 15)), key = dt.toISOString().slice(0, 7); meses.push({ mes: key, c: por[key] ? por[key].centavos : 0, n: por[key] ? por[key].n : 0 }); }
-    columnas($("juMeses"), { filas: meses, series: [{ k: "c", c: "#4ADE80" }], alto: 210, llenar: true, titulo: "Ganancias de los juegos por mes", fmtEje: plataEje, x: function (r) { return mesCorto(r.mes); }, marcas: function (n, w) { var r = []; for (var i = n - 1; i >= 0; i -= (w < 420 ? 3 : 2)) r.push(i); return r; }, tip: function (r) { return { t: mayus(mesLargo(r.mes)), filas: [{ c: "#4ADE80", v: plata(r.c), n: entero(r.n) + (r.n === 1 ? " pago" : " pagos") }] }; } });
-    barrasH($("juPortales"), Object.keys(PORTALES).filter(function (p) { return num(jg.porPortal[p]); }).sort(function (a, b) { return num(jg.porPortal[b]) - num(jg.porPortal[a]); }).map(function (p) { return { n: PORTALES[p], v: jg.porPortal[p], c: "#4ADE80", txt: plata(jg.porPortal[p]) }; }), { punto: false, vacio: "Todavía no has anotado pagos de los portales." });
+    columnas($("juMeses"), { filas: meses, series: [{ k: "c", c: VERDE_OSC }], ultima: VERDE, alto: 210, llenar: true, titulo: "Ganancias de los juegos por mes", fmtEje: plataEje, x: function (r) { return mesCorto(r.mes); }, marcas: function (n, w) { var r = []; for (var i = n - 1; i >= 0; i -= (w < 420 ? 3 : 2)) r.push(i); return r; }, tip: function (r) { return { t: mayus(mesLargo(r.mes)), filas: [{ c: ACERO, v: plata(r.c), n: entero(r.n) + (r.n === 1 ? " pago" : " pagos") }] }; } });
+    barrasH($("juPortales"), Object.keys(PORTALES).filter(function (p) { return num(jg.porPortal[p]); }).sort(function (a, b) { return num(jg.porPortal[b]) - num(jg.porPortal[a]); }).map(function (p) { return { n: PORTALES[p], v: jg.porPortal[p], c: VERDE, txt: plata(jg.porPortal[p]) }; }), { punto: false, vacio: "Todavía no has anotado pagos de los portales." });
     var ju = vaciar($("juUltimos"));
     if (jg.ingresos.length) {
       var tu = el("div", "seg-t"); tu.appendChild(el("span", null, "Últimos pagos anotados")); ju.appendChild(tu);
@@ -701,7 +752,13 @@
     });
   }
 
+  function seccionDe(v) { return document.querySelector('.vista[data-v="' + v + '"]'); }
+  /** Hace un cambio dentro de la sección que se ve y anima solo lo que cambió. */
+  function conMovimiento(f) { var s = mostrada && seccionDe(mostrada), a = M && s ? M.foto(s) : null; f(); if (a) M.cambios(s, a); }
   function pintar() {
+    if (mostrada === vista) conMovimiento(pintarTodo); else pintarTodo();
+  }
+  function pintarTodo() {
     dibujos = []; ocultarTip();
     var d = datos, e = est();
     $("hora").textContent = "Actualizado " + new Date(d.ahora * 1000).toLocaleTimeString("es-CO", { timeZone: "America/Bogota", hour: "numeric", minute: "2-digit" });
@@ -722,13 +779,21 @@
     document.title = TITULOS[v] + " · Panel · Mirage Wallpapers";
     if (!quieto) window.scrollTo(0, 0);
     redibujar();
+    if (!datos || $("app").hidden || mostrada === v) return;
+    var orden = Object.keys(TITULOS), dir = mostrada === null || orden.indexOf(v) > orden.indexOf(mostrada) ? 1 : -1; mostrada = v;
+    if (M) { M.menu(); M.seccion(seccionDe(v), dir, espera0); } espera0 = 0;
   }
   window.addEventListener("hashchange", function () { irA(location.hash.slice(1)); });
 
-  function mostrar(cual) { $("entrar").hidden = cual !== "entrar"; $("app").hidden = cual !== "panel"; if (cual === "entrar") setTimeout(function () { $("codigo").focus(); }, 0); }
-  function salir(msg) { try { sessionStorage.removeItem(CLAVE); } catch (e) {} datos = null; $("codigo").value = ""; $("error").textContent = msg || ""; mostrar("entrar"); }
+  function mostrar(cual) {
+    var ent = $("entrar"), app = $("app");
+    if (M && cual === "panel" && !ent.hidden && app.hidden) { app.hidden = false; espera0 = M.abrir(ent, app, aMano); return; }
+    if (M && cual === "entrar") M.volver(ent);
+    ent.hidden = cual !== "entrar"; app.hidden = cual !== "panel"; if (cual === "entrar") setTimeout(function () { $("codigo").focus(); }, 0);
+  }
+  function salir(msg) { mostrada = null; $("entrar").classList.remove("vuelve"); if (msg && M) M.no($("entrar")); try { sessionStorage.removeItem(CLAVE); } catch (e) {} datos = null; $("codigo").value = ""; $("error").textContent = msg || ""; mostrar("entrar"); }
   function cargar(code, desdeLogin) {
-    var b1 = $("btnEntrar"), b2 = $("actualizar"); b1.disabled = b2.disabled = true; $("error").textContent = "";
+    var b1 = $("btnEntrar"), b2 = $("actualizar"); b1.disabled = b2.disabled = true; $("error").textContent = ""; $("entrar").classList.add("cargando"); b2.classList.add("girando"); var desde = Date.now();
     return fetch("/panel/datos", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code }), cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { st: r.status, j: j }; }); })
       .then(function (x) {
@@ -739,7 +804,10 @@
         datos = x.j; mostrar("panel"); pintar();
       })
       .catch(function () { if (datos) aviso("Sin conexión. Prueba otra vez."); else $("error").textContent = "Sin conexión. Prueba otra vez."; })
-      .then(function () { b1.disabled = b2.disabled = false; });
+      .then(function () {
+        b1.disabled = b2.disabled = false; $("entrar").classList.remove("cargando"); if (!datos) $("entrar").classList.remove("vuelve");
+        setTimeout(function () { b2.classList.remove("girando"); }, Math.max(0, 600 - (Date.now() - desde)));   // que alcance a dar una vuelta
+      });
   }
   function enviarIngreso(ruta, cuerpo) {
     var c = codigo(); if (!c) { salir(); return; }
@@ -760,14 +828,33 @@
   $("btnIrAnotar").addEventListener("click", function () { location.hash = "pagos"; setTimeout(function () { $("cardJuegos").scrollIntoView({ behavior: "smooth", block: "start" }); $("inMonto").focus({ preventScroll: true }); }, 60); });
   try { $("inFecha").value = new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" }); } catch (e) {}
 
+  // la meta del mes
+  $("metaMenos").addEventListener("click", function () { moverMeta(-1); });
+  $("metaMas").addEventListener("click", function () { moverMeta(1); });
+  $("inMeta").addEventListener("change", function () { var m = num(this.value.replace(/[^0-9]/g, "")); this.blur(); guardarMeta(m); });
+  $("inMeta").addEventListener("keydown", function (ev) { if (ev.key === "Enter") this.blur(); });
+
+  // esconder los montos, para mostrar el panel sin mostrar la plata
+  function pintarOjo() { var b = $("btnOjo"); b.setAttribute("aria-pressed", oculto ? "true" : "false"); b.title = oculto ? "Mostrar los montos" : "Ocultar los montos"; b.setAttribute("aria-label", b.title); vaciar(b).appendChild(ico(oculto ? "ocultar" : "ver")); }
+  $("btnOjo").addEventListener("click", function () { oculto = !oculto; try { if (oculto) localStorage.setItem(CLAVE_OJO, "1"); else localStorage.removeItem(CLAVE_OJO); } catch (e) {} pintarOjo(); if (datos) pintar(); });
+  pintarOjo();
+
+  // la gráfica principal en pantalla completa: para dejarla puesta en una pantalla; ahí se actualiza solo cada 5 minutos
+  var bp = $("btnPantalla"); bp.hidden = !(document.fullscreenEnabled && $("principal").requestFullscreen);
+  bp.addEventListener("click", function () { if (document.fullscreenElement) document.exitFullscreen(); else { var p = $("principal").requestFullscreen(); if (p && p.catch) p.catch(function () { aviso("Tu navegador no dejó ponerlo en pantalla completa."); }); } });
+  document.addEventListener("fullscreenchange", function () {
+    var on = !!document.fullscreenElement; bp.title = on ? "Salir de pantalla completa" : "Pantalla completa"; bp.setAttribute("aria-label", bp.title);
+    clearInterval(latido); latido = on ? setInterval(function () { var c = codigo(); if (c) cargar(c, false); }, 300000) : null; redibujar();
+  });
+
   var espera = null;
   window.addEventListener("resize", function () { clearTimeout(espera); espera = setTimeout(redibujar, 150); });
-  $("btnEntrar").addEventListener("click", function () { var c = $("codigo").value.trim(); if (c) cargar(c, true); else $("error").textContent = "Escribe tu código."; });
+  $("btnEntrar").addEventListener("click", function () { var c = $("codigo").value.trim(); aMano = true; if (c) cargar(c, true); else { $("error").textContent = "Escribe tu código."; if (M) M.no($("entrar")); } });
   $("codigo").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("btnEntrar").click(); });
   $("actualizar").addEventListener("click", function () { var c = codigo(); if (c) cargar(c, false); else salir(); });
   $("salir").addEventListener("click", function () { salir(""); });
   vista = TITULOS[location.hash.slice(1)] ? location.hash.slice(1) : "resumen";
   var guardado = codigo();
   mostrar("entrar");
-  if (guardado) { $("codigo").value = guardado; cargar(guardado, true); }
+  if (guardado) { $("codigo").value = guardado; $("entrar").classList.add("vuelve"); cargar(guardado, true); }
 })();

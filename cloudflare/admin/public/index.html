@@ -1,33 +1,32 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0A0B0B">
 <title>Panel · Mirage Wallpapers</title>
+<link rel="icon" type="image/webp" href="/recursos/img/icono.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/recursos/panel.css?v=2">
-<link rel="stylesheet" href="/recursos/mirage.css?v=2"></head>
+<link rel="stylesheet" href="/recursos/estilo.css?v=3"></head>
 <body>
 <div id="tip" class="tip" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <main id="entrar" class="login" hidden>
-  <div class="login-luz" aria-hidden="true"></div>
-  <div class="card login-caja">
-    <span class="login-logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M3 18.5 8.5 10l4 5.5 2.8-3.8L21 18.5"/><path d="M16.5 4.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></span>
-    <h1>Tu código de dueño</h1>
-    <p class="nota">Se guarda solo en esta pestaña y se borra al cerrarla.</p>
-    <div class="campo-codigo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5h10a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18v-5A2.5 2.5 0 0 1 7 10.5z"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><input id="codigo" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128" placeholder="Código de dueño" aria-label="Tu código de dueño"></div>
-    <button id="btnEntrar" class="btn prim grande" type="button">Entrar</button>
+  <div class="lago" aria-hidden="true"></div>
+  <div class="login-caja">
+    <h1>Panel de Mirage</h1>
+    <label for="codigo">Código de dueño</label>
+    <div class="login-fila">
+      <input id="codigo" class="control" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128">
+      <button id="btnEntrar" class="btn prim" type="button">Entrar</button>
+    </div>
     <p id="error" class="error" role="alert"></p>
-    <p class="login-pie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/></svg>Panel privado · solo habla con tu servidor</p>
+    <p class="nota">El código se guarda solo en esta pestaña y se borra al cerrarla.</p>
   </div>
 </main>
 <div id="app" class="app" hidden>
   <aside class="lado">
-    <div class="marca"><span class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M3 18.5 8.5 10l4 5.5 2.8-3.8L21 18.5"/><path d="M16.5 4.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></span><div><b>Mirage<small>Panel del dueño</small></b></div></div>
+    <div class="marca"><img class="logo" src="/recursos/img/icono.webp" width="40" height="40" alt=""><span>Mirage</span></div>
     <nav class="nav" id="nav" aria-label="Secciones del panel">
-      <p class="nav-t">Panel</p>
       <a href="#resumen" data-v="resumen" title="Resumen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><path d="M15.5 3.5h3a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2z"/><path d="M15.5 11.5h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><path d="M5.5 14.5h3a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z"/></svg><span>Resumen</span></a>
       <a href="#usuarios" data-v="usuarios" title="Usuarios"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4"/><path d="M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><span>Usuarios</span></a>
       <a href="#pagos" data-v="pagos" title="Pagos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 16V8A2.5 2.5 0 0 1 5 5.5z"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg><span>Pagos</span></a>
@@ -35,42 +34,52 @@
       <a href="#moderacion" data-v="moderacion" title="Moderación"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><span class="largo">Moderación</span><span class="corto">Moderar</span><em id="badgeMod" class="badge" hidden></em></a>
       <a href="#juegos" data-v="juegos" title="Juegos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.5h9a5.5 5.5 0 0 1 0 11c-1.6 0-2.4-1-3-2h-3c-.6 1-1.4 2-3 2a5.5 5.5 0 0 1 0-11z"/><path d="M7.5 10v4M5.5 12h4"/><path d="M15.5 11h.01M17.5 13h.01"/></svg><span>Juegos</span></a>
     </nav>
-    <p class="lado-pie"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/></svg><span>Todo es anónimo: solo cuentas, sin IPs ni ids en claro. Horas de Colombia. <a href="/clasico">Panel clásico</a></span></p>
+    <p class="lado-pie"><a href="/clasico">Panel clásico</a></p>
   </aside>
   <div class="contenido">
     <header class="barra">
-      <div class="marca-movil"><span class="logo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M3 18.5 8.5 10l4 5.5 2.8-3.8L21 18.5"/><path d="M16.5 4.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></span><span>Panel de Mirage</span></div>
+      <div class="marca-movil"><img class="logo" src="/recursos/img/icono.webp" width="40" height="40" alt=""><span>Mirage</span></div>
       <span id="hora" class="hora"></span>
+      <button id="btnOjo" class="btn cuadrado" type="button"></button>
       <button id="actualizar" class="btn" type="button" title="Actualizar" aria-label="Actualizar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1L20.5 8.5"/><path d="M20.5 3.5v5h-5"/></svg><span class="txt">Actualizar</span></button>
       <button id="salir" class="btn" type="button" title="Salir" aria-label="Salir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20.5H5.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2H9"/><path d="m15.5 16.5 4.5-4.5-4.5-4.5"/><path d="M20 12H9"/></svg><span class="txt">Salir</span></button>
     </header>
     <p id="alerta" class="alerta" role="alert" hidden></p>
 
     <section class="vista" data-v="resumen" aria-labelledby="t-resumen">
-      <header class="sec-cab"><span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M3 18.5 8.5 10l4 5.5 2.8-3.8L21 18.5"/><path d="M16.5 4.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></span><h1 class="titulo" id="t-resumen">Resumen<small>Mirage Wallpapers y Shadow Katana de un vistazo. Toca una tarjeta para ver el detalle.</small></h1></header>
-      <div class="kpis" id="resKpis"></div>
+      <h1 class="titulo" id="t-resumen">Resumen</h1>
+      <div class="principal" id="principal">
+        <div class="pr-botones"><div class="tabs" id="resRango" role="group" aria-label="Periodo de la gráfica"></div><button id="btnPantalla" class="btn cuadrado" type="button" title="Pantalla completa" aria-label="Pantalla completa" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <div id="resPrincipal"></div>
+        <div class="medidas" id="resMedidas" role="group" aria-label="Qué muestra la gráfica"></div>
+      </div>
+      <div class="fila c2">
+        <div class="card" id="cardMeta"><div class="card-cab"><h3 id="metaTit">Meta del mes</h3><div class="meta-ed"><label for="inMeta">Meta en USD</label><button id="metaMenos" class="btn cuadrado" type="button" aria-label="Bajar la meta">−</button><input id="inMeta" class="control" inputmode="numeric" autocomplete="off" maxlength="7"><button id="metaMas" class="btn cuadrado" type="button" aria-label="Subir la meta">+</button></div></div><div id="resMeta"></div></div>
+        <div class="card"><h3>Por revisar</h3><div class="pends" id="resPend"></div></div>
+      </div>
       <div class="fila c84">
-        <div class="card estira"><div class="card-cab"><div><h3>Usuarios activos por día</h3><p class="nota" id="resUsoNota">Últimos 30 días, por plataforma</p></div><div class="cab-der"><div class="leyenda" id="resLey"></div><div class="tabs rango" id="resRango" role="group" aria-label="Periodo de la gráfica"></div></div></div><div class="graf" id="resUso"></div></div>
-        <div class="card"><div class="card-cab"><div><h3>Lo último</h3><p class="nota">Ventas, reportes y pagos de los juegos</p></div></div><div class="feed" id="resFeed"></div></div>
+        <div class="card"><div class="card-cab"><h3>Dónde usan Mirage</h3><div class="cab-num" id="resAp7"></div></div><div class="aparatos" id="resAparatos"></div></div>
+        <div class="card"><h3>Lo último</h3><div class="feed" id="resFeed"></div></div>
       </div>
-      <div class="fila c3">
-        <div class="card"><h3>Plataformas</h3><p class="nota">Cómo se reparten los usuarios</p><div id="resPlat"></div></div>
-        <div class="card"><h3>Embudo de compra</h3><p class="nota">Últimos 30 días</p><div id="resEmbudo"></div></div>
-        <div class="card"><h3>Para revisar</h3><p class="nota">Lo que pide tu atención hoy</p><div class="pends" id="resPend"></div></div>
+      <div class="marcas" id="resMarcas"></div>
+      <div class="fila c84">
+        <div class="card estira"><div class="card-cab"><h3>A qué hora abren la app</h3><a class="btn chico" href="#horarios">Ver horarios</a></div><div class="graf" id="resHoras"></div></div>
+        <div class="card"><div class="card-cab"><h3>Conversión</h3><span class="nota">30 días</span></div><div id="resConv"></div></div>
       </div>
+      <a class="katana" href="#juegos" id="resKatana"></a>
     </section>
 
     <section class="vista" data-v="usuarios" aria-labelledby="t-usuarios" hidden>
-      <header class="sec-cab"><span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M9 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4"/><path d="M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span><h1 class="titulo" id="t-usuarios">Usuarios<small>Quién usa Mirage cada día, en qué plataforma y con qué versión</small></h1></header>
-      <div class="kpis k4" id="usKpis"></div>
+      <h1 class="titulo" id="t-usuarios">Usuarios</h1>
+      <div class="card garaje"><div class="llaves" id="usKpis" role="group" aria-label="Periodo de los aparatos"></div><div class="aparatos grandes" id="usAparatos"></div></div>
       <div class="card">
         <div class="card-cab"><div><h3>Usuarios activos por día</h3><p class="nota" id="usUsoNota">Últimos 30 días. Cada instalación cuenta una vez por día.</p></div><div class="cab-der"><div class="leyenda" id="usLey"></div><div class="tabs rango" id="usRango" role="group" aria-label="Periodo de la gráfica"></div></div></div>
         <div class="graf" id="usUso"></div>
         <details><summary>Ver como tabla</summary><div class="tabla"><table id="tablaUso"></table></div></details>
       </div>
       <div class="fila c2">
-        <div class="card"><h3>Instalaciones nuevas por día</h3><p class="nota">Primera vez que una instalación manda su uso</p><div class="graf" id="usNuevos"></div></div>
-        <div class="card"><div class="card-cab"><div><h3>Pruebas gratis por día</h3><p class="nota">Pruebas de 3 días empezadas</p></div><div class="cifras" id="usPruebasCif"></div></div><div class="graf" id="usPruebas"></div></div>
+        <div class="card"><h3>Instalaciones nuevas por día</h3><p class="nota">La barra blanca es hoy.</p><div class="graf" id="usNuevos"></div></div>
+        <div class="card"><div class="card-cab"><div><h3>Pruebas gratis por día</h3><p class="nota">La barra blanca es hoy.</p></div><div class="cifras" id="usPruebasCif"></div></div><div class="graf" id="usPruebas"></div></div>
       </div>
       <div class="fila c2">
         <div class="card estira"><div class="card-cab"><div><h3>Equipos nuevos con Pro por día</h3><p class="nota">Comprado o regalado</p></div><div class="leyenda" id="usProLey"></div></div><div class="graf" id="usPro"></div></div>
@@ -81,15 +90,18 @@
     </section>
 
     <section class="vista" data-v="pagos" aria-labelledby="t-pagos" hidden>
-      <header class="sec-cab"><span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5.5h14a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 16V8A2.5 2.5 0 0 1 5 5.5z"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg></span><h1 class="titulo" id="t-pagos">Pagos<small>Ventas de Mirage Pro y lo que pagan los portales de juegos</small></h1></header>
-      <div class="kpis k4" id="paKpis"></div>
-      <div class="fila c84">
-        <div class="card estira"><div class="card-cab"><div><h3>Ventas por día</h3><p class="nota">Lo vendido en USD, últimos 30 días</p></div><div class="cifras" id="paCifras"></div></div><div class="graf" id="paDias"></div></div>
-        <div class="card"><h3>Tocaron «Comprar» y compraron</h3><p class="nota">Últimos 30 días</p><div id="paEmbudo"></div></div>
+      <h1 class="titulo" id="t-pagos">Pagos</h1>
+      <div class="caja-pagos">
+        <div class="card"><h3>Lo que te ha quedado</h3><p class="nota">Desde el inicio, ya sin comisiones ni reembolsos</p><p class="cifrota gigante" id="paNeto"></p><div id="paDesglose"></div><div class="pares" id="paKpis"></div><div class="mon" id="paMonedas" hidden></div></div>
+        <div class="card"><h3 id="paMesTit">Ventas del mes</h3><div id="paMes"></div></div>
       </div>
       <div class="fila c2">
-        <div class="card"><h3>Neto por mes</h3><p class="nota">Lo que te queda, últimos 12 meses (USD)</p><div class="graf" id="paMeses"></div></div>
-        <div class="card"><h3>De lo bruto a lo que te queda</h3><p class="nota">Desde el inicio (USD)</p><div id="paDesglose"></div><div class="mon" id="paMonedas" hidden></div></div>
+        <div class="card"><div class="card-cab"><h3>Calendario de ventas</h3><span class="nota">Más verde, más ventas</span></div><div id="paCalendario"></div></div>
+        <div class="card estira"><div class="card-cab"><h3>Conversión</h3><span class="nota">30 días</span></div><div id="paEmbudo"></div><div class="seg-t"><span>Tocaron «Comprar» cada día</span></div><div class="graf" id="paToques"></div></div>
+      </div>
+      <div class="fila c2">
+        <div class="card estira"><div class="card-cab"><div><h3>Ventas por día</h3><p class="nota">En USD. La barra más clara es hoy.</p></div><div class="cifras" id="paCifras"></div></div><div class="graf" id="paDias"></div></div>
+        <div class="card estira"><h3>Lo que te queda por mes</h3><p class="nota">En USD, sin comisiones ni reembolsos. La barra más clara es este mes.</p><div class="graf" id="paMeses"></div></div>
       </div>
       <div class="card">
         <div class="card-cab"><div><h3>Movimientos recientes</h3><p class="nota">Ventas y reembolsos que avisó la tienda</p></div></div>
@@ -112,23 +124,21 @@
     </section>
 
     <section class="vista" data-v="horarios" aria-labelledby="t-horarios" hidden>
-      <header class="sec-cab"><span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z"/><path d="M12 7.5V12l3 2"/></svg></span><h1 class="titulo" id="t-horarios">Horarios<small>A qué hora pasan las cosas, en hora de Colombia (UTC−5)</small></h1></header>
+      <h1 class="titulo" id="t-horarios">Horarios</h1>
       <div class="chips" id="hoSel" role="tablist" aria-label="Qué ver"></div>
-      <div class="kpis" id="hoKpis"></div>
-      <div class="card">
-        <div class="card-cab"><div><h3 id="hoTit">Día y hora</h3><p class="nota" id="hoDesc"></p></div><div class="escala" id="hoEscala"></div></div>
-        <div class="graf" id="hoCalor"></div>
-      </div>
-      <div class="card">
-        <div class="card-cab"><div><h3>Por hora del día</h3><p class="nota">Todos los días juntos. La barra clara es la hora pico.</p></div></div>
-        <div class="graf" id="hoBarras"></div>
+      <div class="fila c2 ho">
+        <div class="card estira"><h3>Un día completo</h3><p class="nota" id="hoAhora"></p><div class="graf" id="hoBarras"></div></div>
+        <div class="card"><div class="card-cab"><div><h3 id="hoTit">Día y hora</h3><p class="nota" id="hoDesc"></p></div><div class="escala" id="hoEscala"></div></div>
+          <div class="graf" id="hoCalor"></div>
+          <div class="pares" id="hoKpis"></div>
+        </div>
       </div>
     </section>
 
     <section class="vista" data-v="moderacion" aria-labelledby="t-moderacion" hidden>
-      <header class="sec-cab"><span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h1 class="titulo" id="t-moderacion">Moderación<small>Reportes de los jugadores, robots filtrados y los topes que frenan el abuso</small></h1></header>
+      <h1 class="titulo" id="t-moderacion">Moderación</h1>
       <div class="kpis" id="moKpis"></div>
-      <div class="card"><div class="card-cab"><div><h3>Topes contra el abuso</h3><p class="nota">Lo gastado de cada tope. Al llegar al tope, el servidor frena solo y las apps siguen funcionando.</p></div></div><div class="meds tres" id="moTopes"></div></div>
+      <div class="card"><div class="card-cab"><div><h3>Topes contra el abuso</h3><p class="nota">Si alguno se llena, el servidor frena solo y las apps siguen funcionando.</p></div></div><div class="meds tres" id="moTopes"></div></div>
       <div class="card">
         <div class="card-cab"><div><h3>Reportes de los jugadores</h3><p class="nota">Los escriben desconocidos desde el juego: se muestran como texto, sin enlaces.</p></div></div>
         <div class="bandeja-cab"><div class="tabs" id="moTabs" role="tablist" aria-label="Filtrar reportes"></div><button id="btnTodos" class="btn chico ok" type="button" hidden></button></div>
@@ -145,10 +155,10 @@
     </section>
 
     <section class="vista" data-v="juegos" aria-labelledby="t-juegos" hidden>
-      <header class="sec-cab"><span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M7.5 6.5h9a5.5 5.5 0 0 1 0 11c-1.6 0-2.4-1-3-2h-3c-.6 1-1.4 2-3 2a5.5 5.5 0 0 1 0-11z"/><path d="M7.5 10v4M5.5 12h4"/><path d="M15.5 11h.01M17.5 13h.01"/></svg></span><h1 class="titulo" id="t-juegos">Juegos<small>Shadow Katana y los que vengan: lo que pagan los portales y lo que dicen los jugadores</small></h1></header>
-      <div class="kpis k4" id="juKpis"></div>
+      <h1 class="titulo" id="t-juegos">Juegos</h1>
+      <div class="katana grande" id="juKatana"></div>
       <div class="fila c2">
-        <div class="card estira"><h3>Ganancias por mes</h3><p class="nota">Pagos anotados, últimos 12 meses (USD)</p><div class="graf" id="juMeses"></div></div>
+        <div class="card estira"><h3>Ganancias por mes</h3><p class="nota">Pagos anotados en USD. La barra más clara es este mes.</p><div class="graf" id="juMeses"></div></div>
         <div class="card"><h3>Por portal</h3><p class="nota">Todo lo anotado</p><div id="juPortales"></div><div id="juUltimos"></div></div>
       </div>
       <div class="fila c2">
@@ -160,5 +170,8 @@
     <p class="pie" id="pie"></p>
   </div>
 </div>
-<script src="/recursos/panel.js?v=2" defer></script>
+<script src="/recursos/piezas.js?v=3" defer></script>
+<script src="/recursos/animar.js?v=1" defer></script>
+<script src="/recursos/panel.js?v=5" defer></script>
+<script src="/recursos/entrada.js?v=1" defer></script>
 </body></html>
