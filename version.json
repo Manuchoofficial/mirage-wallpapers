@@ -1,23 +1,23 @@
 {
- "version": "4.5.2",
- "fecha": "2026-12-20",
+ "version": "4.6.0",
+ "fecha": "2026-12-22",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.2/Mirage-Wallpapers.dmg",
-  "sha256": "9873bcf4e3b3c8da3ba5f8f633eddb6d50a5c62136e823cc9d3eebaa45e0b2da",
-  "firma": "k3Eq27OL2dCMsnvydKNzlZq7osBeMh0noYD+qQCzyI24aq3D8Eojhqu5XdM+TXdnbSzKsgPVtCqrd3Qccjr9Ew=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.0/Mirage-Wallpapers.dmg",
+  "sha256": "6d587b281fbbc820ba31da2fa46bde3cd66bc69620ddbea0b37633f0759064a8",
+  "firma": "cxPja8RnmYberZcec7Z1p42fytxFgBqaXf1XI8ymKDydc8R9LX+OJjaHiIPFftNXKZdIYfTD9yCYkvRmEi1Hiw=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.2/Mirage-Wallpapers.exe",
-  "sha256": "4f337d11566ab26e353f087c2f538f8d9003c55123600d091b9901c5bffa0139",
-  "firma": "zCgNWic50+HElKoHu8EXz6DwIzpJWfVmbTR+MJeGrlYf5atW4zG4cCLin0y1P4WpXWmMTlvRz19P0fiEp4MDEA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.0/Mirage-Wallpapers.exe",
+  "sha256": "100d07e63d49f7bec7e22f7425f9e42294b801db6bf14c0941a3f97549271305",
+  "firma": "hHQsrqexxpRpPd/vKOGMt7E4MY/CWB9UePtYhhmAjlyYbiU3I2tnzh8EkYTXNfbB1ZrlSBirDNcWcmVRbjSMHQ=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.5.2/Mirage-Wallpapers.apk",
-  "sha256": "28670a0df9ef975f2d1fd2e5b1999397ce8db0fb006379c44e84790f1ae7a5ee",
-  "firma": "ma1DmuG2yRlfBMfA3aqNuUNlCvD7aVGObWBVN2Y+DEIs31arHoP905IEIRMeKoR2Tvc3rBWOuzu5VXGoz4gYsw=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.0/Mirage-Wallpapers.apk",
+  "sha256": "c9d08d30dbd2899672ca62c96741685a3c3007b01eda5a6e0f33b8484c576bd0",
+  "firma": "IwweP2U6tKlGH5Ym8BIMcX8+8vRLSh4EYqEPgf8KLlvsW9iB4CYVTsUoY94bWOtvaJwiU4O3XgNYVV23cPQ2ZA=="
  },
  "notas": {
-  "es": "Mirage Pro ahora se compra en Ko-fi y el código llega por correo al instante (los de Payhip siguen valiendo). Regalar Mirage Pro muestra qué equipos usan cada regalo. En Windows, Explorar ya no se traba con fondos .zip de Wallpaper Engine.",
-  "en": "Mirage Pro is now sold on Ko-fi and your code arrives by email right away (Payhip codes still work). Gift Mirage Pro now shows which devices use each gift. On Windows, Explore no longer gets stuck on Wallpaper Engine .zip wallpapers."
+  "es": "Android con diseño nuevo: Originales a pantalla completa con la perilla del sol. Prueba gratuita de 1 día, un código Pro para 1 Mac, 1 PC, 1 celular y 1 navegador, y la marca dice «versión gratuita».",
+  "en": "New Android design: full-screen Originals with the sun dial. 1-day free trial, one Pro code for 1 Mac, 1 PC, 1 phone and 1 browser, and the watermark now says “free version”."
  }
 }
