@@ -1,23 +1,23 @@
 {
- "version": "4.6.0",
- "fecha": "2026-12-22",
+ "version": "4.6.1",
+ "fecha": "2026-12-23",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.0/Mirage-Wallpapers.dmg",
-  "sha256": "6d587b281fbbc820ba31da2fa46bde3cd66bc69620ddbea0b37633f0759064a8",
-  "firma": "cxPja8RnmYberZcec7Z1p42fytxFgBqaXf1XI8ymKDydc8R9LX+OJjaHiIPFftNXKZdIYfTD9yCYkvRmEi1Hiw=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.1/Mirage-Wallpapers.dmg",
+  "sha256": "ed70b741290a81a45bea179c868d4e8a4adef5d1b74f45c7c8d90d44b5e64ec5",
+  "firma": "KSL/Uw0ZhU2XW9NYV0/JpS2cjdtqXFBDoMQ/zRLFfRTT6Y/WTi5ZYXK8PWInSBX00JYvfYdN0phzdMr2BDcWDQ=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.0/Mirage-Wallpapers.exe",
-  "sha256": "100d07e63d49f7bec7e22f7425f9e42294b801db6bf14c0941a3f97549271305",
-  "firma": "hHQsrqexxpRpPd/vKOGMt7E4MY/CWB9UePtYhhmAjlyYbiU3I2tnzh8EkYTXNfbB1ZrlSBirDNcWcmVRbjSMHQ=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.1/Mirage-Wallpapers.exe",
+  "sha256": "aa468336e46ece4dac8425345efe7eebbbfb23c749b703ca4b26c33da9f414be",
+  "firma": "tnROfpasylnoWSGvGJPONbgGWuZ9Vnc9gUuztF3YxE+gkbyXj/b7W5rXpmT6A7/3Uw0sgSroZ2+T+ubLeqDr6g=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.0/Mirage-Wallpapers.apk",
-  "sha256": "c9d08d30dbd2899672ca62c96741685a3c3007b01eda5a6e0f33b8484c576bd0",
-  "firma": "IwweP2U6tKlGH5Ym8BIMcX8+8vRLSh4EYqEPgf8KLlvsW9iB4CYVTsUoY94bWOtvaJwiU4O3XgNYVV23cPQ2ZA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.1/Mirage-Wallpapers.apk",
+  "sha256": "577fdf39b322b9ac1332e985c760839a4dbac17ca8e181a1453c9dbdd0f8bd01",
+  "firma": "21h8UsthOu9AENPy5ol9DcXu3SDZi2GiDp/tju6hq7NSWCBM9fbXBny9HCRGfVBpVzbs56q7P3phAb2jFT1mgQ=="
  },
  "notas": {
-  "es": "Android con diseño nuevo: Originales a pantalla completa con la perilla del sol. Prueba gratuita de 1 día, un código Pro para 1 Mac, 1 PC, 1 celular y 1 navegador, y la marca dice «versión gratuita».",
-  "en": "New Android design: full-screen Originals with the sun dial. 1-day free trial, one Pro code for 1 Mac, 1 PC, 1 phone and 1 browser, and the watermark now says “free version”."
+  "es": "Arreglos: en Mac el fondo anterior ya no se asoma cuando el video se repite, y al bajar rápido por la galería las tarjetas ya no se ponen negras. Además, 9 Originales con dibujos nuevos.",
+  "en": "Fixes: on Mac the previous wallpaper no longer flashes when a video loops, and gallery cards no longer turn black when you scroll fast. Plus nine redesigned Originals."
  }
 }
