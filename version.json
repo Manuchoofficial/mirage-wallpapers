@@ -4,20 +4,28 @@
  "mac": {
   "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.2/Mirage-Wallpapers.dmg",
   "sha256": "c37b1d4a6f5add68d1fe8c4ea7788a685358e13900ad66a79906ab09e8a10384",
-  "firma": "C+RCHsHMAD2qgLtUcIAJufQJ2wrttBSdsilNEk4f0syOUZ+9RGHowzLmkQS88N9kSfO8tAjHD9/nBEWgj1cCEA=="
+  "firma": "9gpnGffGkDVbMf4x9RuwrO1wKJU+Hf5oudnRXgyqp1R2PjCc47Nvu7O8USWnTDva0Ml6+du/axOxG2J0HZVYVw=="
  },
  "windows": {
   "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.2/Mirage-Wallpapers.exe",
   "sha256": "e04d06867fdc667abbea625875f81f8b5f526a4705eb76688752b825557dd747",
-  "firma": "vu3hYr9OjfFFitq8bUcaHbM+FAj+mOyuxlslvI24NPILodvRnP0r80z9UMCJLWMxnS0lJC4J6820naTszS6HNg=="
+  "firma": "FX3ptfKtinXmKawDVo0qDtteqvrZ+3R+ILjfgXgU84u1rxTq6vmwkK6wBcrFIVPMl9zqqRD8LtQSsSq847DHOQ=="
  },
  "android": {
   "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.2/Mirage-Wallpapers.apk",
   "sha256": "b5ef15b44577f3aa04828390905eca7d2602f72a92998bcf39c377a9428b186e",
-  "firma": "9ISvG+1G/IcjuGiW5Edxb9Bl8RlrMFD+293aG5shMhJJKyLY5VhSTJvcqrsh8T14wNA9r8HZDeZ8yuY+m3bhHw=="
+  "firma": "1+ad55AgYBJkv7rw3c2wQpakEU07hN29n7M+s1RRWE/LJMjtmRMsco8T2cnKZvhjBDlxgGeM6C5S86eMdMq27A=="
  },
  "notas": {
-  "es": "Mirage ya no se abre encima de tu juego. Además: en Mac el fondo anterior ya no se asoma cuando el video se repite, las tarjetas ya no se ponen negras al bajar rápido y hay 9 Originales con dibujos nuevos.",
-  "en": "Mirage no longer opens on top of your game. Also: on Mac the previous wallpaper no longer flashes when a video loops, gallery cards no longer turn black when you scroll fast, and nine Originals have a new look."
+  "es": "Las versiones viejas de Mirage ya no se ofrecen para descargar. Instala la 4.6.2: no se abre encima de tu juego, el fondo anterior ya no se asoma en Mac y las tarjetas no se ponen negras al bajar rápido. Si prefieres, puedes quedarte con la versión que tienes.",
+  "en": "Older versions of Mirage are no longer offered for download. Install 4.6.2: it doesn’t open on top of your game, the previous wallpaper no longer flashes on Mac, and cards don’t turn black when you scroll fast. If you prefer, you can keep the version you have.",
+  "pt": "As versões antigas do Mirage não estão mais disponíveis para baixar. Instale a 4.6.2: ela não abre por cima do seu jogo, o fundo anterior não aparece mais no Mac e os cartões não ficam pretos ao rolar rápido. Se preferir, você pode ficar com a versão que já tem.",
+  "fr": "Les anciennes versions de Mirage ne sont plus proposées au téléchargement. Installe la 4.6.2 : elle ne s’ouvre plus par-dessus ton jeu, l’ancien fond n’apparaît plus sur Mac et les cartes ne deviennent plus noires quand tu défiles vite. Si tu préfères, tu peux garder ta version actuelle.",
+  "de": "Ältere Versionen von Mirage werden nicht mehr zum Download angeboten. Installiere 4.6.2: Mirage öffnet sich nicht mehr über deinem Spiel, der vorige Hintergrund blitzt auf dem Mac nicht mehr auf und die Karten werden beim schnellen Scrollen nicht mehr schwarz. Wenn du möchtest, kannst du deine Version behalten.",
+  "it": "Le vecchie versioni di Mirage non sono più disponibili per il download. Installa la 4.6.2: non si apre sopra il tuo gioco, lo sfondo precedente non appare più su Mac e le schede non diventano nere quando scorri veloce. Se preferisci, puoi tenere la versione che hai.",
+  "ru": "Старые версии Mirage больше не доступны для скачивания. Установи 4.6.2: приложение не открывается поверх игры, прошлые обои больше не мелькают на Mac, а карточки не чернеют при быстрой прокрутке. Если хочешь, можешь остаться на своей версии.",
+  "ja": "Mirage の古いバージョンはダウンロードできなくなりました。4.6.2 をインストールしてください。ゲームの上に開かなくなり、Mac で前の壁紙が一瞬見える問題と、速くスクロールするとカードが黒くなる問題を直しました。今のバージョンをそのまま使うこともできます。",
+  "ko": "Mirage의 이전 버전은 더 이상 다운로드할 수 없어요. 4.6.2를 설치하세요. 게임 위에 열리지 않고, Mac에서 이전 배경이 잠깐 보이던 문제와 빠르게 스크롤할 때 카드가 검게 변하던 문제를 고쳤어요. 원하면 지금 버전을 계속 써도 돼요.",
+  "zh": "Mirage 的旧版本已不再提供下载。请安装 4.6.2：不会再在游戏上方打开，Mac 上不再闪现之前的壁纸，快速滚动时卡片也不会变黑。如果你愿意，也可以继续使用现在的版本。"
  }
 }
