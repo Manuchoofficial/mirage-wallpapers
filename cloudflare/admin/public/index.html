@@ -6,7 +6,7 @@
 <link rel="icon" type="image/webp" href="/recursos/img/icono.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/recursos/estilo.css?v=3"></head>
+<link rel="stylesheet" href="/recursos/estilo.css?v=4"></head>
 <body>
 <div id="tip" class="tip" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -53,6 +53,7 @@
         <div id="resPrincipal"></div>
         <div class="medidas" id="resMedidas" role="group" aria-label="Qué muestra la gráfica"></div>
       </div>
+      <div class="card"><div class="card-cab"><h3>Descargas</h3><a class="btn chico" id="btnDescMas" href="#usuarios">Ver por versión</a></div><div class="desc"><div id="resDesc"></div><div id="resDescBarras"></div></div></div>
       <div class="fila c2">
         <div class="card" id="cardMeta"><div class="card-cab"><h3 id="metaTit">Meta del mes</h3><div class="meta-ed"><label for="inMeta">Meta en USD</label><button id="metaMenos" class="btn cuadrado" type="button" aria-label="Bajar la meta">−</button><input id="inMeta" class="control" inputmode="numeric" autocomplete="off" maxlength="7"><button id="metaMas" class="btn cuadrado" type="button" aria-label="Subir la meta">+</button></div></div><div id="resMeta"></div></div>
         <div class="card"><h3>Por revisar</h3><div class="pends" id="resPend"></div></div>
@@ -71,6 +72,11 @@
 
     <section class="vista" data-v="usuarios" aria-labelledby="t-usuarios" hidden>
       <h1 class="titulo" id="t-usuarios">Usuarios</h1>
+      <div class="card">
+        <h3>Descargas</h3>
+        <div class="desc"><div id="usDesc"></div><div id="usDescBarras"></div></div>
+        <details id="usDescMas" hidden><summary>Ver por versión</summary><div class="tabla"><table id="tablaDesc"></table></div><p class="nota">Los botones de tu web bajan los archivos de GitHub, por eso salen juntas. La misma persona puede bajar varias versiones, así que hay menos personas que descargas. Lo que se instala desde la tienda de Firefox no sale aquí.</p></details>
+      </div>
       <div class="card garaje"><div class="llaves" id="usKpis" role="group" aria-label="Periodo de los aparatos"></div><div class="aparatos grandes" id="usAparatos"></div></div>
       <div class="card">
         <div class="card-cab"><div><h3>Usuarios activos por día</h3><p class="nota" id="usUsoNota">Últimos 30 días. Cada instalación cuenta una vez por día.</p></div><div class="cab-der"><div class="leyenda" id="usLey"></div><div class="tabs rango" id="usRango" role="group" aria-label="Periodo de la gráfica"></div></div></div>
@@ -172,6 +178,6 @@
 </div>
 <script src="/recursos/piezas.js?v=3" defer></script>
 <script src="/recursos/animar.js?v=1" defer></script>
-<script src="/recursos/panel.js?v=5" defer></script>
+<script src="/recursos/panel.js?v=6" defer></script>
 <script src="/recursos/entrada.js?v=1" defer></script>
 </body></html>

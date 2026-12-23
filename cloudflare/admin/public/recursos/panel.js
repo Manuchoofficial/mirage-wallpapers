@@ -6,6 +6,10 @@
   var PLAT = [{ k: "mac", n: "Mac", c: "#CF5A2C" }, { k: "win", n: "Windows", c: "#B8981C" }, { k: "android", n: "Android", c: "#2E8F57" }];
   // El verde es para la plata y para lo que sube; los grises, para todo lo demás; el blanco marca hoy
   var VERDE = "#35D07F", VERDE_OSC = "#1F7F4E", ACERO = "#7A8083", ACERO_OSC = "#565B5E", CLARO = "#EDEFEF", COBRE = "#CF5A2C", GRIS = "#565B5E", PLACA = "#131415", RAYA = "#1F2223", RAYA2 = "#3A3D3F";
+  // Las descargas: el conteo público de GitHub. Los botones de la web bajan esos mismos archivos, así que la web ya va incluida
+  var GITHUB = "https://api.github.com/repos/Manuchoofficial/mirage-wallpapers/releases?per_page=100", CLAVE_DESC = "mirage-panel-descargas";
+  var DESC = PLAT.concat([{ k: "linux", n: "Linux", c: "#A7ACAE" }, { k: "nav", n: "Navegador", c: "#6B7174" }]);
+  var ARCHIVOS = [["mac", /\.(dmg|pkg)$/i], ["win", /\.(exe|msi|msix)$/i], ["android", /\.apk$/i], ["linux", /\.(deb|rpm|appimage|flatpak|tar\.gz)$/i], ["nav", /extension.*\.(zip|crx|xpi)$/i]];
   var PORTALES = { poki: "Poki", crazygames: "CrazyGames", itch: "itch.io", y8: "Y8", gamepix: "GamePix", playgama: "Playgama", otro: "Otro" };
   var JUEGOS = { "shadow-katana": "Shadow Katana" };
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], DIAS_C = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
@@ -38,7 +42,7 @@
     escudo: ["M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z", "M9 12l2 2 4-4"]
   };
   var $ = function (id) { return document.getElementById(id); };
-  var datos = null, dibujos = [], vista = "resumen", filtroRep = "nuevos", queHora = "uso", nGrad = 0, ocupado = false, idsTodos = [], rango = 30, queUso = "hoy", latido = null, medida = "ventas", rangoP = 30, oculto = false, mostrada = null, espera0 = 0, aMano = false;
+  var datos = null, dibujos = [], vista = "resumen", filtroRep = "nuevos", queHora = "uso", nGrad = 0, ocupado = false, idsTodos = [], rango = 30, queUso = "hoy", latido = null, medida = "ventas", rangoP = 30, oculto = false, mostrada = null, espera0 = 0, aMano = false, descargas = null, descFallo = false, descPidiendo = false;
   var M = window.Movimiento || null;   // animar.js: solo adorno
   try { oculto = localStorage.getItem(CLAVE_OJO) === "1"; } catch (e) {}
 
@@ -460,11 +464,49 @@
     columnas(caja, { filas: horas.map(function (v, h) { return { h: h, v: v }; }), series: [{ k: "v", c: ACERO }], alto: 230, llenar: true, titulo: titulo + (total ? ". Hora con más movimiento: " + hora12(pico) : ""), color: function (r) { return total && r.h === pico ? VERDE : ACERO; }, x: function (r) { return horaCorta(r.h); }, marcas: function (n, w) { return w < 420 ? [0, 6, 12, 18] : [0, 3, 6, 9, 12, 15, 18, 21]; }, tip: function (r) { return { t: rangoHora(r.h), filas: [{ c: r.h === pico ? VERDE : ACERO, v: entero(r.v), n: unidad }], pie: porcentaje(r.v, total) + " del día" }; } });
   }
 
+  // ---------- descargas ----------
+  /** De la lista de versiones de GitHub, cuántas veces se bajó cada archivo de la app. No cuenta los fondos (originales-1) ni el PKGBUILD de Arch, que baja el .tar.gz: sería contarlo dos veces. */
+  function sumarDescargas(lista) {
+    var vs = [];
+    (Array.isArray(lista) ? lista : []).forEach(function (r) {
+      if (!r || r.draft || !r.published_at) return; var v = { total: 0 }, hay = false, tag = String(r.tag_name || ""), n = tag.replace(/^.*?v?(?=\d)/, "") || tag;
+      (r.assets || []).forEach(function (a) { for (var i = 0; i < ARCHIVOS.length; i++) if (ARCHIVOS[i][1].test(String(a.name))) { var k = ARCHIVOS[i][0], c = num(a.download_count); v[k] = num(v[k]) + c; v.total += c; hay = true; return; } });
+      if (!hay) return; v.app = v.mac != null || v.win != null || v.android != null; v.n = v.app ? n : (v.linux != null ? "Linux " : "Navegador ") + n; v.t = Date.parse(r.published_at) || 0; vs.push(v);
+    });
+    vs.sort(function (a, b) { return b.t - a.t; }); return vs.length ? { cuando: Date.now(), versiones: vs } : null;
+  }
+  function diaDe(ms) { return new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Bogota" }); }
+  function pintarDescargas() {
+    var u = usoDe(est()), g = descargas, vs = g ? g.versiones : [], por = function (k) { return suma(vs.map(function (v) { return v[k]; })); }, total = por("total");
+    [["resDesc", "resDescBarras"], ["usDesc", "usDescBarras"]].forEach(function (x) {
+      var c = vaciar($(x[0])), b = vaciar($(x[1])); $(x[0]).parentNode.classList.toggle("sin", !g);
+      if (!g) { c.appendChild(descFallo ? vacio("No se pudo leer GitHub", "Prueba Actualizar en unos minutos.") : vacio(null, "Contando las descargas…")); return; }
+      c.appendChild(el("p", "cifrota gigante", entero(total)));
+      c.appendChild(el("p", "nota", "Web y GitHub juntas, desde el " + diaLargo(diaDe(vs[vs.length - 1].t)).replace(/^\S+ /, "") + (descFallo ? ". Último conteo: " + fechaCO(g.cuando / 1000) : "")));
+      var p = el("div", "pares"), nueva = vs.filter(function (v) { return v.app; })[0]; if (nueva) p.appendChild(par("Bajaron la " + nueva.n, entero(nueva.total)));
+      if (est().ok) p.appendChild(par("Equipos que ya la abrieron", entero(u.instalaciones.total))); c.appendChild(p);
+      barrasH(b, DESC.map(function (d) { var v = por(d.k); return { n: d.n, v: v, c: d.c, tip: { t: "Descargas", filas: [{ c: d.c, v: entero(v), n: d.n }], pie: porcentaje(v, total) + " del total" } }; }));
+    });
+    var t = vaciar($("tablaDesc")), cab = el("tr"); $("usDescMas").hidden = !g; if (!g) return;
+    ["Versión", "Salió"].concat(DESC.map(function (d) { return d.n; }), "Total").forEach(function (n, i) { cab.appendChild(el("th", i > 1 ? "num" : null, n)); }); t.appendChild(cab);
+    vs.forEach(function (v) { var tr = el("tr"); tr.appendChild(el("td", null, v.n)); tr.appendChild(el("td", null, diaCorto(diaDe(v.t)))); DESC.forEach(function (d) { tr.appendChild(el("td", "num", v[d.k] == null ? "–" : entero(v[d.k]))); }); tr.appendChild(el("td", "num", entero(v.total))); t.appendChild(tr); });
+  }
+  /** Pide el conteo a GitHub, como mucho una vez por minuto. Si no contesta, se queda el último que se vio en este navegador. */
+  function pedirDescargas() {
+    if (descPidiendo || (descargas && !descFallo && Date.now() - descargas.cuando < 60000)) return; descPidiendo = true;
+    fetch(GITHUB, { credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { if (!r.ok) throw new Error("GitHub " + r.status); return r.json(); })
+      .then(function (j) { var g = sumarDescargas(j); if (!g) throw new Error("GitHub sin versiones"); descargas = g; descFallo = false; try { localStorage.setItem(CLAVE_DESC, JSON.stringify(g)); } catch (e) {} })
+      .catch(function () { descFallo = true; })
+      .then(function () { descPidiendo = false; if (datos) conMovimiento(pintarDescargas); });
+  }
+  try { var gd = JSON.parse(localStorage.getItem(CLAVE_DESC)); if (gd && Array.isArray(gd.versiones) && gd.versiones.length && num(gd.cuando)) descargas = gd; } catch (e) {}
+
   function pintarUsuarios(d, e) {
     var u = usoDe(e), k = vaciar($("usKpis")), ca = contraAyer(e, u);
     [["hoy", "Hoy", delta(u.hoy.total, ca.n, ca.txt)], ["d7", "Últimos 7 días", delta(u.d7.total, u.d7prev.total, "vs 7 antes")], ["d30", "Últimos 30 días", delta(u.d30.total, u.d30prev.total, "vs 30 antes")], ["instalaciones", "Instalaciones", null]].forEach(function (x) {
       var on = queUso === x[0], b = el("button", "llave" + (on ? " activo" : "")); b.type = "button"; b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.appendChild(el("span", null, x[1])); b.appendChild(el("b", null, entero(u[x[0]].total))); if (x[2]) b.appendChild(x[2]); else b.appendChild(el("small", null, "desde el inicio"));
+      b.appendChild(el("span", null, x[1])); b.appendChild(el("b", null, entero(u[x[0]].total))); if (x[2]) b.appendChild(x[2]); else b.appendChild(el("small", null, "equipos que abrieron la app"));
       b.addEventListener("click", function () { queUso = x[0]; pintar(); }); k.appendChild(b);
       if (on) Z.aparatos($("usAparatos"), u[x[0]], PLAT, x[1]);
     });
@@ -764,7 +806,7 @@
     $("hora").textContent = "Actualizado " + new Date(d.ahora * 1000).toLocaleTimeString("es-CO", { timeZone: "America/Bogota", hour: "numeric", minute: "2-digit" });
     var al = $("alerta"); al.hidden = !!e.ok;
     al.textContent = e.ok ? "" : e.error === "sin-binding" ? "Las estadísticas aún no están conectadas en el servidor (falta ESTADISTICAS): solo se ven los clics y los robots." : "No se pudieron leer las estadísticas. Prueba Actualizar en un minuto.";
-    [pintarResumen, pintarUsuarios, pintarPagos, pintarHorarios, pintarModeracion, pintarJuegos].forEach(function (f) { try { f(d, e); } catch (x) { console.error(x); } });
+    [pintarResumen, pintarDescargas, pintarUsuarios, pintarPagos, pintarHorarios, pintarModeracion, pintarJuegos].forEach(function (f) { try { f(d, e); } catch (x) { console.error(x); } });
     var nuevos = reportesDe(e).estados.nuevos, b = $("badgeMod"); b.hidden = !nuevos; b.textContent = nuevos > 99 ? "99+" : String(nuevos);
     $("pie").textContent = "Días de uso en hora de Colombia" + (e.inicio ? " · datos desde el " + diaLargo(e.inicio).toLowerCase() : "") + ". El uso es anónimo: solo se guardan cuentas, sin IPs ni ids en claro.";
     irA(vista, true);
@@ -801,7 +843,7 @@
         if (x.st === 429) { if (desdeLogin && !datos) $("error").textContent = "Demasiados intentos. Espera un minuto."; else aviso("Espera un minuto y vuelve a actualizar."); return; }
         if (!x.j || !x.j.ok) { if (datos) aviso("El servidor no respondió bien. Prueba otra vez."); else $("error").textContent = "El servidor no respondió bien. Prueba otra vez."; return; }
         try { sessionStorage.setItem(CLAVE, code); } catch (e) {}
-        datos = x.j; mostrar("panel"); pintar();
+        datos = x.j; mostrar("panel"); pintar(); pedirDescargas();
       })
       .catch(function () { if (datos) aviso("Sin conexión. Prueba otra vez."); else $("error").textContent = "Sin conexión. Prueba otra vez."; })
       .then(function () {
@@ -827,6 +869,8 @@
   $("btnTodos").addEventListener("click", function () { if (idsTodos.length && confirm("¿Marcar los " + idsTodos.length + " reportes nuevos como resueltos?")) moderar(idsTodos.slice(), "resuelto"); });
   $("btnIrAnotar").addEventListener("click", function () { location.hash = "pagos"; setTimeout(function () { $("cardJuegos").scrollIntoView({ behavior: "smooth", block: "start" }); $("inMonto").focus({ preventScroll: true }); }, 60); });
   try { $("inFecha").value = new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" }); } catch (e) {}
+
+  $("btnDescMas").addEventListener("click", function () { $("usDescMas").open = true; });
 
   // la meta del mes
   $("metaMenos").addEventListener("click", function () { moverMeta(-1); });

@@ -69,7 +69,7 @@ svg.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-wi
 
 /* ---- placas ---- */
 .fila{display:grid;gap:16px;margin-top:16px}
-.principal+.fila{margin-top:28px}
+.principal+.fila,.vista>.principal+.card{margin-top:28px}
 .c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c84{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 .card{min-width:0;padding:22px 24px 24px;border-radius:14px;background:var(--placa)}
 .vista>.card{margin-top:16px}
@@ -148,6 +148,13 @@ svg.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-wi
 .llave b{font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .llave small{color:var(--dim);font-size:14px}
 .llave.activo::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;height:2px;background:var(--txt)}
+
+/* ---- descargas ---- */
+.desc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:20px 48px;align-items:center}
+.desc.sin{grid-template-columns:minmax(0,1fr)}
+.desc .hbs{margin-top:0}
+.desc .cifrota{margin-top:10px}
+#usDescMas .nota{margin-top:12px}
 
 /* ---- mejores marcas ---- */
 .marcas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
@@ -422,7 +429,8 @@ details[open]>.tabla{animation:baja .32s cubic-bezier(.2,.8,.2,1)}
   .med{padding:14px 12px 16px}.med:nth-child(odd){border-left:0;padding-left:0}.med:nth-child(n+3){border-top:1px solid var(--linea)}
   .med.activo::before{right:12px;left:0}.med:nth-child(even).activo::before{left:12px;right:0}
   .med-n{font-size:14px}.med b{font-size:25px}
-  .fila,.kpis,.caja-pagos{gap:12px}.fila,.vista>.card,.katana{margin-top:12px}.principal+.fila{margin-top:20px}
+  .fila,.kpis,.caja-pagos{gap:12px}.fila,.vista>.card,.katana{margin-top:12px}.principal+.fila,.vista>.principal+.card{margin-top:20px}.titulo+.card{margin-top:0}
+  .desc{grid-template-columns:minmax(0,1fr);gap:18px}
   .c2,.kpis{grid-template-columns:minmax(0,1fr)}
   .card,.kpi{padding:18px 16px;border-radius:12px}
   .cifrota{font-size:40px}.cifrota.gigante{font-size:clamp(46px,15vw,64px)}
