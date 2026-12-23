@@ -223,7 +223,7 @@
 <!-- media="print": se descarga sin bloquear el dibujo; app.js la activa -->
 <link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" media="print">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"></noscript>
-<script src="os.js?v=5"></script>
+<script src="os.js?v=6"></script>
 <link rel="preload" as="image" href="img/hero-lago-v.jpg" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero-lago-h.jpg" media="(min-width: 641px)" fetchpriority="high">
 <style>
@@ -366,10 +366,13 @@ html[data-ios] .ext-nota,html[data-os=android] .ext-nota,html[data-ios] #inst-na
 html[data-ios] .ios-nota{display:block}
 html[data-os=mac] .otros a[data-os=mac],html[data-os=android] .otros a[data-os=android],html[data-os=win] .otros a[data-os=win]{display:none}
 html[data-os=mac] .dl a[data-os]:not([data-os=mac]),html[data-os=android] .dl a[data-os]:not([data-os=android]),html[data-os=win] .dl a[data-os]:not([data-os=win]){display:none}
-html[data-os=android] .dl a[data-os=android],html[data-os=win] .dl a[data-os=win],html[data-ios] .dl .btn-demo{order:-1;background:var(--tx);border-color:transparent;color:var(--bg)!important;box-shadow:0 0 0 4px rgba(255,255,255,.1),0 14px 40px -6px rgba(110,160,255,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
-html[data-os=android] .dl a[data-os=android]:hover,html[data-os=win] .dl a[data-os=win]:hover,html[data-ios] .dl .btn-demo:hover{background:#fff}
-html[data-ios] .dl .btn-demo svg{color:currentColor}
-html[data-ios] .dl a.btn-1[data-os]{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:var(--tx)!important;box-shadow:none}
+html[data-os=android] .dl a[data-os=android],html[data-os=win] .dl a[data-os=win]{order:-1;background:var(--tx);border-color:transparent;color:var(--bg)!important;box-shadow:0 0 0 4px rgba(255,255,255,.1),0 14px 40px -6px rgba(110,160,255,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-os=android] .dl a[data-os=android]:hover,html[data-os=win] .dl a[data-os=win]:hover{background:#fff}
+/* iPhone/iPad: solo el botón de iPhone (la app llega pronto) y la demo; nada de Mac, Windows, Android, Linux ni extensión */
+.ios-only{display:none}
+html[data-ios] .ios-only{display:block}
+html[data-ios] .dl .btn-ios{display:inline-flex;cursor:default}
+html[data-ios] .dl a[data-os],html[data-ios] .otros,html[data-ios] .hero-p:not(.ios-only),html[data-ios] .meta:not(.ios-only){display:none!important}
 html[data-os] .inst{grid-template-columns:minmax(0,1fr);max-width:560px}
 html[data-os=mac] .inst details[data-os]:not([data-os=mac]),html[data-os=android] .inst details[data-os]:not([data-os=android]),html[data-os=win] .inst details[data-os]:not([data-os=win]){display:none}
 html[data-os=linux] .otros a[data-os=linux]{display:none}
@@ -1020,7 +1023,9 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 <div class="wrap wrap-w hero-in">
 <h1 id="h1-t" class="hero-h"><span data-t="h1a">Tu pantalla,</span><span class="h1-sp"> </span><span data-t="h1b">viva.</span></h1>
 <p class="hero-p"><span data-t="sub">Mirage Wallpapers es una app de fondos de pantalla animados para Mac, Windows, Android y Linux. Anime, carros, paisajes o tus propios videos: en movimiento y livianos.</span></p>
+<p class="hero-p ios-only"><span data-t="iosSub">Fondos de pantalla animados para tu iPhone: anime, carros, paisajes o tus propios videos, en movimiento y livianos.</span></p>
 <div id="descargar" class="cta-row dl">
+<span class="btn btn-1 btn-ios ios-only" role="note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-mac"/></svg><span data-t="iosBtn">Mirage para iPhone · Muy pronto</span></span>
 <a class="btn btn-1" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg" data-os="mac">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path id="lg-mac" d="M16.4 12.7c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-4.0.0s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM14 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"></path></svg>
 <span data-t="dlMac">Descargar para Mac</span></a>
@@ -1036,9 +1041,10 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 <a class="btn btn-glass btn-demo" href="demo/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M10.3 8.4v4.6l3.9-2.3z"/></svg><span data-t="demoCta">Pruébalo aquí mismo</span></a>
 </div>
 <p class="otros" id="otros"><span data-t="alsoFor">También para</span> <a data-os="mac" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-mac"/></svg>Mac</a><a data-os="android" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-android"/></svg>Android</a><a data-os="win" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-win"/></svg>Windows</a><a data-os="linux" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.0/mirage-wallpapers_1.0.0_all.deb"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-linux"/></svg>Linux</a></p>
-<p class="ios-nota"><span data-t="iosNota">Mirage todavía no está para iPhone ni iPad. Descárgalo en tu Mac, tu PC con Windows o tu celular Android.</span></p>
+<p class="ios-nota"><span data-t="iosNota">La app para iPhone está casi lista. Mientras tanto, mira cómo se ve aquí mismo.</span></p>
 <p class="ext-nota"><span data-t="extNota">Nuevo: Mirage en la pestaña nueva de tu navegador:</span> <a href="https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/" target="_blank" rel="noopener">Firefox</a> · <a href="#inst-nav" data-t="extBr">Brave y Chrome</a></p>
 <p class="meta"><span data-t="free">Versión 4.6.0 · Gratuita · Sin crear cuenta · macOS 13+, Windows 10/11, Android 8+ y Linux</span></p>
+<p class="meta ios-only"><span data-t="iosMeta">Gratuita · Sin crear cuenta · iPhone con iOS 18 o más nuevo</span></p>
 </div>
 <div class="wrap">
 <div class="lap" id="lap" aria-hidden="true">
@@ -1227,6 +1233,7 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 </ul>
 <div class="try">
 <div id="medio-dl" class="cta-row dl">
+<span class="btn btn-1 btn-ios ios-only" role="note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-mac"/></svg><span data-t="iosBtn">Mirage para iPhone · Muy pronto</span></span>
 <a class="btn btn-1" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg" data-os="mac">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-4.0.0s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM14 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"></path></svg>
 <span data-t="dlMac">Descargar para Mac</span></a>
@@ -1427,6 +1434,7 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 <h2 id="end-t" class="h2 h2-xl"><span data-t="endH">Dale vida a tu pantalla</span></h2>
 <p><span data-t="endP">Gratuita para probar en Mac, Windows, Android y Linux.</span></p>
 <div id="fin-dl" class="cta-row dl">
+<span class="btn btn-1 btn-ios ios-only" role="note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="#lg-mac"/></svg><span data-t="iosBtn">Mirage para iPhone · Muy pronto</span></span>
 <a class="btn btn-1" href="https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg" data-os="mac">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.7c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-4.0.0s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.1zM14 5.3c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"></path></svg>
 <span data-t="dlMac">Descargar para Mac</span></a>
@@ -1511,7 +1519,7 @@ td:nth-child(3) .ok{background:var(--pro);color:#1A0703}
 </div>
 </aside>
 <script src="asistente.js?v=11" defer></script>
-<script src="app.js?v=53" defer></script>
+<script src="app.js?v=54" defer></script>
 <script src="escenas.js?v=1" defer></script>
 <script src="fondos.js?v=1" defer></script>
 </body>

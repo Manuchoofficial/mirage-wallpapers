@@ -15,5 +15,5 @@
   if (innerWidth > 900 && !location.hash && window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('abre');
   if (o) document.documentElement.setAttribute('data-os', o);
   // iPhone o iPad (el iPad se presenta como «Macintosh» pero con pantalla táctil): no hay versión para iOS y la página lo avisa
-  else if (/iPhone|iPad|iPod/i.test(u) || ((/Mac/i.test(p) || /Macintosh/i.test(u)) && navigator.maxTouchPoints > 1)) document.documentElement.setAttribute('data-ios', '');
+  else if (/iPhone|iPad|iPod/i.test(u) || ((/Mac/i.test(p) || /Macintosh/i.test(u)) && navigator.maxTouchPoints > 1)) document.documentElement.setAttribute('data-ios', /iPhone|iPod/i.test(u) ? 'iphone' : 'ipad');
 })();
