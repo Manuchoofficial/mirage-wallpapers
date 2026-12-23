@@ -1,23 +1,23 @@
 {
- "version": "4.6.1",
+ "version": "4.6.2",
  "fecha": "2026-12-23",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.1/Mirage-Wallpapers.dmg",
-  "sha256": "ed70b741290a81a45bea179c868d4e8a4adef5d1b74f45c7c8d90d44b5e64ec5",
-  "firma": "KSL/Uw0ZhU2XW9NYV0/JpS2cjdtqXFBDoMQ/zRLFfRTT6Y/WTi5ZYXK8PWInSBX00JYvfYdN0phzdMr2BDcWDQ=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.2/Mirage-Wallpapers.dmg",
+  "sha256": "c37b1d4a6f5add68d1fe8c4ea7788a685358e13900ad66a79906ab09e8a10384",
+  "firma": "C+RCHsHMAD2qgLtUcIAJufQJ2wrttBSdsilNEk4f0syOUZ+9RGHowzLmkQS88N9kSfO8tAjHD9/nBEWgj1cCEA=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.1/Mirage-Wallpapers.exe",
-  "sha256": "aa468336e46ece4dac8425345efe7eebbbfb23c749b703ca4b26c33da9f414be",
-  "firma": "tnROfpasylnoWSGvGJPONbgGWuZ9Vnc9gUuztF3YxE+gkbyXj/b7W5rXpmT6A7/3Uw0sgSroZ2+T+ubLeqDr6g=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.2/Mirage-Wallpapers.exe",
+  "sha256": "e04d06867fdc667abbea625875f81f8b5f526a4705eb76688752b825557dd747",
+  "firma": "vu3hYr9OjfFFitq8bUcaHbM+FAj+mOyuxlslvI24NPILodvRnP0r80z9UMCJLWMxnS0lJC4J6820naTszS6HNg=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.1/Mirage-Wallpapers.apk",
-  "sha256": "577fdf39b322b9ac1332e985c760839a4dbac17ca8e181a1453c9dbdd0f8bd01",
-  "firma": "21h8UsthOu9AENPy5ol9DcXu3SDZi2GiDp/tju6hq7NSWCBM9fbXBny9HCRGfVBpVzbs56q7P3phAb2jFT1mgQ=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.6.2/Mirage-Wallpapers.apk",
+  "sha256": "b5ef15b44577f3aa04828390905eca7d2602f72a92998bcf39c377a9428b186e",
+  "firma": "9ISvG+1G/IcjuGiW5Edxb9Bl8RlrMFD+293aG5shMhJJKyLY5VhSTJvcqrsh8T14wNA9r8HZDeZ8yuY+m3bhHw=="
  },
  "notas": {
-  "es": "Arreglos: en Mac el fondo anterior ya no se asoma cuando el video se repite, y al bajar rápido por la galería las tarjetas ya no se ponen negras. Además, 9 Originales con dibujos nuevos.",
-  "en": "Fixes: on Mac the previous wallpaper no longer flashes when a video loops, and gallery cards no longer turn black when you scroll fast. Plus nine redesigned Originals."
+  "es": "Mirage ya no se abre encima de tu juego. Además: en Mac el fondo anterior ya no se asoma cuando el video se repite, las tarjetas ya no se ponen negras al bajar rápido y hay 9 Originales con dibujos nuevos.",
+  "en": "Mirage no longer opens on top of your game. Also: on Mac the previous wallpaper no longer flashes when a video loops, gallery cards no longer turn black when you scroll fast, and nine Originals have a new look."
  }
 }
