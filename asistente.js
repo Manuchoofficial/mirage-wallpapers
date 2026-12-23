@@ -90,7 +90,7 @@
     if (s === "han" && gana !== "ja" && gana !== "zh") { const h = def === "ja" ? "ja" : "zh"; if (ex[h]) return h; }
     return gana || def;
   }
-  // «¿puedo probar Pro gratis?» es la prueba de 3 días, no un pedido de saltarse el Pro
+  // «¿puedo probar Pro gratis?» es la prueba de 1 día, no un pedido de saltarse el Pro
   const PROBAR = /(?:^|\s)(probar|pruebo|prueba|try|trial|testar|teste|experimentar|provare|prova|essayer|essai|tester|testen|ausprobieren|probieren)(?![a-z])/;
   /** Devuelve {respuesta, relacionadas[], entendio, lang}. */
   function responder(faq, texto, lang) {
