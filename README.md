@@ -32,8 +32,9 @@ You can also browse wallpaper sites from inside the app, or use your **own photo
 | 🤖 **Android** | [Mirage-Wallpapers.apk](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk) | Android 8 or newer |
 | 🐧 **Linux** | [.deb](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.2/mirage-wallpapers_1.0.2_all.deb) · [PKGBUILD (Arch)](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.2/PKGBUILD) · [.tar.gz](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.2/mirage-wallpapers-1.0.2.tar.gz) | GTK 4.10+ and libadwaita 1.4+ · Wayland or X11 |
 | 🦊 **Firefox** (new tab) | [Mirage – Live Wallpaper New Tab](https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/) | Firefox · animated wallpaper and a big clock on every new tab |
+| 🌀 **Edge** (new tab) | [Mirage – Live Wallpaper New Tab](https://microsoftedge.microsoft.com/addons/detail/flbdheilehkdimhcghghchnkdpeceejm) | Microsoft Edge · animated wallpaper and a big clock on every new tab |
 
-Current versions: **4.5.2** (Mac, Windows, Android) and **1.0.0** (Linux). All releases: [Releases](https://github.com/Manuchoofficial/mirage-wallpapers/releases).
+Current versions: **4.6.2** (Mac, Windows, Android) and **1.0.2** (Linux). All releases: [Releases](https://github.com/Manuchoofficial/mirage-wallpapers/releases).
 Also on Uptodown: [Mac](https://mirage-wallpapers.en.uptodown.com/mac) · [Windows](https://mirage-wallpapers.en.uptodown.com/windows) · [Android](https://mirage-wallpapers.en.uptodown.com/android).
 
 Mirage isn't available for iPhone or iPad. Download it only from this page, from [miragewallpapers.com](https://miragewallpapers.com/) or from Uptodown.
@@ -78,7 +79,7 @@ The app is free and complete. **Mirage Pro** is a one-time purchase that:
 
 - removes the watermark, forever;
 - unlocks the **17 exclusive Originals**, including the living wallpapers that change with the time of day;
-- works with **one code** on 1 Mac, 1 PC (Windows or Linux), 1 Android and 1 browser (the [Firefox extension](https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/)).
+- works with **one code** on 1 Mac, 1 PC (Windows or Linux), 1 Android and 1 browser (the [Mirage extension](https://miragewallpapers.com/)).
 
 **Launch price: 2.99 USD once** (until January 31, 2027; then 4.99 USD). No subscription, and you can ask for a refund within 14 days.
 You can **try Pro free for 1 day** from the app (once per device), and inviting a friend gives you both an extra day.
