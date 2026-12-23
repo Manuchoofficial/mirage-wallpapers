@@ -4,6 +4,7 @@
 //   /recursos/… → su estilo y su código
 //   /panel/…    → los pedidos de datos y acciones, tal cual, al servidor mirage-pro (siguen pidiendo el código de dueño)
 //   /clasico    → el panel original del servidor, por si se necesita
+//   /descargas  → cuántas veces se bajó cada archivo de la app (conteo público de GitHub, guardado 10 minutos)
 // Nada más del servidor se expone en este dominio.
 const SEGURIDAD = {
   'X-Robots-Tag': 'noindex, nofollow',
@@ -14,7 +15,7 @@ const SEGURIDAD = {
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
 };
-// Solo código propio; letras de Google Fonts (igual que la web); los datos solo van a este mismo dominio. De GitHub se puede leer una sola dirección: la del conteo público de descargas.
+// Solo código propio; letras de Google Fonts (igual que la web); los datos solo van a este mismo dominio. De GitHub se puede leer una sola dirección, la del conteo público de descargas, por si /descargas no contesta.
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com/repos/Manuchoofficial/mirage-wallpapers/releases; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 function conSeguridad(res, extra) {
@@ -25,8 +26,23 @@ function conSeguridad(res, extra) {
 }
 const texto = (cuerpo, status, extra) => new Response(cuerpo, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', ...SEGURIDAD, ...extra } });
 
+// El conteo de GitHub. GitHub deja pocas consultas por hora, así que se guarda; si un rato no contesta, se entrega el último guardado con su hora.
+const GITHUB = 'https://api.github.com/repos/Manuchoofficial/mirage-wallpapers/releases?per_page=100';
+async function descargas(origen, ctx) {
+  const llave = new Request(origen + '/descargas'), guardada = await caches.default.match(llave);
+  if (guardada && Date.now() - Number(guardada.headers.get('X-Contado')) < 600000) return guardada;
+  try {
+    const r = await fetch(GITHUB, { headers: { 'User-Agent': 'panel', Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    const contado = Date.now(), lista = (await r.json()).filter((v) => !v.draft && v.published_at).map((v) => ({ tag_name: v.tag_name, published_at: v.published_at, assets: v.assets.filter((a) => !/\.(jpe?g|png|webp|mp4)$/i.test(a.name)).map((a) => ({ name: a.name, download_count: a.download_count })) }));
+    const res = new Response(JSON.stringify({ contado, lista }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=604800', 'X-Contado': String(contado) } });
+    ctx.waitUntil(caches.default.put(llave, res.clone()));
+    return res;
+  } catch (e) { return guardada || new Response('{"error":"github"}', { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8' } }); }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url), ruta = url.pathname, leer = request.method === 'GET' || request.method === 'HEAD';
 
     if (ruta === '/robots.txt') return texto('User-agent: *\nDisallow: /\n', 200, { 'Cache-Control': 'no-store' });
@@ -39,6 +55,7 @@ export default {
       const res = await env.ASSETS.fetch(request);
       return conSeguridad(res, { 'Content-Security-Policy': CSP, 'Cache-Control': res.ok ? 'public, max-age=300' : 'no-store' });
     }
+    if (ruta === '/descargas' && request.method === 'GET') return conSeguridad(await descargas(url.origin, ctx), { 'Cache-Control': 'no-store' });
     // La dirección vieja del panel lleva al nuevo
     if ((ruta === '/panel' || ruta === '/panel/') && leer) return Response.redirect(url.origin + '/', 302);
     // El panel original, servido por mirage-pro con su propia política de seguridad

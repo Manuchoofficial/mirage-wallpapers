@@ -466,14 +466,14 @@
 
   // ---------- descargas ----------
   /** De la lista de versiones de GitHub, cuántas veces se bajó cada archivo de la app. No cuenta los fondos (originales-1) ni el PKGBUILD de Arch, que baja el .tar.gz: sería contarlo dos veces. */
-  function sumarDescargas(lista) {
+  function sumarDescargas(lista, cuando) {
     var vs = [];
     (Array.isArray(lista) ? lista : []).forEach(function (r) {
       if (!r || r.draft || !r.published_at) return; var v = { total: 0 }, hay = false, tag = String(r.tag_name || ""), n = tag.replace(/^.*?v?(?=\d)/, "") || tag;
       (r.assets || []).forEach(function (a) { for (var i = 0; i < ARCHIVOS.length; i++) if (ARCHIVOS[i][1].test(String(a.name))) { var k = ARCHIVOS[i][0], c = num(a.download_count); v[k] = num(v[k]) + c; v.total += c; hay = true; return; } });
       if (!hay) return; v.app = v.mac != null || v.win != null || v.android != null; v.n = v.app ? n : (v.linux != null ? "Linux " : "Navegador ") + n; v.t = Date.parse(r.published_at) || 0; vs.push(v);
     });
-    vs.sort(function (a, b) { return b.t - a.t; }); return vs.length ? { cuando: Date.now(), versiones: vs } : null;
+    vs.sort(function (a, b) { return b.t - a.t; }); return vs.length ? { cuando: cuando, versiones: vs } : null;
   }
   function diaDe(ms) { return new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Bogota" }); }
   function pintarDescargas() {
@@ -491,14 +491,15 @@
     ["Versión", "Salió"].concat(DESC.map(function (d) { return d.n; }), "Total").forEach(function (n, i) { cab.appendChild(el("th", i > 1 ? "num" : null, n)); }); t.appendChild(cab);
     vs.forEach(function (v) { var tr = el("tr"); tr.appendChild(el("td", null, v.n)); tr.appendChild(el("td", null, diaCorto(diaDe(v.t)))); DESC.forEach(function (d) { tr.appendChild(el("td", "num", v[d.k] == null ? "–" : entero(v[d.k]))); }); tr.appendChild(el("td", "num", entero(v.total))); t.appendChild(tr); });
   }
-  /** Pide el conteo a GitHub, como mucho una vez por minuto. Si no contesta, se queda el último que se vio en este navegador. */
+  /** Pide el conteo: primero al servidor del admin, que lo guarda 10 minutos; si no contesta o está viejo, directo a GitHub. Si nada contesta, se queda el último que se vio en este navegador. */
   function pedirDescargas() {
-    if (descPidiendo || (descargas && !descFallo && Date.now() - descargas.cuando < 60000)) return; descPidiendo = true;
-    fetch(GITHUB, { credentials: "omit", referrerPolicy: "no-referrer" })
-      .then(function (r) { if (!r.ok) throw new Error("GitHub " + r.status); return r.json(); })
-      .then(function (j) { var g = sumarDescargas(j); if (!g) throw new Error("GitHub sin versiones"); descargas = g; descFallo = false; try { localStorage.setItem(CLAVE_DESC, JSON.stringify(g)); } catch (e) {} })
-      .catch(function () { descFallo = true; })
-      .then(function () { descPidiendo = false; if (datos) conMovimiento(pintarDescargas); });
+    if (descPidiendo || (descargas && Date.now() - descargas.cuando < 60000)) return; descPidiendo = true;
+    var viejo = function () { return !descargas || Date.now() - descargas.cuando > 1800000; };
+    var leer = function (url) { return fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); };
+    var usar = function (g) { if (g && (!descargas || g.cuando >= descargas.cuando)) { descargas = g; try { localStorage.setItem(CLAVE_DESC, JSON.stringify(g)); } catch (e) {} } };
+    leer("/descargas").then(function (j) { usar(sumarDescargas(j.lista, num(j.contado))); }).catch(function () {})
+      .then(function () { if (viejo()) return leer(GITHUB).then(function (j) { usar(sumarDescargas(j, Date.now())); }).catch(function () {}); })
+      .then(function () { descFallo = viejo(); descPidiendo = false; if (datos) conMovimiento(pintarDescargas); });
   }
   try { var gd = JSON.parse(localStorage.getItem(CLAVE_DESC)); if (gd && Array.isArray(gd.versiones) && gd.versiones.length && num(gd.cuando)) descargas = gd; } catch (e) {}
 
