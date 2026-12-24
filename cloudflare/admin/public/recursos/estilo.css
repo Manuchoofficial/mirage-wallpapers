@@ -307,6 +307,8 @@ input[type=date].control{color-scheme:dark}
 .selcaja{position:relative}.selcaja select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer}
 .selcaja::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .anotar .btn{height:46px;width:100%}
+.anotar.dos{grid-template-columns:minmax(0,26rem) auto;justify-content:start}
+details .nota{margin-top:12px}
 .enlaces{margin-top:12px}
 .enlaces a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;text-decoration:none;font-weight:500}
 .enlaces a+a{border-top:1px solid var(--linea)}
@@ -393,7 +395,7 @@ details[open]>.tabla{animation:baja .32s cubic-bezier(.2,.8,.2,1)}
   .contenido{padding:22px 28px 64px}.barra{top:22px;right:28px;left:28px}
   .marcas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .marca-r:nth-child(3){border-left:0;padding-left:0}.marca-r:nth-child(n+3){border-top:1px solid var(--linea)}
-  .anotar{grid-template-columns:1fr 1fr}.anotar .ancho{grid-column:1/-1}
+  .anotar:not(.dos){grid-template-columns:1fr 1fr}.anotar .ancho{grid-column:1/-1}
   .med{padding:16px 16px 18px}.med b{font-size:26px}
   .med .delta,.llave .delta{flex-wrap:wrap;white-space:normal}.med .delta em,.llave .delta em{margin-left:0}
 }
@@ -444,7 +446,7 @@ details[open]>.tabla{animation:baja .32s cubic-bezier(.2,.8,.2,1)}
   .meds{grid-template-columns:minmax(0,1fr)}
   .cal{gap:4px}.cal-d{height:46px;padding:5px 6px}.cal-d b{font-size:17px;right:6px;bottom:5px}
   .cab-der{align-items:flex-start}
-  .anotar{grid-template-columns:minmax(0,1fr)}
+  .anotar,.anotar:not(.dos),.anotar.dos{grid-template-columns:minmax(0,1fr)}
   .solo-celular{display:flex!important}.solo-compu{display:none!important}
   .rep-cuando{margin-left:0}
   .hb{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.hb-p{grid-column:1/-1;grid-row:2}

@@ -6,7 +6,7 @@
 <link rel="icon" type="image/webp" href="/recursos/img/icono.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/recursos/estilo.css?v=4"></head>
+<link rel="stylesheet" href="/recursos/estilo.css?v=5"></head>
 <body>
 <div id="tip" class="tip" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -113,6 +113,14 @@
         <div class="card-cab"><div><h3>Movimientos recientes</h3><p class="nota">Ventas y reembolsos que avisó la tienda</p></div></div>
         <div class="movs" id="paMovs"></div>
         <details><summary>Ver los últimos 100 movimientos</summary><div class="tabla"><table id="tablaVentas"></table></div></details>
+        <details id="cajaCorreo"><summary>Borrar el correo de un comprador</summary>
+          <p class="nota">Úsalo cuando un comprador te pida borrar sus datos. La venta queda anotada sin su correo y su código sigue funcionando, pero ya no se le puede reenviar. El aviso de esa venta que te llegó por correo lo borras tú.</p>
+          <div class="anotar dos">
+            <div class="campo"><label for="inCorreo">Correo del comprador</label><input id="inCorreo" class="control" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="nombre@correo.com"></div>
+            <div class="campo"><button id="btnCorreo" class="btn" type="button">Borrar correo</button></div>
+          </div>
+          <p id="errCorreo" class="error" role="alert"></p>
+        </details>
       </div>
       <div class="card" id="cardJuegos">
         <div class="card-cab"><div><h3>Pagos de los portales de juegos</h3><p class="nota">Los portales pagan una vez al mes a tu PayPal. Cuando llegue el correo del pago, anótalo aquí para verlo separado de Mirage.</p></div><div class="cifras" id="paJuegosCif"></div></div>
@@ -178,6 +186,6 @@
 </div>
 <script src="/recursos/piezas.js?v=3" defer></script>
 <script src="/recursos/animar.js?v=1" defer></script>
-<script src="/recursos/panel.js?v=7" defer></script>
+<script src="/recursos/panel.js?v=8" defer></script>
 <script src="/recursos/entrada.js?v=1" defer></script>
 </body></html>

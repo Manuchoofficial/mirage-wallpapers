@@ -867,6 +867,26 @@
       .then(function () { b.disabled = false; });
   }
   $("btnAnotar").addEventListener("click", function () { enviarIngreso("/panel/ingreso", { portal: $("inPortal").value, monto: $("inMonto").value.trim(), fecha: $("inFecha").value, nota: $("inNota").value.trim() }); });
+  /** POST /panel/correo/borrar: un comprador pidió que borremos su correo. La venta y su código siguen. */
+  function borrarCorreo() {
+    var c = codigo(); if (!c) { salir(); return; }
+    var b = $("btnCorreo"), en = $("inCorreo"), er = $("errCorreo"), correo = en.value.trim(); er.textContent = "";
+    if (!correo || !en.checkValidity()) { er.textContent = "Escribe el correo completo, por ejemplo nombre@correo.com."; en.focus(); return; }
+    if (!window.confirm("¿Borrar " + correo + " del registro de ventas?\n\nNo se puede deshacer. Su código sigue funcionando, pero ya no se le puede reenviar.")) return;
+    b.disabled = true;
+    fetch("/panel/correo/borrar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: c, email: correo }), cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (x) { return x.json().catch(function () { return { ok: false }; }).then(function (j) { j._s = x.status; return j; }); })
+      .then(function (j) {
+        if (j.ok && !j.ventas && !j.compras) { er.textContent = "Ese correo no está en el registro. Revisa que esté bien escrito."; return; }
+        if (j.ok) { en.value = ""; aviso("Correo borrado del registro de ventas"); cargar(c, false); return; }
+        if (j._s === 401) { salir("Tu sesión cambió. Vuelve a entrar."); return; }
+        er.textContent = j._s === 429 ? "Espera un minuto y prueba otra vez." : j.error === "dato" ? "Escribe el correo completo, por ejemplo nombre@correo.com." : "No se pudo borrar. Prueba otra vez.";
+      })
+      .catch(function () { er.textContent = "Sin conexión. Prueba otra vez."; })
+      .then(function () { b.disabled = false; });
+  }
+  $("btnCorreo").addEventListener("click", borrarCorreo);
+  $("inCorreo").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); borrarCorreo(); } });
   $("btnTodos").addEventListener("click", function () { if (idsTodos.length && confirm("¿Marcar los " + idsTodos.length + " reportes nuevos como resueltos?")) moderar(idsTodos.slice(), "resuelto"); });
   $("btnIrAnotar").addEventListener("click", function () { location.hash = "pagos"; setTimeout(function () { $("cardJuegos").scrollIntoView({ behavior: "smooth", block: "start" }); $("inMonto").focus({ preventScroll: true }); }, 60); });
   try { $("inFecha").value = new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" }); } catch (e) {}
