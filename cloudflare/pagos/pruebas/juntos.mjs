@@ -20,6 +20,8 @@ async function comprar(l) {
   o.h = await o.ver(); o.codigo = codigo(o.h); o.cap = (await todo()).ordenes.find((x) => x.id === orden).cap;
   return o;
 }
+// Los avisos al dueño salen por Brevo (el correo de la cuenta de Resend aquí es otro): son los que no van al comprador
+const alDueno = async (texto) => (await cartas('brevo', texto)).filter((c) => c.to[0].email !== 'comprador@ejemplo.test');
 const cartas = async (por, texto) => (await todo()).cartas.filter((c) => c.por === por && JSON.stringify(c).includes(texto));
 
 await modo({});
@@ -30,10 +32,10 @@ let c = await cartas('brevo', a.codigo);
 va('un solo correo al comprador, en español', c.length === 1 && c[0].to[0].email === 'comprador@ejemplo.test' && c[0].subject === 'Tu código de Mirage Pro', c.map((x) => [x.to, x.subject]));
 va('el correo confirma lo que aceptó, cuánto pagó y a quién', [c[0].htmlContent, c[0].textContent].every((t) => t.includes('así que la venta es final') && t.includes('https://miragewallpapers.com/terminos') && !t.includes('terminos-en') && t.includes(`4.99 USD · PayPal ${a.cap}`) && t.includes('Farcholabs LLC')), c[0].textContent);
 await espera(600);
-c = await cartas('resend', a.cap);
-va('un aviso de venta al dueño, con lo que queda', c.length === 1 && c[0].subject.includes('4.99 USD (PayPal') && c[0].html.includes('4.53 USD'), c.map((x) => x.subject));
+c = await alDueno(a.cap);
+va('un aviso de venta al dueño, con lo que queda', c.length === 1 && c[0].subject.includes('4.99 USD (PayPal') && c[0].htmlContent.includes('4.53 USD'), c.map((x) => x.subject));
 await a.ver(); await aviso('PAYMENT.CAPTURE.COMPLETED', { custom_id: a.id });
-va('recargar y el aviso de PayPal no mandan otro correo', (await cartas('brevo', a.codigo)).length === 1 && (await cartas('resend', a.cap)).length === 1);
+va('recargar y el aviso de PayPal no mandan otro correo', (await cartas('brevo', a.codigo)).length === 1 && (await alDueno(a.cap)).length === 1 && !(await cartas('resend', a.cap)).length);
 
 const equipos = [];
 for (const p of ['mac', 'linux', 'android', 'nav']) equipos.push([p, await activar(a.codigo, p)]);
@@ -46,11 +48,22 @@ va('la venta sale en el panel', ventas.length === 1 && ventas[0].monto === 499 &
 await modo({ correo: 'caido' });
 const b = await comprar('de');
 va('con el correo caído el código sale igual, sin prometer el correo', b.codigo && b.codigo !== a.codigo && b.h.includes('Kopier ihn') && !b.h.includes('ejemplo.test'), b.h.slice(-900));
+c = await cartas('resend', b.cap);
+va('y el aviso de venta no se pierde: sale por Resend', c.some((x) => x.subject.startsWith('✅ Payment Approved')), c.map((x) => x.subject));
 await modo({}); for (let i = 0; i < 20 && !(await cartas('brevo', b.codigo)).length; i++) await espera(1000);
 c = await cartas('brevo', b.codigo);
 va('y el correo sale solo después, en alemán', c.length === 1 && c[0].subject === 'Dein Mirage-Pro-Code' && c[0].textContent.includes('Widerrufsrecht') && c[0].textContent.includes('/terminos-en'), c.length);
 await espera(400); const h = await b.ver();
 va('ahora la página sí dice a dónde se mandó', codigo(h) === b.codigo && h.includes('c••••••@ejemplo.test'));
+
+// PayPal rechaza la tarjeta: 🔴 al dueño una vez, y si después paga, ✅
+await modo({ pago: 'INSTRUMENT_DECLINED' });
+const r1 = await comprar('fr'); await espera(600);
+c = await alDueno(r1.orden);
+va('tarjeta rechazada: sin código, y «Payment Declined» al dueño', !r1.codigo && c.length === 1 && c[0].subject.startsWith('🔴 Payment Declined · 4.99 USD (PayPal') && c[0].htmlContent.includes('no aceptó la tarjeta'), c.map((x) => x.subject));
+await modo({}); await fetch(P + '/aprobar?token=' + r1.orden, { redirect: 'manual' });
+const r2 = codigo(await r1.ver()), cap1 = (await todo()).ordenes.find((x) => x.id === r1.orden).cap; await espera(600);
+va('si después paga con otra, sale el código y «Payment Approved»', /^MIRAGE-PRO-/.test(r2 || '') && (await alDueno(cap1)).some((x) => x.subject.startsWith('✅ Payment Approved')) && (await alDueno(r1.orden)).length === 1);
 
 const re = await pro('/kofi/reenviar', { email: 'comprador@ejemplo.test' }); await espera(800);
 if (re.error === 'espera') console.log('---- el reenvío solo sale cada 10 minutos por correo: espera, o usa otra carpeta de datos');

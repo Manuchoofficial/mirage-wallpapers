@@ -36,7 +36,7 @@ export class Compra extends DurableObject {
       let r = c.estado === 'revision' ? null : await pedir(this.env, 'POST', '/v2/checkout/orders/' + c.orden + '/capture', '{}');
       if (!r || r.problema === 'ORDER_ALREADY_CAPTURED') r = await pedir(this.env, 'GET', '/v2/checkout/orders/' + c.orden);
       if (r.problema === 'ORDER_NOT_APPROVED' || r.status === 404) return c;
-      if (r.status === 422) { console.error('PayPal no aceptó el pago', c.compra, r.problema); return this.guardar(c, { estado: 'rechazada' }); } // tarjeta, país o cuenta: no se cobró nada
+      if (r.status === 422) { console.error('PayPal no aceptó el pago', c.compra, r.problema); return this.avisar(await this.guardar(c, { estado: 'rechazada' }), 'rechazado', r.problema); } // tarjeta, país o cuenta: no se cobró nada
       if (!r.ok) throw new Error('PayPal no cobró: ' + r.status + ' ' + r.problema);
       return this.anotarPago(c, r.datos);
     });
@@ -47,16 +47,25 @@ export class Compra extends DurableObject {
     if (!cap) return c;
     const quien = orden.payer || (orden.payment_source || {}).paypal || {}, n = quien.name || {};
     const datos = { captura: cap.id, correo: quien.email_address || c.correo || '', nombre: [n.given_name, n.surname].filter(Boolean).join(' ') };
-    if (cap.status === 'PENDING') return this.guardar(c, { ...datos, estado: 'revision' });
+    if (cap.status === 'PENDING') return this.avisar(await this.guardar(c, { ...datos, estado: 'revision' }), 'revision', (cap.status_details || {}).reason);
     if (cap.status === 'REFUNDED') return this.guardar(c, { ...datos, estado: 'devuelta' });
-    if (!['COMPLETED', 'PARTIALLY_REFUNDED'].includes(cap.status)) return this.guardar(c, { ...datos, estado: 'rechazada' });
+    if (!['COMPLETED', 'PARTIALLY_REFUNDED'].includes(cap.status)) return this.avisar(await this.guardar(c, { ...datos, estado: 'rechazada' }), 'rechazado', (cap.status_details || {}).reason || cap.status);
     if (cap.amount.value !== c.monto || cap.amount.currency_code !== 'USD' || (cap.custom_id || u.custom_id) !== c.compra) {
       console.error('El pago no cuadra', c.compra, cap.id);
-      return this.guardar(c, { ...datos, estado: 'alerta' });
+      return this.avisar(await this.guardar(c, { ...datos, estado: 'alerta' }), 'alerta', '', cap.amount);
     }
     const neto = cap.seller_receivable_breakdown || {};
     await this.guardar(c, { ...datos, estado: 'pagada', pagada: Date.now(), comision: (neto.paypal_fee || {}).value || null });
     return this.entregar(c);
+  }
+
+  /** Un correo al dueño, uno solo por compra y tipo. Va aparte: si falla, la compra sigue igual y solo queda en el registro. */
+  async avisar(c, tipo, motivo, pagado) {
+    if ((c.avisos || []).includes(tipo)) return c;
+    await this.guardar(c, { avisos: [...(c.avisos || []), tipo] });
+    const m = pagado || { value: c.monto, currency_code: 'USD' };
+    this.ctx.waitUntil(this.pro('avisar', { tx: c.captura || c.orden, tipo, motivo: motivo || '', monto: m.value, moneda: m.currency_code, prueba: this.env.PAYPAL_MODO !== 'real' }).catch((e) => console.error('No salió el aviso', tipo, c.compra, String(e))));
+    return c;
   }
 
   /** Le pide el código a mirage-pro. Si no contesta, lo sigue intentando sola: el cliente ya pagó. Si el código salió pero el

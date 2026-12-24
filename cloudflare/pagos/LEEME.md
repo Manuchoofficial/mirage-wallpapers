@@ -15,6 +15,18 @@ Con `prueba: true` (PayPal sin dinero real) hace falta `PAYPAL_PRUEBAS = "1"` en
 
 La página `/kofi` («¿No te llegó tu código?») encuentra también las compras de PayPal.
 
+## Correos al dueño
+
+Los manda `mirage-pro` al correo que dice `AVISOS` en su `index.js` (por Resend, y por Brevo si Resend no puede):
+
+- 🟡 Payment Normal: tocaron «Comprar» en la web o en una app.
+- ✅ Payment Approved: pagó. Si PayPal lo está revisando, antes llega 🟠 Payment Pending.
+- 🔴 Payment Declined: PayPal rechazó el pago, con el motivo. Uno por compra. Si la tarjeta falla dentro de la propia página de PayPal, no nos lo dice: llega el siguiente.
+- 🔴 Payment Not Completed: pasaron 40 minutos y no pagó.
+- ⚠️ Pago que no cuadra: entró plata, pero no 4.99 USD. No sale código; se revisa a mano.
+
+Pruebas: `node prueba-avisos.mjs` en `mirage-pro` y `pruebas/juntos.mjs` aquí. Después de publicar, `/aviso/prueba` de `mirage-pro` manda uno de ejemplo (uno al día).
+
 ## Venta final y la casilla
 
 La venta es final, con tres excepciones: el código no funciona y no se puede arreglar, se cobró dos veces o la ley del país del comprador lo exige. En la Unión Europea hay 14 días para arrepentirse, y solo se pierden si la persona lo acepta antes de pagar y se le confirma por escrito. Por eso:

@@ -21,6 +21,8 @@ async function aprobar(o) { const r = await fetch(P + '/aprobar?token=' + o.orde
 async function volver(o, galleta = o.galleta) { const r = await fetch(o.vuelta, { headers: { Cookie: galleta } }); return { s: r.status, h: await r.text() }; }
 const aviso = (tipo, resource, sig = 'buena') => fetch(W + '/aviso', { method: 'POST', headers: { 'paypal-transmission-sig': sig, 'paypal-transmission-id': 'x', 'paypal-transmission-time': 't', 'paypal-auth-algo': 'a', 'paypal-cert-url': 'https://api.paypal.com/c.pem' }, body: JSON.stringify({ event_type: tipo, resource }) }).then(async (r) => ({ s: r.status, j: await r.json() }));
 const codigo = (h) => (/id="codigo">([^<]+)</.exec(h) || [])[1];
+// Los correos que se le mandarían al dueño por esta compra (van aparte de la respuesta: se les da un momento)
+const avisosDe = async (o) => { await espera(400); await datos(o); return (await todo()).avisos.filter((x) => [o.orden, o.cap].includes(x.tx)); };
 const miCodigo = async (o) => (await todo()).codigos.filter((c) => c.tx === (o.cap || '-'))[0];
 const datos = async (o) => { const { id, ...d } = (await todo()).ordenes.find((x) => x.id === o.orden); return Object.assign(o, d); };
 
@@ -98,6 +100,7 @@ const pruebas = {
   async 'pago en revisión'() {
     await modo({ pago: 'PENDING' }); const o = await aprobar(await crear()), v = await volver(o); await datos(o);
     va('sin código todavía', !codigo(v.h) && v.h.includes('PayPal está revisando') && !(await miCodigo(o)), v.h.slice(-500));
+    await volver(o); const a = await avisosDe(o); va('le avisa una vez al dueño', a.length === 1 && a[0].tipo === 'revision', a);
     await cambia({ orden: o.orden, estadoCap: 'COMPLETED' }); await aviso('PAYMENT.CAPTURE.COMPLETED', { custom_id: o.id }); const w = await volver(o); va('al aprobarse sale', codigo(w.h) && (await datos(o)).cobros === 1); await modo();
   },
   async 'idioma y país de cada comprador'() {
@@ -111,13 +114,16 @@ const pruebas = {
   },
   async 'PayPal no acepta a esa persona (país o cuenta)'() {
     await modo({ pago: 'PAYER_CANNOT_PAY' }); const o = await aprobar(await crear()), v = await volver(o); await modo(); await datos(o); va('dice que no se cobró', o.cobros === 0 && v.h.includes('No se cobró nada'), v.h.slice(-400));
+    const a = await avisosDe(o); va('le avisa al dueño por qué', a.length === 1 && a[0].tipo === 'rechazado' && a[0].motivo === 'PAYER_CANNOT_PAY' && a[0].monto === '4.99' && a[0].prueba === true, a);
   },
   async 'tarjeta rechazada'() {
-    await modo({ pago: 'INSTRUMENT_DECLINED' }); const o = await aprobar(await crear()), v = await volver(o); await modo();
+    await modo({ pago: 'INSTRUMENT_DECLINED' }); const o = await aprobar(await crear()), v = await volver(o); await aprobar(o); await volver(o); await modo();
+    const a = await avisosDe(o); va('dos rechazos de la misma compra, un solo aviso', a.length === 1 && a[0].motivo === 'INSTRUMENT_DECLINED', a);
     va('ofrece otra forma de pago', !codigo(v.h) && v.h.includes('Elegir otra forma de pago') && v.h.includes('/pagar?token=' + o.orden), v.h.slice(-500));
     await aprobar(o); const w = await volver(o); va('el segundo intento funciona', codigo(w.h) && (await datos(o)).cobros === 1);
+    va('y al pagar no llega otro rechazo', (await avisosDe(o)).length === 1);
   },
-  async 'monto que no cuadra'() { await modo({ monto: '0.01' }); const o = await aprobar(await crear()), v = await volver(o); await modo(); await datos(o); va('no entrega', !codigo(v.h) && !(await miCodigo(o)) && v.h.includes('Todavía no pudimos'), v.h.slice(-400)); },
+  async 'monto que no cuadra'() { await modo({ monto: '0.01' }); const o = await aprobar(await crear()), v = await volver(o); await modo(); await datos(o); va('no entrega', !codigo(v.h) && !(await miCodigo(o)) && v.h.includes('Todavía no pudimos'), v.h.slice(-400)); const a = await avisosDe(o); va('le avisa al dueño con lo que entró', a.length === 1 && a[0].tipo === 'alerta' && a[0].monto === '0.01', a); },
   async 'PayPal cobra y se corta la respuesta'() { await modo({ paypal: 'corta' }); const o = await aprobar(await crear()), v = await volver(o); va('no miente', !codigo(v.h) && v.h.includes('No pagues otra vez'), v.h.slice(-400)); const w = await volver(o); await datos(o); va('se recupera sin cobrar otra vez', codigo(w.h) && o.cobros === 1, o.cobros); },
   async 'PayPal caído'() { await modo({ paypal: 'caido' }); const o = await crear(); va('avisa', o.s >= 500 && o.j.error === 'paypal', o); await modo(); },
   async 'mirage-pro caído'() {

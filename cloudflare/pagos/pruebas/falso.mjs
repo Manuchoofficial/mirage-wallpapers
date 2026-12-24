@@ -11,7 +11,7 @@ import { webcrypto } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const AQUI = fileURLToPath(new URL('.', import.meta.url)), YO = 'http://localhost:8798';
-const ordenes = new Map(), capturas = new Map(), codigos = new Map(), correos = [], cartas = [], pases = { pedidos: 0 };
+const ordenes = new Map(), capturas = new Map(), codigos = new Map(), correos = [], cartas = [], avisos = [], pases = { pedidos: 0 };
 let modo = { pago: 'COMPLETED', pro: 'bien', paypal: 'bien', correo: 'bien', monto: null };
 // como los de PayPal, no se repiten aunque se reinicie con los datos de antes
 const VEZ = Date.now().toString(36).toUpperCase(); let n = 0; const id = (p) => p + VEZ + String(++n).padStart(4, '0');
@@ -26,11 +26,12 @@ http.createServer(async (q, s) => {
   const falla = (c, issue) => di(c, { name: 'UNPROCESSABLE_ENTITY', details: [{ issue }] });
   let m;
   if (r === '/_modo') { Object.assign(modo, JSON.parse(cuerpo)); return di(200, modo); }
-  if (r === '/_todo') return di(200, { ordenes: [...ordenes.values()], codigos: [...codigos.values()], correos, cartas, pases });
+  if (r === '/_todo') return di(200, { ordenes: [...ordenes.values()], codigos: [...codigos.values()], correos, cartas, avisos, pases });
   if (r === '/_cambia') { const c = JSON.parse(cuerpo), o = ordenes.get(c.orden); Object.assign(o, c); return di(200, o); }
 
   if (r.startsWith('/_correo/')) { // lo que el mirage-pro de verdad le manda a Brevo (compradores) y a Resend (dueño)
     if (modo.correo === 'caido' && r.endsWith('brevo')) return di(500, {});
+    if (r.endsWith('resend') && JSON.parse(cuerpo).to[0] !== 'dueno@ejemplo.test') return di(403, {}); // gratis solo le escribe al correo de su cuenta
     cartas.push({ por: r.slice(9), ...JSON.parse(cuerpo) }); return di(200, { ok: true });
   }
   // ---- mirage-pro ----
@@ -42,6 +43,7 @@ http.createServer(async (q, s) => {
       if (!codigos.has(d.tx)) { codigos.set(d.tx, { ...d, codigo: 'MIRAGE-PRUE-BA' + String(codigos.size + 10) + '-DEMO', activo: true }); correos.push(d.email); }
       return di(200, { ok: true, codigo: codigos.get(d.tx).codigo });
     }
+    if (r.endsWith('/avisar')) { avisos.push(d); return di(200, { ok: true }); }
     if (r.endsWith('/quitar')) { const c = codigos.get(d.tx); if (c) c.activo = false; return di(200, { ok: true }); }
   }
   // ---- PayPal ----
