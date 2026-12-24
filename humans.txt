@@ -1,5 +1,6 @@
 /* TEAM */
 Creator: Manuchoofficial
+Company: Farcholabs LLC (Wyoming, USA)
 Role: Independent developer (apps, website, Mirage Originals)
 GitHub: https://github.com/Manuchoofficial
 Contact: miragewallpapers.soporte [at] gmail.com

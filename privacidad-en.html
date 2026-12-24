@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy – Mirage Wallpapers</title>
+<meta name="description" content="Mirage Wallpapers privacy: no accounts, no ads and no tracking. What data leaves your device, when, and who receives it.">
+<link rel="canonical" href="https://miragewallpapers.com/privacidad-en">
+<link rel="alternate" hreflang="es" href="https://miragewallpapers.com/privacidad">
+<link rel="alternate" hreflang="en" href="https://miragewallpapers.com/privacidad-en">
+<link rel="alternate" hreflang="x-default" href="https://miragewallpapers.com/privacidad-en">
+<link rel="icon" href="img/icono.png">
+<style>
+body{margin:0;background:#000000;color:#E5E5EA;font:16px/1.65 -apple-system,Inter,Segoe UI,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:36px;line-height:1.15;margin:0 0 6px;color:#F5F5F7}h2{font-size:20px;margin:34px 0 8px;color:#F5F5F7}
+p,li{color:#D0D0D6;overflow-wrap:break-word}li+li{margin-top:8px}a{color:#8AB4FF}small{color:#A1A1A9}
+.arriba{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}.arriba a{display:inline-block;padding:8px 0}
+a:focus-visible{outline:3px solid #8AB4FF;outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<p class="arriba"><a href="./">← Back to Mirage</a><a href="privacidad.html" hreflang="es" lang="es">Español</a></p>
+<h1>Privacy</h1>
+<small>Last updated: December 23, 2026</small>
+
+<h2>Who is responsible for your data</h2>
+<p>Farcholabs LLC, the company behind Mirage Wallpapers, registered in Wyoming, United States. Write to miragewallpapers.soporte@gmail.com with any question about your data.</p>
+
+<h2>In short</h2>
+<p>Mirage has no accounts, no ads and no tracking. Your wallpapers, your videos and your settings stay on your device. We count how many people use the app, anonymously. If you buy Mirage Pro, we keep the data of that purchase (see below).</p>
+
+<h2>What leaves your device</h2>
+<ul>
+<li><strong>Once a day, to count users:</strong> the app sends our server a random number created when you install it (it doesn't come from your device, your account or your purchase code), the type of device (Mac, Windows or Android) and the app version. The server only keeps an encrypted digest of that number and doesn't keep your IP address. It is only used to know how many people use Mirage each day and on which version; we don't know who you are. We also add up a total per hour of the day (for example, “12 people at 8 p.m.”), with no data about any person.</li>
+<li><strong>To look for updates:</strong> when you open the app and every 12 hours, the app downloads from this website a small public file with the latest version number. It sends no data about you. If you tap “Update”, it downloads the new version from GitHub, where Mirage downloads are hosted.</li>
+<li><strong>If you activate Mirage Pro:</strong> your license code is sent to our server (Cloudflare), which checks it against its purchase records (or with Payhip, if you bought there before). A device identifier goes with the code: an anonymous code calculated from your device's identifier (on Mac, the hardware one; on Windows, the machine one; on Android, the ANDROID_ID) and passed through a cryptographic digest so that the real value never leaves your device. It isn't linked to your name or your account. It is only used so that each code works on up to 1 Mac, 1 PC, 1 Android and 1 browser. The type of device and the name your device has in the system (for example “Ana's MacBook”) are also sent, only to show them in “My devices” so you can recognize each one. If you use a gift code, the person who gave it to you also sees in their gift list the type and name of the devices that use it and since when (never the identifier). We don't send your email or any other data. The app checks the code again from time to time.</li>
+<li><strong>If you move Pro to another device:</strong> the device that already has Pro asks our server for a short 6-character code. While that code is valid (10 minutes at most), the server keeps your purchase code encrypted with a key derived from the short code, so it can't be read without it; it is deleted as soon as the other device uses it. The other device sends the short code and its anonymous identifier, just like when you activate Pro.</li>
+<li><strong>If you start the free 1-day trial:</strong> only that same anonymous device identifier is sent to our server, so that the trial is used once per device.</li>
+<li><strong>If you use “Invite a friend”:</strong> that same anonymous device identifier is sent to our server (and the invitation code, if you redeem one), to add the days of Pro. To prevent abuse, we count how many codes are redeemed per connection each day, with a digest of your connection (not the IP address) that is only kept that day.</li>
+<li><strong>If you turn on live weather (Mac):</strong> when you type your city, that name is sent once to Open-Meteo (open-meteo.com) to find its coordinates. After that, every 30 minutes at most, the app sends Open-Meteo those approximate city coordinates (not your GPS location) to get the current weather. If you don't turn it on, nothing is sent. You can turn it off whenever you want.</li>
+<li><strong>If you use “Add wallpapers” or “Explore”:</strong> the app opens public wallpaper websites, just like a browser. Those websites have their own policies.</li>
+<li><strong>If you use the Mirage browser extension (new tab):</strong> your photos and videos are kept only in your browser and are never uploaded. The search box uses the search engine you already have in your browser; the extension doesn't change it or see what you search for. Only if you activate Mirage Pro in the extension, your code and a random identifier created when you install it (unrelated to your device, your account or your browser) are sent to our server, just like in the app, and the extension downloads the Pro Originals from there.</li>
+<li><strong>If you tap “Buy Mirage Pro” in the app:</strong> the app tells our server that someone opened the payment page, just like the website does (see “This website”).</li>
+<li><strong>If you buy Pro:</strong> PayPal processes the payment. We never see your card. PayPal gives us the email and name on your PayPal account, the amount and the payment number. With that:
+<ul>
+<li>We create your code and email it to you with Brevo, an email service. We don't keep the code in readable form, only a cryptographic digest.</li>
+<li>We record the sale in a private log that only the owner of Mirage can see: your email, the amount, the date and the payment number. We use it to give you support and for accounting.</li>
+<li>The owner of Mirage gets a sale notice by email, sent with Resend, another email service. It includes your email, your name, the amount and the payment number.</li>
+<li>The payment page records that you accepted the terms and when, the payment number and your masked email (for example, a••••@gmail.com). It keeps your code for 30 days, to show it in the browser where you bought it, and then deletes it.</li>
+</ul>
+If we refund you, your code stops giving you Pro. Earlier purchases made on Ko-fi or Payhip were processed by them and still work the same; those sales are also in the private log.</li>
+<li><strong>If you type a question to the assistant:</strong> it is sent to our server (Cloudflare), together with the last things you said in that chat, only to answer it with an AI; it isn't stored. For the daily question limit we only count how many you ask, with a digest of your connection (not the IP address) that is deleted the next day. The suggested questions and the offline answers stay on your device.</li>
+</ul>
+
+<h2>What we don't do</h2>
+<ul>
+<li>We don't sell your data or give it to advertisers. Only the services that make Mirage work receive it (see “Services we use”).</li>
+<li>We don't use third-party analytics, advertising or tracking cookies in the app; only the anonymous usage count above.</li>
+<li>The app does not include adult content.</li>
+</ul>
+
+<h2>This website</h2>
+<ul>
+<li>It uses no cookies, analytics or ads. The payment page (pagos.miragewallpapers.com) uses a single, necessary cookie that lasts 30 days, so that your code is only shown in the browser where you bought it.</li>
+<li>When you tap “Buy Mirage Pro”, the website tells our server that someone opened the payment page (only that and the approximate country; your name and email are not sent), so we know if someone is buying. To avoid repeating the notice, the server keeps a digest of your connection (not the IP address) for 30 minutes and counts how many times it happened that day.</li>
+<li>It remembers the language you choose by saving it only in your browser (local storage); it isn't sent anywhere.</li>
+<li><strong>The demo</strong> (<a href="demo/">Try Mirage in your browser</a>) works entirely inside your browser. What you choose (wallpaper, favorites, clock, language, window size) is saved in your browser's local storage, and the photos or videos you add are saved in its internal database (IndexedDB). None of that is uploaded or sent anywhere. To remove everything, use “Delete my demo data” in its Settings or clear the site's data in your browser.</li>
+<li>The question assistant sends what you type to our server (Cloudflare) only to answer it with an AI, and it isn't stored (we only count how many questions you ask per day, as in the app). The suggested questions are answered inside your browser.</li>
+<li>It is hosted on Cloudflare, which receives technical data about the visit such as your IP address. Fonts are loaded from Google Fonts, which also receives your IP address when they are downloaded.</li>
+<li>When you buy Pro, you pay on PayPal's page, which has its own privacy policy.</li>
+</ul>
+
+<h2>Services we use</h2>
+<p>Cloudflare (servers and the website), PayPal (payments), Brevo and Resend (purchase emails), GitHub (downloads), Google Fonts (website fonts) and Open-Meteo (weather, if you turn it on). They have servers in the United States and other countries, and each one has its own privacy policy.</p>
+
+<h2>How long we keep your data</h2>
+<ul>
+<li>Anonymous usage data is deleted after about 400 days.</li>
+<li>The sale record is kept for accounting and so we can help you with your code. You can ask us to delete your email from it.</li>
+</ul>
+
+<h2>Your rights</h2>
+<p>You can ask us to see, correct or delete the data of your purchase: write to us from the email address you bought with and we'll answer within 30 days at most. We keep it because it is needed to deliver what you bought and to meet accounting rules. If you aren't satisfied, you can complain to the data protection authority in your country.</p>
+
+<h2>Minors</h2>
+<p>Purchases must be made by an adult. If you think a minor gave us their data, write to us and we'll delete it.</p>
+
+<h2>Third-party content</h2>
+<p>The wallpapers you bring from other websites belong to their authors. Mirage doesn't host or sell them: Pro pays for the app, not for the content. If you are an author and want something removed, write to us.</p>
+
+<h2>Changes</h2>
+<p>If we change this page, the date at the top changes.</p>
+
+<h2>Contact</h2>
+<p id="contacto">Email: <a href="mailto:miragewallpapers.soporte@gmail.com">miragewallpapers.soporte@gmail.com</a></p>
+</main>
+</body>
+</html>

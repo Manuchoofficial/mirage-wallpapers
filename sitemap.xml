@@ -29,10 +29,30 @@
   </url>
   <url>
     <loc>https://miragewallpapers.com/privacidad</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miragewallpapers.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miragewallpapers.com/privacidad-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miragewallpapers.com/privacidad-en"/>
+  </url>
+  <url>
+    <loc>https://miragewallpapers.com/privacidad-en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miragewallpapers.com/privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miragewallpapers.com/privacidad-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miragewallpapers.com/privacidad-en"/>
   </url>
   <url>
     <loc>https://miragewallpapers.com/terminos</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miragewallpapers.com/terminos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miragewallpapers.com/terminos-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miragewallpapers.com/terminos-en"/>
+  </url>
+  <url>
+    <loc>https://miragewallpapers.com/terminos-en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://miragewallpapers.com/terminos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miragewallpapers.com/terminos-en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miragewallpapers.com/terminos-en"/>
   </url>
 </urlset>

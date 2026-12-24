@@ -24,14 +24,16 @@
     if (!datos || !datos[l]) return;
     var t = datos[l];
     document.querySelectorAll('[data-t]').forEach(function (e) { var v = t[e.getAttribute('data-t')]; if (v != null) e.textContent = v; });
-    root.lang = l; if (t.title) document.title = t.title;
+    root.lang = l;
+    document.querySelectorAll('a[href^="terminos"],a[href^="privacidad"]').forEach(function (a) { a.href = a.getAttribute('href').replace(/(-en)?\.html$/, (l === 'es' ? '' : '-en') + '.html'); });
+    if (t.title) document.title = t.title;
     var m = document.querySelector('meta[name="description"]'); if (m && t.desc) m.content = t.desc;
     if (sel) { sel.value = l; sel.setAttribute('aria-label', (t.langLabel || 'Idioma') + ' / Language'); }
     reloj();
   }
   function cargar(l) {
     if (l === PAG) { reloj(); return; }
-    fetch('wem.json?v=8').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { datos = j; aplicar(l); }).catch(function () {});
+    fetch('wem.json?v=10').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) { datos = j; aplicar(l); }).catch(function () {});
   }
   if (sel) sel.onchange = function () {
     var l = sel.value; try { localStorage.setItem('mirageLang', l); } catch (_) {}
