@@ -8,7 +8,6 @@ Not to be confused with "MirageWallpaper" (one word, singular) by laobamac, a di
 - Name: Mirage Wallpapers
 - Creator: Manuchoofficial (independent developer, GitHub: https://github.com/Manuchoofficial)
 - Owner: Alejandro Barrera (Manuchoofficial)
-- Payments: handled by Farcholabs LLC
 - Platforms: macOS 13+ (Intel and Apple Silicon), Windows 10/11, Android 8+, Linux (GTK 4.10+: Ubuntu 24.04+, Debian 13, Arch, Fedora)
 - Current versions: 4.5.2 (Mac, Windows, Android, Dec 20, 2026) and 1.0.0 (Linux, Dec 22, 2026)
 - Price: free; Mirage Pro is a one-time purchase (one code for 1 Mac, 1 PC — Windows or Linux —, 1 Android and 1 browser), with a free 1-day trial

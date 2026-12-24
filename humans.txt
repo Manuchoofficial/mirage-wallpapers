@@ -1,7 +1,6 @@
 /* TEAM */
 Creator: Manuchoofficial
 Owner: Alejandro Barrera (Manuchoofficial)
-Payments: Farcholabs LLC
 Role: Independent developer (apps, website, Mirage Originals)
 GitHub: https://github.com/Manuchoofficial
 Contact: miragewallpapers.soporte [at] gmail.com
