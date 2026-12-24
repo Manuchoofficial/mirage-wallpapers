@@ -210,6 +210,8 @@ Yes. On Firefox and Edge, get it from the store in one click (links at https://m
 
 ## Changelog
 
+- **4.7.0, Linux 1.0.3 and extension 1.0.7 (2026-12-24):** Mirage Pro is paid with PayPal: 4.99 USD, one payment, final sale, with the code right away. Codes bought before keep working. Help updated.
+- **4.6.0–4.6.2 (2026-12-23):** new Android design with full-screen Originals and a sun dial; free 1-day trial; Mirage no longer opens on top of a game; gallery cards no longer turn black when scrolling fast; new drawings for 9 Originals.
 - **Firefox extension 1.0.3 (2026-12-22):** published on addons.mozilla.org as “Mirage – Live Wallpaper New Tab”: an animated wallpaper and a big clock on every new tab, 3 free Originals, and Mirage Pro works on 1 browser besides the Mac, PC and Android.
 - **Linux 1.0.0 (2026-12-22):** first Linux release. Same design as the Mac app: gallery, Originals, Explore (DesktopHut and Coverr with WebKitGTK 6), Downloaded, My uploads, Help with the assistant, rename, multi-monitor, pause with full-screen apps (Hyprland) and on battery. Packages: .deb, PKGBUILD (Arch) and .tar.gz.
 - **4.5.2 (2026-12-20):** Mirage Pro sold through Ko-fi with the code by email; gift codes show which devices use them; Windows Explore warns about Wallpaper Engine-only (.zip) wallpapers; texts updated in 10 languages.
