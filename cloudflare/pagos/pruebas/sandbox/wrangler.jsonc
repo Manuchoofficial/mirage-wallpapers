@@ -1,0 +1,13 @@
+// El PayPal de prueba DE VERDAD (sandbox, sin dinero real) con un mirage-pro de mentira. Se levanta con: falso.mjs <carpeta de datos> sandbox
+// El secreto va en .dev.vars, al lado de este archivo, y no se guarda en git: lo escribe guardar-clave.sh
+{
+  "name": "mirage-pagos",
+  "compatibility_date": "2026-12-01",
+  "main": "../../index.js",
+  "assets": { "directory": "../../public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+  "services": [{ "binding": "PRO", "service": "mirage-pro" }],
+  "durable_objects": { "bindings": [{ "name": "COMPRAS", "class_name": "Compra" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Compra"] }],
+  "ratelimits": [{ "name": "LIMITADOR", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } }],
+  "vars": { "PAYPAL_MODO": "prueba", "PAYPAL_PAIS": "CO", "PAYPAL_CLIENT_ID": "BAAN-TurhASAZPnwuw8p94PQ2ydhIzRryhtd70GNlx0JoarE4N_lxtDQblieETP3Y4mozEqet_mqfCmCVc", "PAYPAL_WEBHOOK_ID": "", "CLAVE_INTERNA": "clave-de-prueba-de-este-computador" }
+}

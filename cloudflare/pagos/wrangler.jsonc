@@ -1,0 +1,25 @@
+// pagos.miragewallpapers.com: la compra de Mirage Pro con PayPal. comprar.html trae aquí a la gente.
+// Claves (nunca van en este archivo): PAYPAL_SECRET la guarda conectar-real.mjs en Cloudflare; CLAVE_INTERNA, al publicar (LEEME.md)
+{
+  "name": "mirage-pagos",
+  "account_id": "c836d47a21136144d6ee54fa4a56efe6",
+  "compatibility_date": "2026-12-01",
+  "main": "index.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+  // mirage-pro crea el código, lo manda por correo y lo apaga si hay reembolso
+  "services": [{ "binding": "PRO", "service": "mirage-pro" }],
+  // Una compra = un objeto con su propia memoria: así un pago nunca se cobra ni se entrega dos veces
+  "durable_objects": { "bindings": [{ "name": "COMPRAS", "class_name": "Compra" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Compra"] }],
+  "ratelimits": [{ "name": "LIMITADOR", "namespace_id": "4101", "simple": { "limit": 10, "period": 60 } }],
+  "vars": {
+    "PAYPAL_MODO": "real", // «prueba» = sandbox, sin dinero real; «real» = cobra de verdad
+    "PAYPAL_PAIS": "CO", // de dónde es la cuenta que cobra: con «CO» se avisa a quien compra desde Colombia que PayPal no deja pagar entre dos cuentas de allá
+    "PAYPAL_CLIENT_ID": "BAA1bSFDFpISzZ_CViWGwQWXEJv5PQOd-Ltzk3xQOmyCGFNn-tmIEa52L9ItAquWIzvJyApO_bhW0TgD1M", // de la app «Mirage»: conectar-real.mjs pone aquí el de la app real, con su webhook y el modo «real»
+    "PAYPAL_WEBHOOK_ID": "5JY059188X122810P"
+  },
+  "routes": [{ "pattern": "pagos.miragewallpapers.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false
+}
