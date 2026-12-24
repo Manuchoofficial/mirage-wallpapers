@@ -32,7 +32,9 @@ Si un comprador pide borrar sus datos: admin → Pagos → «Borrar el correo de
 
 Las apps también tienen que decir 4.99 USD antes de cobrar de verdad.
 
-Falta escribir en `textos.js` (`activar`) cómo se pone el código en Linux y en la extensión del navegador: hay que preguntarle a Emmanuel cómo se llaman los botones.
+Los pasos para poner el código (`activar` en `textos.js`) son los mismos en `faq.json` y en `CORREO_PAYPAL` de `mirage-pro`: si cambia un botón en las apps, hay que cambiarlos en los tres. Los nombres de Linux y de la extensión solo los sabemos en español (24 dic); en los otros 9 idiomas se explica dónde está cada botón, sin poner el nombre entre comillas.
+
+Al cambiar `pagos.css` o `pagos.js`, sube `V` en `pagina.js`.
 
 ## Desde dónde se puede comprar
 

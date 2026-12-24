@@ -1,5 +1,7 @@
 // Las dos páginas: la de comprar y la de después del pago. Los textos están en textos.js
 import { TEXTOS, NOMBRES, BANDERAS } from './textos.js';
+/** Súbelo al cambiar pagos.css o pagos.js: el navegador los guarda una hora. */
+const V = 2;
 
 const WEB = 'https://miragewallpapers.com', SOPORTE = 'miragewallpapers.soporte@gmail.com';
 const seguro = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
@@ -31,7 +33,7 @@ function marco(env, l, titulo, cuerpo, menu) {
 <link rel="icon" href="/recursos/icono.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/recursos/pagos.css">
+<link rel="stylesheet" href="/recursos/pagos.css?v=${V}">
 </head>
 <body>
 <div class="lago" aria-hidden="true"><img src="/recursos/lago-noche.webp" alt="" class="ya" width="1920" height="1080"><img data-src="/recursos/lago-amanecer.webp" alt=""><img data-src="/recursos/lago-dia.webp" alt=""><img data-src="/recursos/lago-atardecer.webp" alt=""></div>
@@ -45,7 +47,7 @@ ${env.PAYPAL_MODO === 'real' ? '' : `<p class="prueba">${seguro(t.prueba)}</p>`}
 ${cuerpo}
 </main>
 <footer><a href="${legal(l, 'terminos')}">${seguro(t.terminos)}</a><a href="${legal(l, 'privacidad')}">${seguro(t.privacidad)}</a><a href="mailto:${SOPORTE}">${SOPORTE}</a></footer>
-<script src="/recursos/pagos.js" defer></script>
+<script src="/recursos/pagos.js?v=${V}" defer></script>
 </body>
 </html>`;
 }
@@ -76,7 +78,8 @@ export function paginaListo(env, l, v, id) {
 <output class="codigo" id="codigo">${seguro(v.codigo)}</output>
 <button type="button" class="pagar" id="copiar" data-copiado="${seguro(t.copiado)}">${seguro(t.copiar)}</button>
 <h2>${seguro(t.act_h)}</h2>
-<p>${seguro(t.activar)}</p>`;
+<ul class="pasos">${t.activar.map(([donde, como]) => `<li><b>${seguro(donde)}</b> ${seguro(como)}</li>`).join('')}</ul>
+<p>${seguro(t.act_fin)}</p>`;
   } else if (v.estado === 'entregada') [h, p] = dos('otro');
   else if (v.estado === 'pagada') { [h, p] = dos('pagada', '<div class="barra" aria-hidden="true"></div>'); if (v.suya) vigila = id; }
   else if (v.estado === 'revision') [h, p] = dos('revision');
