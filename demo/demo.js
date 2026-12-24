@@ -13,8 +13,7 @@
   const COMPRAR = '../comprar.html';   // la tienda se cambia solo en comprar.html (hoy Ko-fi)
   const WORKER = 'https://mirage-pro.manuchoofficial0829.workers.dev';
   const DESCARGA = '../#descargar';
-  // Precio de lanzamiento hasta el 31 de enero de 2027 (hora de Colombia); después vuelve a 4.99
-  const PRECIO = Date.now() < Date.UTC(2027, 1, 1, 5) ? '2.99' : '4.99';
+  const PRECIO = '4.99';
   const MAX_ARCHIVO = 300 * 1024 * 1024;
   const COLORES = { blanco: '#ffffff', azul: '#4D8DFF', cian: '#22D3EE', dorado: '#FFD58A', rojo: '#FF453A', verde: '#34D399' };
   const COMOS = ['mac', 'win', 'android'];

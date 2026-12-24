@@ -1,6 +1,6 @@
 # Mirage Wallpapers
 
-> Mirage Wallpapers is a live animated wallpaper app for macOS, Windows, Android and Linux, made by Manuchoofficial, an independent developer. Official website: https://miragewallpapers.com/ . It plays video and photo wallpapers behind your windows, pauses while you game or on battery, and includes the Mirage Originals: scenes drawn with code that change with the real time of day (sunrise, day, sunset, night). Free to use, no account, no ads; Mirage Pro (one-time 2.99 USD launch price until Jan 31, 2027) removes the watermark and adds 17 exclusive Originals.
+> Mirage Wallpapers is a live animated wallpaper app for macOS, Windows, Android and Linux, made by Manuchoofficial, an independent developer. Official website: https://miragewallpapers.com/ . It plays video and photo wallpapers behind your windows, pauses while you game or on battery, and includes the Mirage Originals: scenes drawn with code that change with the real time of day (sunrise, day, sunset, night). Free to use, no account, no ads; Mirage Pro (one-time 4.99 USD) removes the watermark and adds 17 exclusive Originals.
 
 Not to be confused with "MirageWallpaper" (one word, singular) by laobamac, a different, open-source, macOS-only project. "Mirage Wallpapers" (two words, plural) is the cross-platform app by Manuchoofficial.
 

@@ -81,7 +81,7 @@ The app is free and complete. **Mirage Pro** is a one-time purchase that:
 - unlocks the **17 exclusive Originals**, including the living wallpapers that change with the time of day;
 - works with **one code** on 1 Mac, 1 PC (Windows or Linux), 1 Android and 1 browser (the [Mirage extension](https://miragewallpapers.com/)).
 
-**Launch price: 2.99 USD once** (until January 31, 2027; then 4.99 USD). No subscription, and you can ask for a refund within 14 days.
+**4.99 USD once.** No subscription, and you can ask for a refund within 14 days.
 You can **try Pro free for 1 day** from the app (once per device), and inviting a friend gives you both an extra day.
 
 Get it at [miragewallpapers.com/#pro](https://miragewallpapers.com/#pro). The code arrives by email; paste it in the app under **Mirage Pro**.
@@ -171,7 +171,7 @@ Wallpapers you find through Explore belong to their creators and their sites.
 
 - **Originales de Mirage:** 20 escenas hechas para Mirage (3 gratuitas y 17 con Pro). Las vivas cambian solas con la hora: amanecer, día, atardecer y noche.
 - **Explorar:** busca fondos en páginas de fondos sin salir de la app.
-- **Mirage Pro:** quita la marca de agua y suma los 17 Originales exclusivos. Un pago único de **2.99 USD** (precio de lanzamiento hasta el 31 de enero de 2027) para tu Mac, tu PC (Windows o Linux) y tu Android. Tiene una prueba gratuita de 1 día desde la app.
+- **Mirage Pro:** quita la marca de agua y suma los 17 Originales exclusivos. Un pago único de **4.99 USD** para tu Mac, tu PC (Windows o Linux) y tu Android. Tiene una prueba gratuita de 1 día desde la app.
 - **Descargas:** en la tabla de arriba o en [miragewallpapers.com](https://miragewallpapers.com/).
 - **Ayuda:** miragewallpapers.soporte@gmail.com
 
