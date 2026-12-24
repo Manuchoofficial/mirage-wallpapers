@@ -8,6 +8,12 @@ import { DurableObject } from 'cloudflare:workers';
 import { pedir } from './paypal.js';
 
 const DIA = 86400000;
+/** Quién paga, según PayPal: el correo y el nombre de su cuenta. PayPal los da cuando la persona ya aceptó pagar. */
+function quien(orden) {
+  const p = orden.payer || (orden.payment_source || {}).paypal || {}, n = p.name || {};
+  return { correo: p.email_address || '', nombre: [n.given_name, n.surname].filter(Boolean).join(' ') };
+}
+
 export const tapar = (correo) => correo.replace(/^(.)(.*)(@.*)$/, (_, a, b, d) => a + '•'.repeat(Math.min(6, Math.max(2, b.length))) + d);
 
 export class Compra extends DurableObject {
@@ -45,8 +51,7 @@ export class Compra extends DurableObject {
   async anotarPago(c, orden) {
     const u = (orden.purchase_units || [])[0] || {}, cap = ((u.payments || {}).captures || [])[0];
     if (!cap) return c;
-    const quien = orden.payer || (orden.payment_source || {}).paypal || {}, n = quien.name || {};
-    const datos = { captura: cap.id, correo: quien.email_address || c.correo || '', nombre: [n.given_name, n.surname].filter(Boolean).join(' ') };
+    const q = quien(orden), datos = { captura: cap.id, correo: q.correo || c.correo || '', nombre: q.nombre };
     if (cap.status === 'PENDING') return this.avisar(await this.guardar(c, { ...datos, estado: 'revision' }), 'revision', (cap.status_details || {}).reason);
     if (cap.status === 'REFUNDED') return this.guardar(c, { ...datos, estado: 'devuelta' });
     if (!['COMPLETED', 'PARTIALLY_REFUNDED'].includes(cap.status)) return this.avisar(await this.guardar(c, { ...datos, estado: 'rechazada' }), 'rechazado', (cap.status_details || {}).reason || cap.status);
@@ -64,7 +69,12 @@ export class Compra extends DurableObject {
     if ((c.avisos || []).includes(tipo)) return c;
     await this.guardar(c, { avisos: [...(c.avisos || []), tipo] });
     const m = pagado || { value: c.monto, currency_code: 'USD' };
-    this.ctx.waitUntil(this.pro('avisar', { tx: c.captura || c.orden, tipo, motivo: motivo || '', monto: m.value, moneda: m.currency_code, prueba: this.env.PAYPAL_MODO !== 'real' }).catch((e) => console.error('No salió el aviso', tipo, c.compra, String(e))));
+    const mandar = async () => {
+      // Un rechazo no trae quién es: se le pregunta a PayPal, y no se guarda. Si no contesta, el aviso sale igual, sin el correo
+      const q = c.correo ? c : quien((await pedir(this.env, 'GET', '/v2/checkout/orders/' + c.orden).catch(() => ({}))).datos || {});
+      return this.pro('avisar', { tx: c.captura || c.orden, tipo, motivo: motivo || '', monto: m.value, moneda: m.currency_code, email: q.correo || '', nombre: q.nombre || '', prueba: this.env.PAYPAL_MODO !== 'real' });
+    };
+    this.ctx.waitUntil(mandar().catch((e) => console.error('No salió el aviso', tipo, c.compra, String(e))));
     return c;
   }
 

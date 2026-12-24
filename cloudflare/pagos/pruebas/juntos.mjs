@@ -60,7 +60,7 @@ va('ahora la página sí dice a dónde se mandó', codigo(h) === b.codigo && h.i
 await modo({ pago: 'INSTRUMENT_DECLINED' });
 const r1 = await comprar('fr'); await espera(600);
 c = await alDueno(r1.orden);
-va('tarjeta rechazada: sin código, y «Payment Declined» al dueño', !r1.codigo && c.length === 1 && c[0].subject.startsWith('🔴 Payment Declined · 4.99 USD (PayPal') && c[0].htmlContent.includes('no aceptó la tarjeta'), c.map((x) => x.subject));
+va('tarjeta rechazada: sin código, y «Payment Declined» al dueño', !r1.codigo && c.length === 1 && c[0].subject.startsWith('🔴 Payment Declined · 4.99 USD (PayPal') && c[0].htmlContent.includes('no aceptó la tarjeta') && c[0].htmlContent.includes('comprador@ejemplo.test'), c.map((x) => x.subject));
 await modo({}); await fetch(P + '/aprobar?token=' + r1.orden, { redirect: 'manual' });
 const r2 = codigo(await r1.ver()), cap1 = (await todo()).ordenes.find((x) => x.id === r1.orden).cap; await espera(600);
 va('si después paga con otra, sale el código y «Payment Approved»', /^MIRAGE-PRO-/.test(r2 || '') && (await alDueno(cap1)).some((x) => x.subject.startsWith('✅ Payment Approved')) && (await alDueno(r1.orden)).length === 1);

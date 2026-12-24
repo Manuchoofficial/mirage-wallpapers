@@ -21,7 +21,7 @@ Los manda `mirage-pro` al correo que dice `AVISOS` en su `index.js` (por Resend,
 
 - 🟡 Payment Normal: tocaron «Comprar» en la web o en una app.
 - ✅ Payment Approved: pagó. Si PayPal lo está revisando, antes llega 🟠 Payment Pending.
-- 🔴 Payment Declined: PayPal rechazó el pago, con el motivo. Uno por compra. Si la tarjeta falla dentro de la propia página de PayPal, no nos lo dice: llega el siguiente.
+- 🔴 Payment Declined: PayPal rechazó el pago, con el motivo y el correo de la persona. Uno por compra. Si la tarjeta falla dentro de la propia página de PayPal, no nos lo dice: llega el siguiente.
 - 🔴 Payment Not Completed: pasaron 40 minutos y no pagó.
 - ⚠️ Pago que no cuadra: entró plata, pero no 4.99 USD. No sale código; se revisa a mano.
 

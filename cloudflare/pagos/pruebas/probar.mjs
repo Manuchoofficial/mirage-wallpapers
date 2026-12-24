@@ -114,7 +114,7 @@ const pruebas = {
   },
   async 'PayPal no acepta a esa persona (país o cuenta)'() {
     await modo({ pago: 'PAYER_CANNOT_PAY' }); const o = await aprobar(await crear()), v = await volver(o); await modo(); await datos(o); va('dice que no se cobró', o.cobros === 0 && v.h.includes('No se cobró nada'), v.h.slice(-400));
-    const a = await avisosDe(o); va('le avisa al dueño por qué', a.length === 1 && a[0].tipo === 'rechazado' && a[0].motivo === 'PAYER_CANNOT_PAY' && a[0].monto === '4.99' && a[0].prueba === true, a);
+    const a = await avisosDe(o); va('le avisa al dueño por qué', a.length === 1 && a[0].tipo === 'rechazado' && a[0].motivo === 'PAYER_CANNOT_PAY' && a[0].monto === '4.99' && a[0].prueba === true, a); va('con el correo de quien quiso pagar', a[0].email === 'comprador@ejemplo.test' && a[0].nombre === 'Ana Prueba', a);
   },
   async 'tarjeta rechazada'() {
     await modo({ pago: 'INSTRUMENT_DECLINED' }); const o = await aprobar(await crear()), v = await volver(o); await aprobar(o); await volver(o); await modo();
