@@ -83,7 +83,7 @@ En este orden, y cada paso con el visto bueno del dueño:
 
 3. `mirage-pro`: `git pull`, unir la rama `paypal`, pruebas y `npx wrangler deploy`. Va antes que el admin y que la página de pago, que lo necesitan.
 4. `npx wrangler deploy --config cloudflare/pagos/wrangler.jsonc`. Mirar que la página abra sin el aviso de «modo de prueba» y que un aviso inventado a `/aviso` responda 403.
-5. La web y el admin, al final: subir a `main` los publica solos. Desde ese momento «Comprar» lleva a PayPal.
+5. La web y el admin, al final. Antes, `git fetch` y unir lo nuevo de `main`, y poner la fecha de ese día en los legales (`terminos*.html`, `privacidad*.html`, `TERMINOS` y `sitemap.xml`; si cambia `TERMINOS`, hacerlo antes del paso 4). Subir a `main` los publica solos. Desde ese momento «Comprar» lleva a PayPal.
 6. Una compra de verdad con una cuenta de PayPal que no sea de Colombia, y su reembolso.
 
 Si algo sale mal, se devuelve `comprar.html` a como estaba: la gente deja de llegar a la página de pago y lo ya vendido sigue funcionando.

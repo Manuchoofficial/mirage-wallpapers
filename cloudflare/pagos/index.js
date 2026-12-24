@@ -12,7 +12,7 @@ export { Compra } from './compra.js';
 // Lo que se cobra, en USD. Si cambia, cambia también en demo/demo.js y en los textos de la web
 const PRECIO = '4.99';
 // La fecha de los términos que acepta quien compra: la misma que dice terminos.html (la prueba lo revisa)
-const TERMINOS = '2026-12-23';
+const TERMINOS = '2026-12-24';
 
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const SEGURIDAD = {
