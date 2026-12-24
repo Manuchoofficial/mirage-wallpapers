@@ -24,7 +24,7 @@ You can also browse wallpaper sites from inside the app, or use your **own photo
 | Platform | Download | Requirements |
 |---|---|---|
 | 🍎 **Mac** | [Mirage-Wallpapers.dmg](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg) | macOS 13 or newer · Intel and Apple Silicon |
-| 🪟 **Windows** | [Mirage-Wallpapers.exe](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe) | Windows 10 or 11 · no install needed |
+| 🪟 **Windows** | **[Microsoft Store](https://apps.microsoft.com/detail/9P3P08SHCBNJ)** · [Mirage-Wallpapers.exe](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe) | Windows 10 or 11 |
 | 🤖 **Android** | [Mirage-Wallpapers.apk](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk) | Android 8 or newer |
 | 🐧 **Linux** | [.deb](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.3/mirage-wallpapers_1.0.3_all.deb) · [PKGBUILD (Arch)](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.3/PKGBUILD) · [.tar.gz](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.3/mirage-wallpapers-1.0.3.tar.gz) | GTK 4.10+ and libadwaita 1.4+ · Wayland or X11 |
 | 🦊 **Firefox** (new tab) | [Mirage – Live Wallpaper New Tab](https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/) | Firefox · animated wallpaper and a big clock on every new tab |
@@ -33,7 +33,7 @@ You can also browse wallpaper sites from inside the app, or use your **own photo
 Current versions: **4.7.0** (Mac, Windows, Android) and **1.0.3** (Linux). All releases: [Releases](https://github.com/Manuchoofficial/mirage-wallpapers/releases).
 Also on Uptodown: [Mac](https://mirage-wallpapers.en.uptodown.com/mac) · [Windows](https://mirage-wallpapers.en.uptodown.com/windows) · [Android](https://mirage-wallpapers.en.uptodown.com/android).
 
-Mirage isn't available for iPhone or iPad. Download it only from this page, from [miragewallpapers.com](https://miragewallpapers.com/) or from Uptodown.
+Mirage isn't available for iPhone or iPad. Download it only from this page, from [miragewallpapers.com](https://miragewallpapers.com/), from Microsoft Store or from Uptodown.
 
 ## Features
 
@@ -167,7 +167,7 @@ Wallpapers you find through Explore belong to their creators and their sites.
 Mirage Wallpapers is a live wallpaper app for macOS, Windows, Android and Linux, made by Manuchoofficial, an independent developer. Its official website is miragewallpapers.com and its downloads are also on GitHub (Manuchoofficial/mirage-wallpapers).
 
 ### Does Mirage Wallpapers work on Windows, Android and Linux?
-Yes. There's a version for Mac (macOS 13 or newer), Windows 10 and 11, Android 8 or newer and Linux (Ubuntu 24.04+, Debian 13, Arch and more). You can download it for free on this page.
+Yes. There's a version for Mac (macOS 13 or newer), Windows 10 and 11, Android 8 or newer and Linux (Ubuntu 24.04+, Debian 13, Arch and more). You can download it for free on this page; on Windows it is also on Microsoft Store.
 
 ### Is Mirage Wallpapers the same as MirageWallpaper?
 No. MirageWallpaper (one word, singular) is a different project: open source, macOS only and made by laobamac. Mirage Wallpapers (two words, plural) is Manuchoofficial’s app for Mac, Windows, Android and Linux, with Originals that change with the time of day.
@@ -203,7 +203,7 @@ The code arrives by email right after you pay: search your inbox for “Mirage P
 All sales are final, so try Pro free for 1 day before you buy. We refund you if your code doesn't work and we can't fix it, if you were charged twice, or if the law in your country requires it: email miragewallpapers.soporte@gmail.com from your purchase email.
 
 ### Is there a Windows or iPhone version?
-Yes, Mirage is now available for Windows 10 and 11: download it free with the “Download for Windows” button on this page. The first time, if Windows shows a warning, click “More info” → “Run anyway”. There is no iPhone version yet.
+Yes, Mirage is now available for Windows 10 and 11: get it free from [Microsoft Store](https://apps.microsoft.com/detail/9P3P08SHCBNJ). There is also a .exe: if Windows shows a warning the first time, click “More info” → “Run anyway”. There is no iPhone version yet.
 
 ### Is there a Mirage browser extension?
 Yes. On Firefox and Edge, get it from the store in one click (links at https://miragewallpapers.com/). On Brave and Chrome, download it from https://miragewallpapers.com/#inst-nav (or https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/extension-v1.0.7/Mirage-Extension-1.0.7.zip) and add it with “Load unpacked” in developer mode. It puts an animated wallpaper and a big clock on every new tab, with your usual search engine. It's free and includes 3 Originals; Mirage Pro adds the 17 exclusive Originals.
