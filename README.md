@@ -30,11 +30,11 @@ You can also browse wallpaper sites from inside the app, or use your **own photo
 | 🍎 **Mac** | [Mirage-Wallpapers.dmg](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.dmg) | macOS 13 or newer · Intel and Apple Silicon |
 | 🪟 **Windows** | **[Microsoft Store](https://apps.microsoft.com/detail/9P3P08SHCBNJ)** · [Mirage-Wallpapers.exe](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.exe) | Windows 10 or 11 |
 | 🤖 **Android** | [Mirage-Wallpapers.apk](https://github.com/Manuchoofficial/mirage-wallpapers/releases/latest/download/Mirage-Wallpapers.apk) | Android 8 or newer |
-| 🐧 **Linux** | [.deb](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.3/mirage-wallpapers_1.0.3_all.deb) · [PKGBUILD (Arch)](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.3/PKGBUILD) · [.tar.gz](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.3/mirage-wallpapers-1.0.3.tar.gz) | GTK 4.10+ and libadwaita 1.4+ · Wayland or X11 |
+| 🐧 **Linux** | [.deb](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.4/mirage-wallpapers_1.0.4_all.deb) · [PKGBUILD (Arch)](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.4/PKGBUILD) · [.tar.gz](https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/linux-v1.0.4/mirage-wallpapers-1.0.4.tar.gz) | GTK 4.10+ and libadwaita 1.4+ · Wayland or X11 |
 | 🦊 **Firefox** (new tab) | [Mirage – Live Wallpaper New Tab](https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/) | Firefox · animated wallpaper and a big clock on every new tab |
 | 🌀 **Edge** (new tab) | [Mirage – Live Wallpaper New Tab](https://microsoftedge.microsoft.com/addons/detail/flbdheilehkdimhcghghchnkdpeceejm) | Microsoft Edge · animated wallpaper and a big clock on every new tab |
 
-Current versions: **4.7.0** (Mac, Windows, Android) and **1.0.3** (Linux). All releases: [Releases](https://github.com/Manuchoofficial/mirage-wallpapers/releases).
+Current versions: **4.8.0** (Mac, Windows, Android) and **1.0.4** (Linux). All releases: [Releases](https://github.com/Manuchoofficial/mirage-wallpapers/releases).
 Also on Uptodown: [Mac](https://mirage-wallpapers.en.uptodown.com/mac) · [Windows](https://mirage-wallpapers.en.uptodown.com/windows) · [Android](https://mirage-wallpapers.en.uptodown.com/android).
 
 Mirage isn't available for iPhone or iPad. Download it only from this page, from [miragewallpapers.com](https://miragewallpapers.com/), from [Microsoft Store](https://apps.microsoft.com/detail/9P3P08SHCBNJ) or from Uptodown.
@@ -131,7 +131,7 @@ Mirage isn't on Google Play: download it only from this page.
 
 - **Ubuntu 24.04+, Debian 13, Linux Mint 22, Pop!_OS 24.04:**
   ```
-  sudo apt install ./mirage-wallpapers_1.0.3_all.deb
+  sudo apt install ./mirage-wallpapers_1.0.4_all.deb
   ```
 - **Arch, Manjaro, EndeavourOS:** download the `PKGBUILD` into an empty folder and run
   ```

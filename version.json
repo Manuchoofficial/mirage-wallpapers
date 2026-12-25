@@ -1,31 +1,31 @@
 {
- "version": "4.7.0",
- "fecha": "2026-12-24",
+ "version": "4.8.0",
+ "fecha": "2026-12-25",
  "mac": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.7.0/Mirage-Wallpapers.dmg",
-  "sha256": "20a53ec7352f08bc1283ae14fcc78bae58abac9f466355b6afd82e50148c5d70",
-  "firma": "vcHXK+lvQ6v0zUFztT0EKvqps8ugWap7QNWHkQOHVumnQPkH01yyxvjVOZI5OsGFMpGYW6ywuDuh+WMskQQlQA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.8.0/Mirage-Wallpapers.dmg",
+  "sha256": "64252d451e95aac646f2fe2cd0f7adfabd79bcc1c9f33ff9ce0f7ecd49a3981d",
+  "firma": "eLY6nH2P8O4/gg6hbqaeY7KzGCbpbtZTMq061FrYb4UI0NW+Qh5qDbeTwP0759KWcgy4WdV5O+Xzr3gVHa3SUw=="
  },
  "windows": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.7.0/Mirage-Wallpapers.exe",
-  "sha256": "b5faffe5dcb4341db04d8af60b92a264a32088c1e530805e0b6343833dd6359d",
-  "firma": "lUpXS7+xWAieeShv3UWkSKy3/uxuapKFf3iBhy959A3pq7yiMeUr9H9Ck6rE/Ys2ziQbScA/XZajLWLGgJxLuA=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.8.0/Mirage-Wallpapers.exe",
+  "sha256": "b79c439fff60b59b07c65bad271ad1bff53fb1372116a12b52210a0e0cef7ee5",
+  "firma": "HCi1a5XVTMfrRHxDyYXdCdVI0g5G3L+/UQTr1pLrQd0M8TnMNlOzaxpvwu6uf/c6dMYHL8HBjHYXtjSu8/U1lA=="
  },
  "android": {
-  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.7.0/Mirage-Wallpapers.apk",
-  "sha256": "cf1913a3fca70f92078599daa737b0c039c1d399238dfa80878302271b27a8a1",
-  "firma": "gCWzJwQHg4E0Wyd9YrMppXfYQo3A+Z1JLgFElhgtQP8sqEs50lx2z6Dm9X3SmIy2B3ootEMxLKwyG/7qDUzbww=="
+  "url": "https://github.com/Manuchoofficial/mirage-wallpapers/releases/download/v4.8.0/Mirage-Wallpapers.apk",
+  "sha256": "ba0a5e70e3bdeab21291a0fcccfc8dd6b4ec2e3ea895637a4ebb27061d5b4558",
+  "firma": "zHrB5imrLqZGqNpYqm8b8QxV8WtlGmwEvQmV1Qq+xDsUqo9h77zJgFgvh/DghGj1nWJpah0t35UuuVZCmJHGdg=="
  },
  "notas": {
-  "es": "Mirage Pro ahora se paga con PayPal: 4.99 USD, un solo pago, y tu código llega al momento. Es una venta final, así que pruébalo gratuitamente 1 día antes de comprar. Los códigos que ya tenías siguen funcionando igual. La ayuda también está al día.",
-  "en": "Mirage Pro is now paid with PayPal: 4.99 USD, one payment, and your code arrives right away. It’s a final sale, so try it free for 1 day before you buy. Codes you already have keep working. The help is up to date too.",
-  "pt": "O Mirage Pro agora é pago com PayPal: 4.99 USD, um único pagamento, e seu código chega na hora. É uma venda final, então teste grátis por 1 dia antes de comprar. Os códigos que você já tem continuam funcionando. A ajuda também foi atualizada.",
-  "fr": "Mirage Pro se paie maintenant avec PayPal : 4.99 USD, un seul paiement, et ton code arrive tout de suite. C’est une vente définitive, alors essaie-le gratuitement pendant 1 jour avant d’acheter. Les codes que tu as déjà marchent toujours. L’aide est aussi à jour.",
-  "de": "Mirage Pro bezahlst du jetzt mit PayPal: 4.99 USD, eine Zahlung, und dein Code kommt sofort. Der Kauf ist endgültig, also teste es vorher 1 Tag gratis. Codes, die du schon hast, funktionieren weiter. Auch die Hilfe ist aktuell.",
-  "it": "Mirage Pro ora si paga con PayPal: 4.99 USD, un solo pagamento, e il codice arriva subito. È una vendita finale, quindi provalo gratis per 1 giorno prima di comprare. I codici che hai già continuano a funzionare. Anche la guida è aggiornata.",
-  "ru": "Mirage Pro теперь оплачивается через PayPal: 4.99 USD, один платёж, и код приходит сразу. Продажа окончательная, поэтому сначала попробуй бесплатно 1 день. Коды, которые у тебя уже есть, работают как раньше. Справка тоже обновлена.",
-  "ja": "Mirage Pro の支払いが PayPal になりました。4.99 USD の一回払いで、コードはすぐに届きます。購入後の返金は原則できないので、先に1日無料でお試しください。お持ちのコードはこれまでどおり使えます。ヘルプも更新しました。",
-  "ko": "이제 Mirage Pro는 PayPal로 결제해요. 4.99 USD 한 번 결제이고 코드는 바로 도착해요. 최종 판매이니 구매 전에 1일 무료로 써 보세요. 이미 가진 코드는 그대로 쓸 수 있어요. 도움말도 최신으로 바꿨어요.",
-  "zh": "Mirage Pro 现在通过 PayPal 付款：4.99 USD，一次性付款，激活码立即送达。此为最终销售，请先免费试用 1 天再购买。你已有的激活码仍可照常使用。帮助内容也已更新。"
+  "es": "El Android se ve nuevo por completo: tu fondo dentro de un celular con su hora, galería más grande y una barra de abajo con animación. Ahora todas las pantallas se pueden bajar y cerrar. Al terminar la prueba de 1 día, el fondo se quita solo; puedes seguir con la versión gratuita. En Windows, la rueda ya no se traba en la fila de secciones.",
+  "en": "Android has a brand-new look: your wallpaper inside a phone with its clock, a bigger gallery and an animated bottom bar. Every screen can now be scrolled and closed. When the 1-day trial ends, the wallpaper is removed on its own; you can keep using the free version. On Windows, the wheel no longer gets stuck on the section row.",
+  "pt": "O Android está com visual novo: seu fundo dentro de um celular com a hora, galeria maior e uma barra de baixo com animação. Agora todas as telas rolam e fecham. Quando o teste de 1 dia acaba, o fundo sai sozinho; você pode continuar com a versão grátis. No Windows, a rolagem não trava mais na linha de seções.",
+  "fr": "Android change complètement de look : ton fond dans un téléphone avec son heure, une galerie plus grande et une barre du bas animée. Tous les écrans défilent et se ferment. À la fin de l’essai de 1 jour, le fond se retire tout seul ; tu peux continuer avec la version gratuite. Sur Windows, la molette ne se bloque plus sur la ligne des sections.",
+  "de": "Android sieht komplett neu aus: dein Hintergrund in einem Handy mit Uhr, größere Galerie und eine animierte Leiste unten. Alle Bildschirme lassen sich jetzt scrollen und schließen. Wenn der 1-Tages-Test endet, wird der Hintergrund von selbst entfernt; die kostenlose Version bleibt nutzbar. Unter Windows hängt das Mausrad nicht mehr in der Bereichszeile.",
+  "it": "Android ha un aspetto tutto nuovo: il tuo sfondo dentro un telefono con l’ora, galleria più grande e una barra in basso animata. Ora ogni schermata scorre e si chiude. Quando la prova di 1 giorno finisce, lo sfondo si toglie da solo; puoi continuare con la versione gratuita. Su Windows la rotellina non si blocca più sulla riga delle sezioni.",
+  "ru": "Android полностью обновлён: твои обои внутри телефона с часами, галерея крупнее, внизу анимированная панель. Все экраны теперь прокручиваются и закрываются. Когда пробный день заканчивается, обои убираются сами; бесплатной версией можно пользоваться дальше. В Windows колесо больше не застревает на строке разделов.",
+  "ja": "Androidのデザインを一新しました。時計つきのスマホの中に壁紙が表示され、ギャラリーは大きく、下のバーは動きます。どの画面もスクロールして閉じられます。1日のお試しが終わると壁紙は自動で外れますが、無料版はそのまま使えます。Windowsでは、セクションの行でホイールが止まらなくなりました。",
+  "ko": "Android 디자인이 완전히 새로워졌어요. 시계가 있는 휴대폰 안에 배경화면이 보이고, 갤러리가 더 커지고, 아래 막대가 움직여요. 모든 화면을 스크롤하고 닫을 수 있어요. 1일 체험이 끝나면 배경화면이 저절로 해제되지만 무료 버전은 계속 쓸 수 있어요. Windows에서는 섹션 줄에서 휠이 더 이상 걸리지 않아요.",
+  "zh": "Android 界面全新设计：壁纸显示在带时钟的手机里，图库更大，底部栏带动画。现在每个页面都能滚动和关闭。1 天试用结束后，壁纸会自动移除；你可以继续使用免费版。在 Windows 上，滚轮不再卡在分类栏。"
  }
 }

@@ -9,7 +9,7 @@ Not to be confused with "MirageWallpaper" (one word, singular) by laobamac, a di
 - Creator: Manuchoofficial (independent developer, GitHub: https://github.com/Manuchoofficial)
 - Owner: Alejandro Barrera (Manuchoofficial)
 - Platforms: macOS 13+ (Intel and Apple Silicon), Windows 10/11, Android 8+, Linux (GTK 4.10+: Ubuntu 24.04+, Debian 13, Arch, Fedora)
-- Current versions: 4.7.0 (Mac, Windows, Android, Dec 24, 2026), 1.0.3 (Linux, Dec 24, 2026) and 1.0.7 (browser extension, Dec 24, 2026)
+- Current versions: 4.8.0 (Mac, Windows, Android, Dec 25, 2026), 1.0.4 (Linux, Dec 25, 2026) and 1.0.7 (browser extension, Dec 24, 2026)
 - Price: free; Mirage Pro is a one-time purchase (one code for 1 Mac, 1 PC — Windows or Linux —, 1 Android and 1 browser), with a free 1-day trial
 - Browser extension: “Mirage – Live Wallpaper New Tab” for Firefox and Edge, an animated wallpaper and a big clock on every new tab: https://addons.mozilla.org/addon/mirage-live-wallpaper-new-tab/
 - Languages: English, Spanish, Portuguese, French, German, Italian, Russian, Japanese, Korean, Chinese
