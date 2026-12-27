@@ -7,7 +7,7 @@
   // El verde es para la plata y para lo que sube; los grises, para todo lo demás; el blanco marca hoy
   var VERDE = "#35D07F", VERDE_OSC = "#1F7F4E", ACERO = "#7A8083", ACERO_OSC = "#565B5E", CLARO = "#EDEFEF", COBRE = "#CF5A2C", GRIS = "#565B5E", PLACA = "#131415", RAYA = "#1F2223", RAYA2 = "#3A3D3F";
   // Las descargas: el conteo público de GitHub. Los botones de la web bajan esos mismos archivos, así que la web ya va incluida
-  var GITHUB = "https://api.github.com/repos/Manuchoofficial/mirage-wallpapers/releases?per_page=100", CLAVE_DESC = "mirage-panel-descargas";
+  var GITHUB = "https://api.github.com/repos/Manuchoofficial/mirage-wallpapers/releases?per_page=100", CLAVE_DESC = "mirage-panel-descargas", CLAVE_OF = "mirage-panel-version";
   var DESC = PLAT.concat([{ k: "linux", n: "Linux", c: "#A7ACAE" }, { k: "nav", n: "Navegador", c: "#6B7174" }]);
   var ARCHIVOS = [["mac", /\.(dmg|pkg)$/i], ["win", /\.(exe|msi|msix)$/i], ["android", /\.apk$/i], ["linux", /\.(deb|rpm|appimage|flatpak|tar\.gz)$/i], ["nav", /extension.*\.(zip|crx|xpi)$/i]];
   var PORTALES = { poki: "Poki", crazygames: "CrazyGames", itch: "itch.io", y8: "Y8", gamepix: "GamePix", playgama: "Playgama", otro: "Otro" };
@@ -42,7 +42,7 @@
     escudo: ["M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z", "M9 12l2 2 4-4"]
   };
   var $ = function (id) { return document.getElementById(id); };
-  var datos = null, dibujos = [], vista = "resumen", filtroRep = "nuevos", queHora = "uso", nGrad = 0, ocupado = false, idsTodos = [], rango = 30, queUso = "hoy", latido = null, medida = "ventas", rangoP = 30, oculto = false, mostrada = null, espera0 = 0, aMano = false, descargas = null, descFallo = false, descPidiendo = false;
+  var datos = null, dibujos = [], vista = "resumen", filtroRep = "nuevos", queHora = "uso", nGrad = 0, ocupado = false, idsTodos = [], rango = 30, queUso = "hoy", latido = null, medida = "ventas", rangoP = 30, oculto = false, mostrada = null, espera0 = 0, aMano = false, descargas = null, descFallo = false, descPidiendo = false, oficial = null, ofFallo = false;
   var M = window.Movimiento || null;   // animar.js: solo adorno
   try { oculto = localStorage.getItem(CLAVE_OJO) === "1"; } catch (e) {}
 
@@ -427,8 +427,7 @@
     var a7 = vaciar($("resAp7")); a7.appendChild(el("b", null, entero(u.d7.total))); a7.appendChild(document.createTextNode("activos en 7 días")); var da = delta(u.d7.total, u.d7prev.total); if (da) a7.appendChild(da);
     Z.aparatos($("resAparatos"), u.d7, PLAT, "Activos, últimos 7 días", function (p, donde) {
       var ch = el("div", "chispa"); donde.appendChild(ch); chispa(ch, u.dias.map(function (x) { return num(x[p.k]); }), p.c);
-      var vs = u.versiones.filter(function (x) { return x.p === p.k; }).sort(function (a, b) { return versionMayor(b.v, a.v); });
-      if (vs.length) donde.appendChild(el("small", null, porcentaje(vs[0].n, suma(vs.map(function (x) { return x.n; }))) + " ya tiene la " + vs[0].v));
+      var vs = versionesDe(u, p.k); if (vs.total && vs.nueva) donde.appendChild(el("small", null, porcentaje(vs.conNueva, vs.total) + " ya tiene la " + vs.nueva));
     });
     // mejores marcas
     var recU = mejor(u.dias, totDia), recV = mejor(v.dias, function (x) { return x.ventas; }), recM = mejor(v.meses, function (x) { return x.neto; }), larga = 0, van = 0, ahoraVan = 0;
@@ -462,6 +461,25 @@
   function barrasHora(caja, horas, titulo, unidad) {
     var total = suma(horas), pico = horas.indexOf(Math.max.apply(null, horas));
     columnas(caja, { filas: horas.map(function (v, h) { return { h: h, v: v }; }), series: [{ k: "v", c: ACERO }], alto: 230, llenar: true, titulo: titulo + (total ? ". Hora con más movimiento: " + hora12(pico) : ""), color: function (r) { return total && r.h === pico ? VERDE : ACERO; }, x: function (r) { return horaCorta(r.h); }, marcas: function (n, w) { return w < 420 ? [0, 6, 12, 18] : [0, 3, 6, 9, 12, 15, 18, 21]; }, tip: function (r) { return { t: rangoHora(r.h), filas: [{ c: r.h === pico ? VERDE : ACERO, v: entero(r.v), n: unidad }], pie: porcentaje(r.v, total) + " del día" }; } });
+  }
+
+  // ---------- la versión oficial ----------
+  /** La última versión publicada, según el version.json de la web (el que leen las apps para actualizarse): la de una plataforma (k) o la más alta de todas. null mientras no se sepa. */
+  function publicada(k) { if (!oficial) return null; if (k) return oficial[k] || null; return PLAT.map(function (p) { return oficial[p.k]; }).filter(Boolean).sort(versionMayor).pop() || null; }
+  function pedirOficial() {
+    var antes = JSON.stringify(oficial), fallaba = ofFallo;
+    fetch("/version", { credentials: "omit" }).then(function (r) { if (!r.ok) throw new Error("version " + r.status); return r.json(); })
+      .then(function (j) { if (!PLAT.some(function (p) { return j[p.k]; })) throw new Error("version vacía"); oficial = j; ofFallo = false; try { localStorage.setItem(CLAVE_OF, JSON.stringify(j)); } catch (e) {} })
+      .catch(function () { ofFallo = true; })
+      .then(function () { if (datos && (JSON.stringify(oficial) !== antes || (!oficial && ofFallo !== fallaba))) pintar(); });
+  }
+  try { oficial = JSON.parse(localStorage.getItem(CLAVE_OF)) || null; } catch (e) {}
+  /** Los equipos de una plataforma por versión, de la más nueva a la más vieja. El número lo manda cada app y nadie lo comprueba: los más altos que la última publicada nunca salieron, así que van aparte (raras). */
+  function versionesDe(u, k) {
+    var tope = publicada(), nueva = publicada(k), todas = u.versiones.filter(function (x) { return x.p === k; }), lista = todas.filter(function (x) { return !tope || versionMayor(x.v, tope) <= 0; });
+    var cuantos = function (l) { return suma(l.map(function (x) { return x.n; })); }, con = lista.filter(function (x) { return x.v === nueva; });
+    if (nueva && !con.length) lista.push({ p: k, v: nueva, n: 0 });
+    return { lista: lista.sort(function (a, b) { return versionMayor(b.v, a.v); }), total: cuantos(lista), nueva: nueva, conNueva: cuantos(con), raras: cuantos(todas) - cuantos(lista) };
   }
 
   // ---------- descargas ----------
@@ -526,18 +544,25 @@
     columnas($("usPro"), { filas: ed, series: SPRO, alto: 190, llenar: true, titulo: "Equipos nuevos con Pro por día", x: porDiaX, tip: function (r) { return { t: diaLargo(r.dia), filas: SPRO.slice().reverse().map(function (s) { return { c: s.c, v: entero(r[s.k]), n: s.n }; }) }; } });
     var ue = vaciar($("usEventos"));
     [["prueba", "Pruebas gratis"], ["pro", "Equipos nuevos con Pro"], ["regalo", "Equipos con regalo"]].forEach(function (x) { var w = el("div"); ue.appendChild(w); segmentada(w, PLAT.map(function (p) { return { n: p.n, v: ev(x[0]).d30[p.k], c: p.c }; }), { titulo: x[1], totalTxt: entero(ev(x[0]).d30.total) + " en 30 días · " + entero(ev(x[0]).siempre) + " desde el inicio" }); });
-    // versiones: una columna por plataforma, la más nueva marcada
-    var vv = vaciar($("usVersiones"));
+    pintarVersiones(u);
+  }
+  /** Versiones: una columna por plataforma, solo con versiones que sí salieron; la última publicada va marcada aunque nadie la tenga todavía. */
+  function pintarVersiones(u) {
+    var vv = vaciar($("usVersiones")), nota = $("usVersionesNota"), raras = 0; nota.hidden = true;
+    if (!oficial && !ofFallo) { vv.appendChild(vacio(null, "Buscando las versiones publicadas…")); return; }
     PLAT.forEach(function (p) {
-      var lista = u.versiones.filter(function (x) { return x.p === p.k; }).sort(function (a, b) { return versionMayor(b.v, a.v); }), total = suma(lista.map(function (x) { return x.n; }));
+      var x = versionesDe(u, p.k), total = x.total; raras += x.raras;
       var c = el("div"), cab = el("div", "seg-t"), t = el("span"), sw = el("i", "sw"); sw.style.background = p.c; t.appendChild(sw); t.appendChild(document.createTextNode(" " + p.n)); cab.appendChild(t);
-      cab.appendChild(el("b", null, lista.length ? porcentaje(lista[0].n, total) + " en la más nueva" : "sin datos")); c.appendChild(cab);
+      cab.appendChild(el("b", null, !total ? "sin datos" : x.nueva ? porcentaje(x.conNueva, total) + " en la más nueva" : "")); c.appendChild(cab);
       var caja = el("div"); c.appendChild(caja); vv.appendChild(c);
-      var top = lista.slice(0, 6), resto = suma(lista.slice(6).map(function (x) { return x.n; }));
-      var filas = top.map(function (x, i) { return { n: x.v, v: x.n, c: p.c, chip: i === 0 ? "nueva" : null, txt: entero(x.n), tip: { t: p.n + " " + x.v, filas: [{ c: p.c, v: entero(x.n), n: "equipos (" + porcentaje(x.n, total) + ")" }] } }; });
+      var resto = suma(x.lista.slice(12).map(function (y) { return y.n; }));
+      var filas = !total ? [] : x.lista.slice(0, 12).map(function (y) { return { n: y.v, v: y.n, c: p.c, chip: y.v === x.nueva ? "nueva" : null, txt: entero(y.n), tip: { t: p.n + " " + y.v, filas: [{ c: p.c, v: entero(y.n), n: "equipos (" + porcentaje(y.n, total) + ")" }] } }; });
       if (resto) filas.push({ n: "Otras", v: resto, c: GRIS, txt: entero(resto) });
       barrasH(caja, filas, { vacio: "Nadie usó " + p.n + " esta semana." });
     });
+    if (!oficial) nota.textContent = "No se pudo leer cuál es la última versión publicada: salen todas las que reportaron las apps, sin revisar.";
+    else if (raras) nota.textContent = raras === 1 ? "No se cuenta 1 equipo: dice tener una versión que nunca salió." : "No se cuentan " + entero(raras) + " equipos: dicen tener una versión que nunca salió.";
+    nota.hidden = !!oficial && !raras;
   }
 
   function pintarPagos(d, e) {
@@ -844,7 +869,7 @@
         if (x.st === 429) { if (desdeLogin && !datos) $("error").textContent = "Demasiados intentos. Espera un minuto."; else aviso("Espera un minuto y vuelve a actualizar."); return; }
         if (!x.j || !x.j.ok) { if (datos) aviso("El servidor no respondió bien. Prueba otra vez."); else $("error").textContent = "El servidor no respondió bien. Prueba otra vez."; return; }
         try { sessionStorage.setItem(CLAVE, code); } catch (e) {}
-        datos = x.j; mostrar("panel"); pintar(); pedirDescargas();
+        datos = x.j; mostrar("panel"); pintar(); pedirDescargas(); pedirOficial();
       })
       .catch(function () { if (datos) aviso("Sin conexión. Prueba otra vez."); else $("error").textContent = "Sin conexión. Prueba otra vez."; })
       .then(function () {

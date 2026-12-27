@@ -5,6 +5,7 @@
 //   /panel/…    → los pedidos de datos y acciones, tal cual, al servidor mirage-pro (siguen pidiendo el código de dueño)
 //   /clasico    → el panel original del servidor, por si se necesita
 //   /descargas  → cuántas veces se bajó cada archivo de la app (conteo público de GitHub, guardado 10 minutos)
+//   /version    → la última versión publicada en cada plataforma, según el version.json de la web
 // Nada más del servidor se expone en este dominio.
 const SEGURIDAD = {
   'X-Robots-Tag': 'noindex, nofollow',
@@ -41,6 +42,18 @@ async function descargas(origen, ctx) {
   } catch (e) { return guardada || new Response('{"error":"github"}', { status: 502, headers: { 'Content-Type': 'application/json; charset=utf-8' } }); }
 }
 
+// La última versión de cada plataforma. Sale del enlace de descarga (…/v4.8.0/…), por si un día no van todas iguales; si no trae número, vale la general.
+const VERSION_JSON = 'https://miragewallpapers.com/version.json';
+async function version() {
+  const cabeceras = { 'Content-Type': 'application/json; charset=utf-8' };
+  try {
+    const r = await fetch(VERSION_JSON, { signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error('version.json ' + r.status);
+    const j = await r.json(), sirve = (v) => (/^\d{1,3}(\.\d{1,4}){1,3}$/.test(v || '') ? v : null), de = (x) => (x && x.url ? sirve((/\/v([\d.]+)\//.exec(x.url) || [])[1]) || sirve(j.version) : null);
+    return new Response(JSON.stringify({ mac: de(j.mac), win: de(j.windows), android: de(j.android) }), { headers: cabeceras });
+  } catch (e) { return new Response('{"error":"version"}', { status: 502, headers: cabeceras }); }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), ruta = url.pathname, leer = request.method === 'GET' || request.method === 'HEAD';
@@ -56,6 +69,7 @@ export default {
       return conSeguridad(res, { 'Content-Security-Policy': CSP, 'Cache-Control': res.ok ? 'public, max-age=300' : 'no-store' });
     }
     if (ruta === '/descargas' && request.method === 'GET') return conSeguridad(await descargas(url.origin, ctx), { 'Cache-Control': 'no-store' });
+    if (ruta === '/version' && request.method === 'GET') return conSeguridad(await version(), { 'Cache-Control': 'no-store' });
     // La dirección vieja del panel lleva al nuevo
     if ((ruta === '/panel' || ruta === '/panel/') && leer) return Response.redirect(url.origin + '/', 302);
     // El panel original, servido por mirage-pro con su propia política de seguridad
